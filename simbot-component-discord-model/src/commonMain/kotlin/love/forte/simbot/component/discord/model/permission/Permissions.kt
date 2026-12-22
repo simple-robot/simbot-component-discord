@@ -26,7 +26,6 @@ import kotlinx.serialization.encoding.Decoder
 import kotlinx.serialization.encoding.Encoder
 import kotlin.jvm.JvmExposeBoxed
 import kotlin.jvm.JvmInline
-import kotlin.jvm.JvmStatic
 
 /**
  * A Discord permission bit field.
@@ -42,6 +41,7 @@ import kotlin.jvm.JvmStatic
  */
 @OptIn(ExperimentalStdlibApi::class)
 @JvmExposeBoxed
+@Suppress("PropertyName")
 @JvmInline
 @Serializable(with = DiscordPermissionFlagSerializer::class)
 public value class Permissions private constructor(public val value: Long) {
@@ -53,16 +53,12 @@ public value class Permissions private constructor(public val value: Long) {
     /**
      * An empty permission bit field.
      */
-    public companion object {
-        @JvmStatic
-        @get:JvmExposeBoxed
+    companion {
         public val None: Permissions = Permissions(0L)
 
         /**
          * Create a [Permissions] instance.
          */
-        @JvmStatic
-        @JvmExposeBoxed
         public fun of(value: Long): Permissions = Permissions(value)
     }
 

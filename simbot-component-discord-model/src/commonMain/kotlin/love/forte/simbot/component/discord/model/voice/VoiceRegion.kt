@@ -31,6 +31,8 @@ import kotlinx.serialization.Serializable
  * @property custom Whether this is a custom region for an event or similar use.
  */
 @Serializable
+@OptIn(ExperimentalValueClassesApi::class)
+@WillBecomeValue
 public class VoiceRegion internal constructor(
     public val id: String,
     public val name: String,
@@ -38,6 +40,28 @@ public class VoiceRegion internal constructor(
     public val deprecated: Boolean,
     public val custom: Boolean,
 ) {
+    override fun equals(other: Any?): Boolean {
+        if (this === other) return true
+        if (other !is VoiceRegion) return false
+
+        if (id != other.id) return false
+        if (name != other.name) return false
+        if (optimal != other.optimal) return false
+        if (deprecated != other.deprecated) return false
+        if (custom != other.custom) return false
+
+        return true
+    }
+
+    override fun hashCode(): Int {
+        var result = id.hashCode()
+        result = 31 * result + name.hashCode()
+        result = 31 * result + optimal.hashCode()
+        result = 31 * result + deprecated.hashCode()
+        result = 31 * result + custom.hashCode()
+        return result
+    }
+
     override fun toString(): String =
         "VoiceRegion(id=$id, name=$name, optimal=$optimal)"
 }

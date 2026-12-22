@@ -20,7 +20,6 @@ package love.forte.simbot.component.discord.model.user
 import kotlinx.serialization.Serializable
 import kotlin.jvm.JvmExposeBoxed
 import kotlin.jvm.JvmInline
-import kotlin.jvm.JvmStatic
 
 /**
  * [Premium Types](https://docs.discord.com/developers/resources/user#user-object-premium-types).
@@ -30,11 +29,12 @@ import kotlin.jvm.JvmStatic
  * @property value The raw Discord premium type value.
  */
 @OptIn(ExperimentalStdlibApi::class)
+@Suppress("PropertyName")
 @JvmInline
 @JvmExposeBoxed
 @Serializable
 public value class UserPremiumType private constructor(public val value: Int) {
-    public companion object {
+    companion {
         /**
          * Raw value for users without a Nitro subscription.
          */
@@ -58,36 +58,26 @@ public value class UserPremiumType private constructor(public val value: Int) {
         /**
          * The user has no Nitro subscription.
          */
-        @JvmStatic
-        @get:JvmExposeBoxed
         public val None: UserPremiumType = UserPremiumType(NONE_VALUE)
 
         /**
          * The user has the legacy Nitro Classic subscription.
          */
-        @JvmStatic
-        @get:JvmExposeBoxed
         public val NitroClassic: UserPremiumType = UserPremiumType(NITRO_CLASSIC_VALUE)
 
         /**
          * The user has the Nitro subscription.
          */
-        @JvmStatic
-        @get:JvmExposeBoxed
         public val Nitro: UserPremiumType = UserPremiumType(NITRO_VALUE)
 
         /**
          * The user has the Nitro Basic subscription.
          */
-        @JvmStatic
-        @get:JvmExposeBoxed
         public val NitroBasic: UserPremiumType = UserPremiumType(NITRO_BASIC_VALUE)
 
         /**
          * Creates a [UserPremiumType] from a raw Discord value.
          */
-        @JvmStatic
-        @JvmExposeBoxed
         public fun of(value: Int): UserPremiumType = UserPremiumType(value)
     }
 

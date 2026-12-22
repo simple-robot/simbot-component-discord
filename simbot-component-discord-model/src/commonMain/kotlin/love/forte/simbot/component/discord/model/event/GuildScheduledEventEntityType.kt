@@ -20,7 +20,6 @@ package love.forte.simbot.component.discord.model.event
 import kotlinx.serialization.Serializable
 import kotlin.jvm.JvmExposeBoxed
 import kotlin.jvm.JvmInline
-import kotlin.jvm.JvmStatic
 
 /**
  * [Guild Scheduled Event Entity Types](https://docs.discord.com/developers/resources/guild-scheduled-event#guild-scheduled-event-object-guild-scheduled-event-entity-types).
@@ -31,11 +30,12 @@ import kotlin.jvm.JvmStatic
  * @property value The raw Discord scheduled event entity type value.
  */
 @OptIn(ExperimentalStdlibApi::class)
+@Suppress("PropertyName")
 @JvmInline
 @JvmExposeBoxed
 @Serializable
 public value class GuildScheduledEventEntityType private constructor(public val value: Int) {
-    public companion object {
+    companion {
         /**
          * Raw stage instance entity type value.
          */
@@ -54,32 +54,24 @@ public value class GuildScheduledEventEntityType private constructor(public val 
         /**
          * An event hosted in a stage channel.
          */
-        @JvmStatic
-        @get:JvmExposeBoxed
         public val StageInstance: GuildScheduledEventEntityType =
             GuildScheduledEventEntityType(STAGE_INSTANCE_VALUE)
 
         /**
          * An event hosted in a voice channel.
          */
-        @JvmStatic
-        @get:JvmExposeBoxed
         public val Voice: GuildScheduledEventEntityType =
             GuildScheduledEventEntityType(VOICE_VALUE)
 
         /**
          * An event hosted at an external location.
          */
-        @JvmStatic
-        @get:JvmExposeBoxed
         public val External: GuildScheduledEventEntityType =
             GuildScheduledEventEntityType(EXTERNAL_VALUE)
 
         /**
          * Creates a type from a raw Discord value.
          */
-        @JvmStatic
-        @JvmExposeBoxed
         public fun of(value: Int): GuildScheduledEventEntityType =
             GuildScheduledEventEntityType(value)
     }

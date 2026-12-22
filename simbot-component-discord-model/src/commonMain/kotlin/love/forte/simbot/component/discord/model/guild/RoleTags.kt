@@ -23,13 +23,7 @@ import kotlinx.serialization.descriptors.SerialDescriptor
 import kotlinx.serialization.descriptors.buildClassSerialDescriptor
 import kotlinx.serialization.encoding.Decoder
 import kotlinx.serialization.encoding.Encoder
-import kotlinx.serialization.json.JsonDecoder
-import kotlinx.serialization.json.JsonEncoder
-import kotlinx.serialization.json.JsonNull
-import kotlinx.serialization.json.JsonPrimitive
-import kotlinx.serialization.json.buildJsonObject
-import kotlinx.serialization.json.jsonObject
-import kotlinx.serialization.json.jsonPrimitive
+import kotlinx.serialization.json.*
 import love.forte.simbot.component.discord.common.DiscordId
 import love.forte.simbot.component.discord.common.toDiscordSnowflake
 import kotlin.jvm.JvmExposeBoxed
@@ -48,8 +42,9 @@ import kotlin.jvm.JvmExposeBoxed
  * @property availableForPurchase Whether the role is available for purchase.
  * @property guildConnections Whether this is the guild's linked role.
  */
-@OptIn(ExperimentalStdlibApi::class)
+@OptIn(ExperimentalStdlibApi::class, ExperimentalValueClassesApi::class)
 @Serializable(with = RoleTagsSerializer::class)
+@WillBecomeValue
 public class RoleTags internal constructor(
     @get:JvmExposeBoxed
     public val botId: DiscordId? = null,
@@ -61,9 +56,27 @@ public class RoleTags internal constructor(
     public val availableForPurchase: Boolean = false,
     public val guildConnections: Boolean = false,
 ) {
+    override fun equals(other: Any?): Boolean =
+        this === other || other is RoleTags &&
+                arrayOf(botId, integrationId, premiumSubscriber, subscriptionListingId, availableForPurchase, guildConnections)
+                    .contentEquals(
+                        arrayOf(
+                            other.botId,
+                            other.integrationId,
+                            other.premiumSubscriber,
+                            other.subscriptionListingId,
+                            other.availableForPurchase,
+                            other.guildConnections,
+                        )
+                    )
+
+    override fun hashCode(): Int =
+        arrayOf(botId, integrationId, premiumSubscriber, subscriptionListingId, availableForPurchase, guildConnections)
+            .contentHashCode()
+
     override fun toString(): String =
         "RoleTags(botId=$botId, integrationId=$integrationId, " +
-            "premiumSubscriber=$premiumSubscriber)"
+                "premiumSubscriber=$premiumSubscriber)"
 }
 
 internal object RoleTagsSerializer : KSerializer<RoleTags> {

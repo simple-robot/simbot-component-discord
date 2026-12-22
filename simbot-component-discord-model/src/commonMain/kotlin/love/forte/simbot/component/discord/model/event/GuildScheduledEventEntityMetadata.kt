@@ -27,9 +27,17 @@ import kotlinx.serialization.Serializable
  * @property location The external event location.
  */
 @Serializable
+@OptIn(ExperimentalValueClassesApi::class)
+@WillBecomeValue
 public class GuildScheduledEventEntityMetadata internal constructor(
     public val location: String? = null,
 ) {
+    override fun equals(other: Any?): Boolean =
+        this === other || other is GuildScheduledEventEntityMetadata &&
+                arrayOf(location).contentEquals(arrayOf(other.location))
+
+    override fun hashCode(): Int = arrayOf(location).contentHashCode()
+
     override fun toString(): String =
         "GuildScheduledEventEntityMetadata(location=$location)"
 }

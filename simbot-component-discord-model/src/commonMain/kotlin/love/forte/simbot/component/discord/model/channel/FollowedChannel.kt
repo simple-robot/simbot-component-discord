@@ -30,8 +30,9 @@ import kotlin.jvm.JvmExposeBoxed
  * @property channelId The followed channel's Discord ID.
  * @property webhookId The Discord ID of the following webhook.
  */
-@OptIn(ExperimentalStdlibApi::class)
+@OptIn(ExperimentalStdlibApi::class, ExperimentalValueClassesApi::class)
 @Serializable
+@WillBecomeValue
 public class FollowedChannel internal constructor(
     @SerialName("channel_id")
     @get:JvmExposeBoxed
@@ -40,6 +41,12 @@ public class FollowedChannel internal constructor(
     @get:JvmExposeBoxed
     public val webhookId: DiscordId,
 ) {
+    override fun equals(other: Any?): Boolean =
+        this === other || other is FollowedChannel &&
+                arrayOf(channelId, webhookId).contentEquals(arrayOf(other.channelId, other.webhookId))
+
+    override fun hashCode(): Int = arrayOf(channelId, webhookId).contentHashCode()
+
     override fun toString(): String =
         "FollowedChannel(channelId=$channelId, webhookId=$webhookId)"
 }

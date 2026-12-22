@@ -32,8 +32,9 @@ import kotlin.jvm.JvmExposeBoxed
  * @property emojiId The custom emoji ID, when one is configured.
  * @property emojiName The custom emoji name or Unicode character.
  */
-@OptIn(ExperimentalStdlibApi::class)
+@OptIn(ExperimentalStdlibApi::class, ExperimentalValueClassesApi::class)
 @Serializable
+@WillBecomeValue
 public class WelcomeScreenChannel internal constructor(
     @SerialName("channel_id")
     @get:JvmExposeBoxed
@@ -45,6 +46,14 @@ public class WelcomeScreenChannel internal constructor(
     @SerialName("emoji_name")
     public val emojiName: String?,
 ) {
+    override fun equals(other: Any?): Boolean =
+        this === other || other is WelcomeScreenChannel &&
+                arrayOf(channelId, description, emojiId, emojiName).contentEquals(
+                    arrayOf(other.channelId, other.description, other.emojiId, other.emojiName)
+                )
+
+    override fun hashCode(): Int = arrayOf(channelId, description, emojiId, emojiName).contentHashCode()
+
     override fun toString(): String =
         "WelcomeScreenChannel(channelId=$channelId, description=$description)"
 }

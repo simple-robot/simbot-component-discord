@@ -19,8 +19,8 @@ package love.forte.simbot.component.discord.model.voice
 
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
-import love.forte.simbot.component.discord.model.guild.GuildMember
 import love.forte.simbot.component.discord.common.DiscordId
+import love.forte.simbot.component.discord.model.guild.GuildMember
 import kotlin.jvm.JvmExposeBoxed
 import kotlin.time.Instant
 
@@ -44,8 +44,9 @@ import kotlin.time.Instant
  * @property suppress Whether the user is denied permission to speak.
  * @property requestToSpeakTimestamp When the user requested to speak.
  */
-@OptIn(ExperimentalStdlibApi::class)
+@OptIn(ExperimentalStdlibApi::class, ExperimentalValueClassesApi::class)
 @Serializable
+@WillBecomeValue
 public class VoiceState internal constructor(
     @SerialName("guild_id")
     @get:JvmExposeBoxed
@@ -73,6 +74,57 @@ public class VoiceState internal constructor(
     @SerialName("request_to_speak_timestamp")
     public val requestToSpeakTimestamp: Instant?,
 ) {
+    override fun equals(other: Any?): Boolean =
+        this === other || other is VoiceState &&
+                arrayOf(
+                    guildId,
+                    channelId,
+                    userId,
+                    member,
+                    sessionId,
+                    deaf,
+                    mute,
+                    selfDeaf,
+                    selfMute,
+                    selfStream,
+                    selfVideo,
+                    suppress,
+                    requestToSpeakTimestamp,
+                ).contentEquals(
+                    arrayOf(
+                        other.guildId,
+                        other.channelId,
+                        other.userId,
+                        other.member,
+                        other.sessionId,
+                        other.deaf,
+                        other.mute,
+                        other.selfDeaf,
+                        other.selfMute,
+                        other.selfStream,
+                        other.selfVideo,
+                        other.suppress,
+                        other.requestToSpeakTimestamp,
+                    )
+                )
+
+    override fun hashCode(): Int =
+        arrayOf(
+            guildId,
+            channelId,
+            userId,
+            member,
+            sessionId,
+            deaf,
+            mute,
+            selfDeaf,
+            selfMute,
+            selfStream,
+            selfVideo,
+            suppress,
+            requestToSpeakTimestamp,
+        ).contentHashCode()
+
     override fun toString(): String =
         "VoiceState(userId=$userId, channelId=$channelId, sessionId=$sessionId)"
 }

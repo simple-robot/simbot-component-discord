@@ -20,7 +20,6 @@ package love.forte.simbot.component.discord.model.guild
 import kotlinx.serialization.Serializable
 import kotlin.jvm.JvmExposeBoxed
 import kotlin.jvm.JvmInline
-import kotlin.jvm.JvmStatic
 
 /**
  * [Onboarding Mode](https://docs.discord.com/developers/resources/guild#guild-onboarding-object-onboarding-mode).
@@ -31,11 +30,12 @@ import kotlin.jvm.JvmStatic
  * @property value The raw Discord onboarding mode value.
  */
 @OptIn(ExperimentalStdlibApi::class)
+@Suppress("PropertyName")
 @JvmInline
 @JvmExposeBoxed
 @Serializable
 public value class OnboardingMode private constructor(public val value: Int) {
-    public companion object {
+    companion {
         /**
          * Raw default-channel-only mode value.
          */
@@ -49,22 +49,16 @@ public value class OnboardingMode private constructor(public val value: Int) {
         /**
          * Only default channels count toward onboarding constraints.
          */
-        @JvmStatic
-        @get:JvmExposeBoxed
         public val Default: OnboardingMode = OnboardingMode(DEFAULT_VALUE)
 
         /**
          * Default channels and questions count toward onboarding constraints.
          */
-        @JvmStatic
-        @get:JvmExposeBoxed
         public val Advanced: OnboardingMode = OnboardingMode(ADVANCED_VALUE)
 
         /**
          * Creates a mode from a raw Discord value.
          */
-        @JvmStatic
-        @JvmExposeBoxed
         public fun of(value: Int): OnboardingMode = OnboardingMode(value)
     }
 

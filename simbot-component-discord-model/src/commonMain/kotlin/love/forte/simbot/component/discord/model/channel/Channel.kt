@@ -19,8 +19,8 @@ package love.forte.simbot.component.discord.model.channel
 
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
-import love.forte.simbot.component.discord.model.user.User
 import love.forte.simbot.component.discord.common.DiscordId
+import love.forte.simbot.component.discord.model.user.User
 import kotlin.jvm.JvmExposeBoxed
 import kotlin.time.Instant
 
@@ -96,8 +96,9 @@ import kotlin.time.Instant
  *
  * @author ForteScarlet
  */
-@OptIn(ExperimentalStdlibApi::class)
+@OptIn(ExperimentalStdlibApi::class, ExperimentalValueClassesApi::class)
 @Serializable
+@WillBecomeValue
 public class Channel internal constructor(
     @get:JvmExposeBoxed
     public val id: DiscordId,
@@ -206,6 +207,51 @@ public class Channel internal constructor(
     @get:JvmExposeBoxed
     public val defaultForumLayout: ForumLayoutType? = null,
 ) {
+    private fun valueProperties(): Array<out Any?> =
+        arrayOf(
+            id,
+            type,
+            guildId,
+            position,
+            permissionOverwrites,
+            name,
+            topic,
+            nsfw,
+            lastMessageId,
+            bitrate,
+            userLimit,
+            rateLimitPerUser,
+            recipients,
+            icon,
+            ownerId,
+            applicationId,
+            managed,
+            parentId,
+            lastPinTimestamp,
+            rtcRegion,
+            videoQualityMode,
+            messageCount,
+            memberCount,
+            threadMetadata,
+            member,
+            defaultAutoArchiveDuration,
+            permissions,
+            appPermissions,
+            flags,
+            totalMessageSent,
+            availableTags,
+            appliedTags,
+            defaultReactionEmoji,
+            defaultThreadRateLimitPerUser,
+            defaultSortOrder,
+            defaultForumLayout,
+        )
+
+    override fun equals(other: Any?): Boolean =
+        this === other || other is Channel && valueProperties().contentEquals(other.valueProperties())
+
+    override fun hashCode(): Int = valueProperties().contentHashCode()
+
     override fun toString(): String =
         "Channel(id=$id, type=$type, name=$name)"
 }

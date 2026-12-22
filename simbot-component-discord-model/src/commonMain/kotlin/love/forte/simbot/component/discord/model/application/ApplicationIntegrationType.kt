@@ -20,7 +20,6 @@ package love.forte.simbot.component.discord.model.application
 import kotlinx.serialization.Serializable
 import kotlin.jvm.JvmExposeBoxed
 import kotlin.jvm.JvmInline
-import kotlin.jvm.JvmStatic
 
 /**
  * [Application Integration Types](https://docs.discord.com/developers/resources/application#application-integration-types).
@@ -34,12 +33,13 @@ import kotlin.jvm.JvmStatic
  *
  * @see Application
  */
+@Suppress("PropertyName")
 @OptIn(ExperimentalStdlibApi::class)
 @JvmInline
 @JvmExposeBoxed
 @Serializable
 public value class ApplicationIntegrationType private constructor(public val value: Int) {
-    public companion object {
+    companion {
         /**
          * Raw value for the guild installation context.
          */
@@ -53,22 +53,16 @@ public value class ApplicationIntegrationType private constructor(public val val
         /**
          * An application installation available to Discord servers.
          */
-        @JvmStatic
-        @get:JvmExposeBoxed
         public val GuildInstall: ApplicationIntegrationType = ApplicationIntegrationType(GUILD_INSTALL_VALUE)
 
         /**
          * An application installation available to individual users.
          */
-        @JvmStatic
-        @get:JvmExposeBoxed
         public val UserInstall: ApplicationIntegrationType = ApplicationIntegrationType(USER_INSTALL_VALUE)
 
         /**
          * Creates an [ApplicationIntegrationType] from a raw Discord value.
          */
-        @JvmStatic
-        @JvmExposeBoxed
         public fun of(value: Int): ApplicationIntegrationType = ApplicationIntegrationType(value)
     }
 

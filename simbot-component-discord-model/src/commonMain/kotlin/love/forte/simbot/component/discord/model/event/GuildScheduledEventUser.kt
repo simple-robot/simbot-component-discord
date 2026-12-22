@@ -19,9 +19,9 @@ package love.forte.simbot.component.discord.model.event
 
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
+import love.forte.simbot.component.discord.common.DiscordId
 import love.forte.simbot.component.discord.model.guild.GuildMember
 import love.forte.simbot.component.discord.model.user.User
-import love.forte.simbot.component.discord.common.DiscordId
 import kotlin.jvm.JvmExposeBoxed
 
 /**
@@ -33,8 +33,9 @@ import kotlin.jvm.JvmExposeBoxed
  * @property user The subscribed user.
  * @property member The user's guild member data, when included.
  */
-@OptIn(ExperimentalStdlibApi::class)
+@OptIn(ExperimentalStdlibApi::class, ExperimentalValueClassesApi::class)
 @Serializable
+@WillBecomeValue
 public class GuildScheduledEventUser internal constructor(
     @SerialName("guild_scheduled_event_id")
     @get:JvmExposeBoxed
@@ -42,7 +43,15 @@ public class GuildScheduledEventUser internal constructor(
     public val user: User,
     public val member: GuildMember? = null,
 ) {
+    override fun equals(other: Any?): Boolean =
+        this === other || other is GuildScheduledEventUser &&
+                arrayOf(guildScheduledEventId, user, member).contentEquals(
+                    arrayOf(other.guildScheduledEventId, other.user, other.member)
+                )
+
+    override fun hashCode(): Int = arrayOf(guildScheduledEventId, user, member).contentHashCode()
+
     override fun toString(): String =
         "GuildScheduledEventUser(guildScheduledEventId=$guildScheduledEventId, " +
-            "user=${user.id})"
+                "user=${user.id})"
 }

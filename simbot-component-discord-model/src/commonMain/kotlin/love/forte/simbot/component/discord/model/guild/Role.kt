@@ -19,8 +19,8 @@ package love.forte.simbot.component.discord.model.guild
 
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
-import love.forte.simbot.component.discord.model.permission.Permissions
 import love.forte.simbot.component.discord.common.DiscordId
+import love.forte.simbot.component.discord.model.permission.Permissions
 import kotlin.jvm.JvmExposeBoxed
 
 /**
@@ -43,8 +43,9 @@ import kotlin.jvm.JvmExposeBoxed
  * @property tags The role's integration or subscription metadata.
  * @property flags Additional role capability flags.
  */
-@OptIn(ExperimentalStdlibApi::class)
+@OptIn(ExperimentalStdlibApi::class, ExperimentalValueClassesApi::class)
 @Serializable
+@WillBecomeValue
 public class Role internal constructor(
     @get:JvmExposeBoxed
     public val id: DiscordId,
@@ -64,6 +65,31 @@ public class Role internal constructor(
     @get:JvmExposeBoxed
     public val flags: RoleFlags,
 ) {
+    override fun equals(other: Any?): Boolean =
+        this === other || other is Role &&
+                arrayOf(id, name, color, colors, hoist, icon, unicodeEmoji, position, permissions, managed, mentionable, tags, flags)
+                    .contentEquals(
+                        arrayOf(
+                            other.id,
+                            other.name,
+                            other.color,
+                            other.colors,
+                            other.hoist,
+                            other.icon,
+                            other.unicodeEmoji,
+                            other.position,
+                            other.permissions,
+                            other.managed,
+                            other.mentionable,
+                            other.tags,
+                            other.flags,
+                        )
+                    )
+
+    override fun hashCode(): Int =
+        arrayOf(id, name, color, colors, hoist, icon, unicodeEmoji, position, permissions, managed, mentionable, tags, flags)
+            .contentHashCode()
+
     override fun toString(): String =
         "Role(id=$id, name=$name, position=$position)"
 }

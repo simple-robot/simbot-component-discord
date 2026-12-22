@@ -20,7 +20,6 @@ package love.forte.simbot.component.discord.model.sticker
 import kotlinx.serialization.Serializable
 import kotlin.jvm.JvmExposeBoxed
 import kotlin.jvm.JvmInline
-import kotlin.jvm.JvmStatic
 
 /**
  * [Sticker Types](https://docs.discord.com/developers/resources/sticker#sticker-object-sticker-types).
@@ -31,11 +30,12 @@ import kotlin.jvm.JvmStatic
  * @property value The raw Discord sticker type value.
  */
 @OptIn(ExperimentalStdlibApi::class)
+@Suppress("PropertyName")
 @JvmInline
 @JvmExposeBoxed
 @Serializable
 public value class StickerType private constructor(public val value: Int) {
-    public companion object {
+    companion {
         /**
          * Raw value for [Standard].
          */
@@ -49,22 +49,16 @@ public value class StickerType private constructor(public val value: Int) {
         /**
          * An official sticker distributed in a sticker pack.
          */
-        @JvmStatic
-        @get:JvmExposeBoxed
         public val Standard: StickerType = StickerType(STANDARD_VALUE)
 
         /**
          * A sticker uploaded to a guild.
          */
-        @JvmStatic
-        @get:JvmExposeBoxed
         public val Guild: StickerType = StickerType(GUILD_VALUE)
 
         /**
          * Creates a type from a raw Discord value.
          */
-        @JvmStatic
-        @JvmExposeBoxed
         public fun of(value: Int): StickerType = StickerType(value)
     }
 

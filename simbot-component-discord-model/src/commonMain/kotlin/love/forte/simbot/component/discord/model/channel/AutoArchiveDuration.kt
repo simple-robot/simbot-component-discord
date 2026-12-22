@@ -20,7 +20,6 @@ package love.forte.simbot.component.discord.model.channel
 import kotlinx.serialization.Serializable
 import kotlin.jvm.JvmExposeBoxed
 import kotlin.jvm.JvmInline
-import kotlin.jvm.JvmStatic
 
 /**
  * Represents an automatic thread archive duration, in minutes.
@@ -38,11 +37,12 @@ import kotlin.jvm.JvmStatic
  * @property value The archive duration in minutes.
  */
 @OptIn(ExperimentalStdlibApi::class)
+@Suppress("PropertyName")
 @JvmInline
 @JvmExposeBoxed
 @Serializable
 public value class AutoArchiveDuration private constructor(public val value: Int) {
-    public companion object {
+    companion {
         /**
          * One hour, in minutes.
          */
@@ -66,36 +66,26 @@ public value class AutoArchiveDuration private constructor(public val value: Int
         /**
          * Automatically archive after one hour of inactivity.
          */
-        @JvmStatic
-        @get:JvmExposeBoxed
         public val OneHour: AutoArchiveDuration = AutoArchiveDuration(ONE_HOUR_VALUE)
 
         /**
          * Automatically archive after one day of inactivity.
          */
-        @JvmStatic
-        @get:JvmExposeBoxed
         public val OneDay: AutoArchiveDuration = AutoArchiveDuration(ONE_DAY_VALUE)
 
         /**
          * Automatically archive after three days of inactivity.
          */
-        @JvmStatic
-        @get:JvmExposeBoxed
         public val ThreeDays: AutoArchiveDuration = AutoArchiveDuration(THREE_DAYS_VALUE)
 
         /**
          * Automatically archive after seven days of inactivity.
          */
-        @JvmStatic
-        @get:JvmExposeBoxed
         public val SevenDays: AutoArchiveDuration = AutoArchiveDuration(SEVEN_DAYS_VALUE)
 
         /**
          * Creates an [AutoArchiveDuration] from any integer value.
          */
-        @JvmStatic
-        @JvmExposeBoxed
         public fun of(value: Int): AutoArchiveDuration = AutoArchiveDuration(value)
     }
 

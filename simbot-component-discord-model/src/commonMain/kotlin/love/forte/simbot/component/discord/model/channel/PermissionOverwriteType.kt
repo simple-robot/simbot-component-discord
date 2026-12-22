@@ -20,7 +20,6 @@ package love.forte.simbot.component.discord.model.channel
 import kotlinx.serialization.Serializable
 import kotlin.jvm.JvmExposeBoxed
 import kotlin.jvm.JvmInline
-import kotlin.jvm.JvmStatic
 
 /**
  * [Overwrite Object](https://docs.discord.com/developers/resources/channel#overwrite-object).
@@ -30,11 +29,12 @@ import kotlin.jvm.JvmStatic
  * @property value The raw Discord overwrite target type value.
  */
 @OptIn(ExperimentalStdlibApi::class)
+@Suppress("PropertyName")
 @JvmInline
 @JvmExposeBoxed
 @Serializable
 public value class PermissionOverwriteType private constructor(public val value: Int) {
-    public companion object {
+    companion {
         /**
          * Raw value for a role overwrite.
          */
@@ -48,22 +48,16 @@ public value class PermissionOverwriteType private constructor(public val value:
         /**
          * The overwrite targets a guild role.
          */
-        @JvmStatic
-        @get:JvmExposeBoxed
         public val Role: PermissionOverwriteType = PermissionOverwriteType(ROLE_VALUE)
 
         /**
          * The overwrite targets an individual guild member.
          */
-        @JvmStatic
-        @get:JvmExposeBoxed
         public val Member: PermissionOverwriteType = PermissionOverwriteType(MEMBER_VALUE)
 
         /**
          * Creates a [PermissionOverwriteType] from a raw Discord value.
          */
-        @JvmStatic
-        @JvmExposeBoxed
         public fun of(value: Int): PermissionOverwriteType = PermissionOverwriteType(value)
     }
 

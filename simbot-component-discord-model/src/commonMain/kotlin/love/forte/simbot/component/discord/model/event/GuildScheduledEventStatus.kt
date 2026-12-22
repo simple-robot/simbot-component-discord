@@ -20,7 +20,6 @@ package love.forte.simbot.component.discord.model.event
 import kotlinx.serialization.Serializable
 import kotlin.jvm.JvmExposeBoxed
 import kotlin.jvm.JvmInline
-import kotlin.jvm.JvmStatic
 
 /**
  * [Guild Scheduled Event Status](https://docs.discord.com/developers/resources/guild-scheduled-event#guild-scheduled-event-object-guild-scheduled-event-status).
@@ -31,11 +30,12 @@ import kotlin.jvm.JvmStatic
  * @property value The raw Discord scheduled event status value.
  */
 @OptIn(ExperimentalStdlibApi::class)
+@Suppress("PropertyName")
 @JvmInline
 @JvmExposeBoxed
 @Serializable
 public value class GuildScheduledEventStatus private constructor(public val value: Int) {
-    public companion object {
+    companion {
         /**
          * Raw scheduled status value.
          */
@@ -59,40 +59,30 @@ public value class GuildScheduledEventStatus private constructor(public val valu
         /**
          * The event has not started.
          */
-        @JvmStatic
-        @get:JvmExposeBoxed
         public val Scheduled: GuildScheduledEventStatus =
             GuildScheduledEventStatus(SCHEDULED_VALUE)
 
         /**
          * The event is currently active.
          */
-        @JvmStatic
-        @get:JvmExposeBoxed
         public val Active: GuildScheduledEventStatus =
             GuildScheduledEventStatus(ACTIVE_VALUE)
 
         /**
          * The event has completed.
          */
-        @JvmStatic
-        @get:JvmExposeBoxed
         public val Completed: GuildScheduledEventStatus =
             GuildScheduledEventStatus(COMPLETED_VALUE)
 
         /**
          * The event was canceled.
          */
-        @JvmStatic
-        @get:JvmExposeBoxed
         public val Canceled: GuildScheduledEventStatus =
             GuildScheduledEventStatus(CANCELED_VALUE)
 
         /**
          * Creates a status from a raw Discord value.
          */
-        @JvmStatic
-        @JvmExposeBoxed
         public fun of(value: Int): GuildScheduledEventStatus =
             GuildScheduledEventStatus(value)
     }

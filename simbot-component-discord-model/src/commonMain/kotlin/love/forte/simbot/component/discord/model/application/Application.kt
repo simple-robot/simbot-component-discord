@@ -19,10 +19,10 @@ package love.forte.simbot.component.discord.model.application
 
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
+import love.forte.simbot.component.discord.common.DiscordId
 import love.forte.simbot.component.discord.model.guild.PartialGuild
 import love.forte.simbot.component.discord.model.team.Team
 import love.forte.simbot.component.discord.model.user.User
-import love.forte.simbot.component.discord.common.DiscordId
 import kotlin.jvm.JvmExposeBoxed
 
 /**
@@ -66,7 +66,8 @@ import kotlin.jvm.JvmExposeBoxed
  *
  * @author ForteScarlet
  */
-@OptIn(ExperimentalStdlibApi::class)
+@WillBecomeValue
+@OptIn(ExperimentalStdlibApi::class, ExperimentalValueClassesApi::class)
 @Serializable
 public class Application internal constructor(
     @get:JvmExposeBoxed
@@ -131,4 +132,84 @@ public class Application internal constructor(
 ) {
     override fun toString(): String =
         "Application(id=$id, name=$name)"
+
+    override fun equals(other: Any?): Boolean {
+        if (this === other) return true
+        if (other !is Application) return false
+
+        if (botPublic != other.botPublic) return false
+        if (botRequireCodeGrant != other.botRequireCodeGrant) return false
+        if (flags != other.flags) return false
+        if (approximateGuildCount != other.approximateGuildCount) return false
+        if (approximateUserInstallCount != other.approximateUserInstallCount) return false
+        if (approximateUserAuthorizationCount != other.approximateUserAuthorizationCount) return false
+        if (id != other.id) return false
+        if (name != other.name) return false
+        if (icon != other.icon) return false
+        if (description != other.description) return false
+        if (rpcOrigins != other.rpcOrigins) return false
+        if (bot != other.bot) return false
+        if (termsOfServiceUrl != other.termsOfServiceUrl) return false
+        if (privacyPolicyUrl != other.privacyPolicyUrl) return false
+        if (owner != other.owner) return false
+        if (verifyKey != other.verifyKey) return false
+        if (team != other.team) return false
+        if (guildId != other.guildId) return false
+        if (guild != other.guild) return false
+        if (primarySkuId != other.primarySkuId) return false
+        if (slug != other.slug) return false
+        if (coverImage != other.coverImage) return false
+        if (flagsNew != other.flagsNew) return false
+        if (redirectUris != other.redirectUris) return false
+        if (interactionsEndpointUrl != other.interactionsEndpointUrl) return false
+        if (roleConnectionsVerificationUrl != other.roleConnectionsVerificationUrl) return false
+        if (eventWebhooksUrl != other.eventWebhooksUrl) return false
+        if (eventWebhooksStatus != other.eventWebhooksStatus) return false
+        if (eventWebhooksTypes != other.eventWebhooksTypes) return false
+        if (tags != other.tags) return false
+        if (installParams != other.installParams) return false
+        if (integrationTypesConfig != other.integrationTypesConfig) return false
+        if (customInstallUrl != other.customInstallUrl) return false
+
+        return true
+    }
+
+    override fun hashCode(): Int {
+        var result = botPublic.hashCode()
+        result = 31 * result + botRequireCodeGrant.hashCode()
+        result = 31 * result + flags.hashCode()
+        result = 31 * result + approximateGuildCount.hashCode()
+        result = 31 * result + approximateUserInstallCount.hashCode()
+        result = 31 * result + approximateUserAuthorizationCount.hashCode()
+        result = 31 * result + id.hashCode()
+        result = 31 * result + name.hashCode()
+        result = 31 * result + icon.hashCode()
+        result = 31 * result + description.hashCode()
+        result = 31 * result + rpcOrigins.hashCode()
+        result = 31 * result + bot.hashCode()
+        result = 31 * result + termsOfServiceUrl.hashCode()
+        result = 31 * result + privacyPolicyUrl.hashCode()
+        result = 31 * result + owner.hashCode()
+        result = 31 * result + verifyKey.hashCode()
+        result = 31 * result + team.hashCode()
+        result = 31 * result + guildId.hashCode()
+        result = 31 * result + guild.hashCode()
+        result = 31 * result + primarySkuId.hashCode()
+        result = 31 * result + slug.hashCode()
+        result = 31 * result + coverImage.hashCode()
+        result = 31 * result + flagsNew.hashCode()
+        result = 31 * result + redirectUris.hashCode()
+        result = 31 * result + interactionsEndpointUrl.hashCode()
+        result = 31 * result + roleConnectionsVerificationUrl.hashCode()
+        result = 31 * result + eventWebhooksUrl.hashCode()
+        result = 31 * result + eventWebhooksStatus.hashCode()
+        result = 31 * result + eventWebhooksTypes.hashCode()
+        result = 31 * result + tags.hashCode()
+        result = 31 * result + installParams.hashCode()
+        result = 31 * result + integrationTypesConfig.hashCode()
+        result = 31 * result + customInstallUrl.hashCode()
+        return result
+    }
+
+
 }

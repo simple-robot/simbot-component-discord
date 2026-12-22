@@ -32,8 +32,9 @@ import kotlin.jvm.JvmExposeBoxed
  * @property name The sticker name.
  * @property formatType The sticker media format.
  */
-@OptIn(ExperimentalStdlibApi::class)
+@OptIn(ExperimentalStdlibApi::class, ExperimentalValueClassesApi::class)
 @Serializable
+@WillBecomeValue
 public class StickerItem internal constructor(
     @get:JvmExposeBoxed
     public val id: DiscordId,
@@ -42,6 +43,12 @@ public class StickerItem internal constructor(
     @get:JvmExposeBoxed
     public val formatType: StickerFormatType,
 ) {
+    override fun equals(other: Any?): Boolean =
+        this === other || other is StickerItem &&
+                arrayOf(id, name, formatType).contentEquals(arrayOf(other.id, other.name, other.formatType))
+
+    override fun hashCode(): Int = arrayOf(id, name, formatType).contentHashCode()
+
     override fun toString(): String =
         "StickerItem(id=$id, name=$name, formatType=$formatType)"
 }

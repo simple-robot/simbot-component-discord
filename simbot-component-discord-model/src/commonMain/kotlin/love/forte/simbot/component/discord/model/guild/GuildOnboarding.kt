@@ -33,8 +33,9 @@ import kotlin.jvm.JvmExposeBoxed
  * @property enabled Whether onboarding is enabled.
  * @property mode The onboarding constraint mode.
  */
-@OptIn(ExperimentalStdlibApi::class)
+@OptIn(ExperimentalStdlibApi::class, ExperimentalValueClassesApi::class)
 @Serializable
+@WillBecomeValue
 public class GuildOnboarding internal constructor(
     @SerialName("guild_id")
     @get:JvmExposeBoxed
@@ -46,6 +47,14 @@ public class GuildOnboarding internal constructor(
     @get:JvmExposeBoxed
     public val mode: OnboardingMode,
 ) {
+    override fun equals(other: Any?): Boolean =
+        this === other || other is GuildOnboarding &&
+                arrayOf(guildId, prompts, defaultChannelIds, enabled, mode).contentEquals(
+                    arrayOf(other.guildId, other.prompts, other.defaultChannelIds, other.enabled, other.mode)
+                )
+
+    override fun hashCode(): Int = arrayOf(guildId, prompts, defaultChannelIds, enabled, mode).contentHashCode()
+
     override fun toString(): String =
         "GuildOnboarding(guildId=$guildId, enabled=$enabled, mode=$mode)"
 }

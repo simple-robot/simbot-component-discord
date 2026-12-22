@@ -19,9 +19,9 @@ package love.forte.simbot.component.discord.model.guild
 
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
+import love.forte.simbot.component.discord.common.DiscordId
 import love.forte.simbot.component.discord.model.emoji.Emoji
 import love.forte.simbot.component.discord.model.sticker.Sticker
-import love.forte.simbot.component.discord.common.DiscordId
 import kotlin.jvm.JvmExposeBoxed
 
 /**
@@ -42,8 +42,9 @@ import kotlin.jvm.JvmExposeBoxed
  * @property description The guild description.
  * @property stickers The guild's custom stickers.
  */
-@OptIn(ExperimentalStdlibApi::class)
+@OptIn(ExperimentalStdlibApi::class, ExperimentalValueClassesApi::class)
 @Serializable
+@WillBecomeValue
 public class GuildPreview internal constructor(
     @get:JvmExposeBoxed
     public val id: DiscordId,
@@ -61,7 +62,52 @@ public class GuildPreview internal constructor(
     public val description: String?,
     public val stickers: List<Sticker>,
 ) {
+    override fun equals(other: Any?): Boolean =
+        this === other || other is GuildPreview &&
+                arrayOf(
+                    id,
+                    name,
+                    icon,
+                    splash,
+                    discoverySplash,
+                    emojis,
+                    features,
+                    approximateMemberCount,
+                    approximatePresenceCount,
+                    description,
+                    stickers,
+                ).contentEquals(
+                    arrayOf(
+                        other.id,
+                        other.name,
+                        other.icon,
+                        other.splash,
+                        other.discoverySplash,
+                        other.emojis,
+                        other.features,
+                        other.approximateMemberCount,
+                        other.approximatePresenceCount,
+                        other.description,
+                        other.stickers,
+                    )
+                )
+
+    override fun hashCode(): Int =
+        arrayOf(
+            id,
+            name,
+            icon,
+            splash,
+            discoverySplash,
+            emojis,
+            features,
+            approximateMemberCount,
+            approximatePresenceCount,
+            description,
+            stickers,
+        ).contentHashCode()
+
     override fun toString(): String =
         "GuildPreview(id=$id, name=$name, " +
-            "approximateMemberCount=$approximateMemberCount)"
+                "approximateMemberCount=$approximateMemberCount)"
 }

@@ -20,7 +20,6 @@ package love.forte.simbot.component.discord.model.guild
 import kotlinx.serialization.Serializable
 import kotlin.jvm.JvmExposeBoxed
 import kotlin.jvm.JvmInline
-import kotlin.jvm.JvmStatic
 
 /**
  * [Guild Member Flags](https://docs.discord.com/developers/resources/guild#guild-member-object-guild-member-flags).
@@ -31,19 +30,16 @@ import kotlin.jvm.JvmStatic
  * @property value The raw guild member flags bit field.
  */
 @OptIn(ExperimentalStdlibApi::class)
+@Suppress("PropertyName")
 @JvmInline
 @JvmExposeBoxed
 @Serializable
 public value class GuildMemberFlags private constructor(public val value: Long) {
-    public companion object {
+    companion {
         /** An empty guild member flags bit field. */
-        @JvmStatic
-        @get:JvmExposeBoxed
         public val None: GuildMemberFlags = GuildMemberFlags(0L)
 
         /** Creates flags from a raw Discord bit field. */
-        @JvmStatic
-        @JvmExposeBoxed
         public fun of(value: Long): GuildMemberFlags = GuildMemberFlags(value)
     }
 

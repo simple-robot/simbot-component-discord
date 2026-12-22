@@ -29,11 +29,19 @@ import kotlinx.serialization.Serializable
  *
  * @author ForteScarlet
  */
+@OptIn(ExperimentalValueClassesApi::class)
+@WillBecomeValue
 @Serializable
 public class InstallParams internal constructor(
     public val scopes: List<String> = emptyList(),
     public val permissions: String,
 ) {
+    override fun equals(other: Any?): Boolean =
+        this === other || other is InstallParams &&
+                arrayOf(scopes, permissions).contentEquals(arrayOf(other.scopes, other.permissions))
+
+    override fun hashCode(): Int = arrayOf(scopes, permissions).contentHashCode()
+
     override fun toString(): String =
         "InstallParams(scopes=$scopes, permissions=$permissions)"
 }

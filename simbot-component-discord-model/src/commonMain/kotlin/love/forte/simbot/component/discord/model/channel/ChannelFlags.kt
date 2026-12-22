@@ -20,7 +20,6 @@ package love.forte.simbot.component.discord.model.channel
 import kotlinx.serialization.Serializable
 import kotlin.jvm.JvmExposeBoxed
 import kotlin.jvm.JvmInline
-import kotlin.jvm.JvmStatic
 
 /**
  * A Discord channel flags bit field.
@@ -40,15 +39,14 @@ import kotlin.jvm.JvmStatic
  */
 @OptIn(ExperimentalStdlibApi::class)
 @JvmExposeBoxed
+@Suppress("PropertyName")
 @JvmInline
 @Serializable
 public value class ChannelFlags private constructor(public val value: Long) {
-    public companion object {
+    companion {
         /**
          * An empty channel flags bit field.
          */
-        @JvmStatic
-        @get:JvmExposeBoxed
         public val None: ChannelFlags = ChannelFlags(0L)
 
         /**
@@ -56,8 +54,6 @@ public value class ChannelFlags private constructor(public val value: Long) {
          *
          * Unknown bits are preserved.
          */
-        @JvmStatic
-        @JvmExposeBoxed
         public fun of(value: Long): ChannelFlags =
             ChannelFlags(value)
     }

@@ -19,8 +19,8 @@ package love.forte.simbot.component.discord.model.guild
 
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
-import love.forte.simbot.component.discord.model.emoji.Emoji
 import love.forte.simbot.component.discord.common.DiscordId
+import love.forte.simbot.component.discord.model.emoji.Emoji
 import kotlin.jvm.JvmExposeBoxed
 
 /**
@@ -39,8 +39,9 @@ import kotlin.jvm.JvmExposeBoxed
  * @property title The option title.
  * @property description The option description.
  */
-@OptIn(ExperimentalStdlibApi::class)
+@OptIn(ExperimentalStdlibApi::class, ExperimentalValueClassesApi::class)
 @Serializable
+@WillBecomeValue
 public class OnboardingPromptOption internal constructor(
     @get:JvmExposeBoxed
     public val id: DiscordId,
@@ -59,6 +60,25 @@ public class OnboardingPromptOption internal constructor(
     public val title: String,
     public val description: String?,
 ) {
+    override fun equals(other: Any?): Boolean =
+        this === other || other is OnboardingPromptOption &&
+                arrayOf(id, channelIds, roleIds, emoji, emojiId, emojiName, emojiAnimated, title, description).contentEquals(
+                    arrayOf(
+                        other.id,
+                        other.channelIds,
+                        other.roleIds,
+                        other.emoji,
+                        other.emojiId,
+                        other.emojiName,
+                        other.emojiAnimated,
+                        other.title,
+                        other.description,
+                    )
+                )
+
+    override fun hashCode(): Int =
+        arrayOf(id, channelIds, roleIds, emoji, emojiId, emojiName, emojiAnimated, title, description).contentHashCode()
+
     override fun toString(): String =
         "OnboardingPromptOption(id=$id, title=$title)"
 }

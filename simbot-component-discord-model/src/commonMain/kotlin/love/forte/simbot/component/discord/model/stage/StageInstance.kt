@@ -35,8 +35,9 @@ import kotlin.jvm.JvmExposeBoxed
  * @property discoverableDisabled Whether Stage Discovery is disabled.
  * @property guildScheduledEventId The associated scheduled event ID.
  */
-@OptIn(ExperimentalStdlibApi::class)
+@OptIn(ExperimentalStdlibApi::class, ExperimentalValueClassesApi::class)
 @Serializable
+@WillBecomeValue
 public class StageInstance internal constructor(
     @get:JvmExposeBoxed
     public val id: DiscordId,
@@ -56,6 +57,23 @@ public class StageInstance internal constructor(
     @get:JvmExposeBoxed
     public val guildScheduledEventId: DiscordId?,
 ) {
+    override fun equals(other: Any?): Boolean =
+        this === other || other is StageInstance &&
+                arrayOf(id, guildId, channelId, topic, privacyLevel, discoverableDisabled, guildScheduledEventId).contentEquals(
+                    arrayOf(
+                        other.id,
+                        other.guildId,
+                        other.channelId,
+                        other.topic,
+                        other.privacyLevel,
+                        other.discoverableDisabled,
+                        other.guildScheduledEventId,
+                    )
+                )
+
+    override fun hashCode(): Int =
+        arrayOf(id, guildId, channelId, topic, privacyLevel, discoverableDisabled, guildScheduledEventId).contentHashCode()
+
     override fun toString(): String =
         "StageInstance(id=$id, guildId=$guildId, channelId=$channelId, topic=$topic)"
 }

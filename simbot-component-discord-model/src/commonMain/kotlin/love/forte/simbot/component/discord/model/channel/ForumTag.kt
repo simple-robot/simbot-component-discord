@@ -34,8 +34,9 @@ import kotlin.jvm.JvmExposeBoxed
  * @property emojiId The custom emoji ID for the tag, when present.
  * @property emojiName The Unicode emoji name for the tag, when present.
  */
-@OptIn(ExperimentalStdlibApi::class)
+@OptIn(ExperimentalStdlibApi::class, ExperimentalValueClassesApi::class)
 @Serializable
+@WillBecomeValue
 public class ForumTag internal constructor(
     @get:JvmExposeBoxed
     public val id: DiscordId,
@@ -47,6 +48,14 @@ public class ForumTag internal constructor(
     @SerialName("emoji_name")
     public val emojiName: String? = null,
 ) {
+    override fun equals(other: Any?): Boolean =
+        this === other || other is ForumTag &&
+                arrayOf(id, name, moderated, emojiId, emojiName).contentEquals(
+                    arrayOf(other.id, other.name, other.moderated, other.emojiId, other.emojiName)
+                )
+
+    override fun hashCode(): Int = arrayOf(id, name, moderated, emojiId, emojiName).contentHashCode()
+
     override fun toString(): String =
         "ForumTag(id=$id, name=$name, moderated=$moderated)"
 }

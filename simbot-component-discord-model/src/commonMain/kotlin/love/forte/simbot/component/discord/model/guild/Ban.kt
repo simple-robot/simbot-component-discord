@@ -30,9 +30,16 @@ import love.forte.simbot.component.discord.model.user.User
  * @property user The banned user.
  */
 @Serializable
+@OptIn(ExperimentalValueClassesApi::class)
+@WillBecomeValue
 public class Ban internal constructor(
     public val reason: String?,
     public val user: User,
 ) {
+    override fun equals(other: Any?): Boolean =
+        this === other || other is Ban && arrayOf(reason, user).contentEquals(arrayOf(other.reason, other.user))
+
+    override fun hashCode(): Int = arrayOf(reason, user).contentHashCode()
+
     override fun toString(): String = "Ban(user=${user.id}, reason=$reason)"
 }

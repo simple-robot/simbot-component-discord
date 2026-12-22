@@ -36,6 +36,8 @@ import kotlin.time.Instant
  * @property createTimestamp When the thread was created, when provided by Discord.
  */
 @Serializable
+@OptIn(ExperimentalValueClassesApi::class)
+@WillBecomeValue
 public class ThreadMetadata internal constructor(
     public val archived: Boolean,
     @SerialName("auto_archive_duration")
@@ -47,7 +49,23 @@ public class ThreadMetadata internal constructor(
     @SerialName("create_timestamp")
     public val createTimestamp: Instant? = null,
 ) {
+    override fun equals(other: Any?): Boolean =
+        this === other || other is ThreadMetadata &&
+                arrayOf(archived, autoArchiveDuration, archiveTimestamp, locked, invitable, createTimestamp).contentEquals(
+                    arrayOf(
+                        other.archived,
+                        other.autoArchiveDuration,
+                        other.archiveTimestamp,
+                        other.locked,
+                        other.invitable,
+                        other.createTimestamp,
+                    )
+                )
+
+    override fun hashCode(): Int =
+        arrayOf(archived, autoArchiveDuration, archiveTimestamp, locked, invitable, createTimestamp).contentHashCode()
+
     override fun toString(): String =
         "ThreadMetadata(archived=$archived, " +
-            "autoArchiveDuration=$autoArchiveDuration, locked=$locked)"
+                "autoArchiveDuration=$autoArchiveDuration, locked=$locked)"
 }

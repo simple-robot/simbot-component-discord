@@ -48,8 +48,9 @@ import kotlin.jvm.JvmExposeBoxed
  * @property collectibles Data for the user's collectibles.
  * @property primaryGuild The user's primary guild identity data.
  */
-@OptIn(ExperimentalStdlibApi::class)
+@OptIn(ExperimentalStdlibApi::class, ExperimentalValueClassesApi::class)
 @Serializable
+@WillBecomeValue
 public class User internal constructor(
     @get:JvmExposeBoxed
     public val id: DiscordId,
@@ -80,7 +81,75 @@ public class User internal constructor(
     @SerialName("primary_guild")
     public val primaryGuild: UserPrimaryGuild? = null,
 ) {
+    override fun equals(other: Any?): Boolean =
+        this === other || other is User &&
+                arrayOf(
+                    id,
+                    username,
+                    discriminator,
+                    globalName,
+                    avatar,
+                    bot,
+                    system,
+                    mfaEnabled,
+                    banner,
+                    accentColor,
+                    locale,
+                    verified,
+                    email,
+                    flags,
+                    premiumType,
+                    publicFlags,
+                    avatarDecorationData,
+                    collectibles,
+                    primaryGuild,
+                ).contentEquals(
+                    arrayOf(
+                        other.id,
+                        other.username,
+                        other.discriminator,
+                        other.globalName,
+                        other.avatar,
+                        other.bot,
+                        other.system,
+                        other.mfaEnabled,
+                        other.banner,
+                        other.accentColor,
+                        other.locale,
+                        other.verified,
+                        other.email,
+                        other.flags,
+                        other.premiumType,
+                        other.publicFlags,
+                        other.avatarDecorationData,
+                        other.collectibles,
+                        other.primaryGuild,
+                    )
+                )
+
+    override fun hashCode(): Int =
+        arrayOf(
+            id,
+            username,
+            discriminator,
+            globalName,
+            avatar,
+            bot,
+            system,
+            mfaEnabled,
+            banner,
+            accentColor,
+            locale,
+            verified,
+            email,
+            flags,
+            premiumType,
+            publicFlags,
+            avatarDecorationData,
+            collectibles,
+            primaryGuild,
+        ).contentHashCode()
+
     override fun toString(): String =
         "User(id=$id, username=$username)"
 }
-

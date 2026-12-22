@@ -20,7 +20,6 @@ package love.forte.simbot.component.discord.model.team
 import kotlinx.serialization.Serializable
 import kotlin.jvm.JvmExposeBoxed
 import kotlin.jvm.JvmInline
-import kotlin.jvm.JvmStatic
 
 /**
  * [Team Membership State Enum](https://docs.discord.com/developers/topics/teams#data-models-team-membership-state-enum).
@@ -30,11 +29,12 @@ import kotlin.jvm.JvmStatic
  * @property value The raw Discord membership state value.
  */
 @OptIn(ExperimentalStdlibApi::class)
+@Suppress("PropertyName")
 @JvmInline
 @JvmExposeBoxed
 @Serializable
 public value class TeamMembershipState private constructor(public val value: Int) {
-    public companion object {
+    companion {
         /**
          * Raw value for an invited team member.
          */
@@ -48,22 +48,16 @@ public value class TeamMembershipState private constructor(public val value: Int
         /**
          * The member has been invited but has not accepted.
          */
-        @JvmStatic
-        @get:JvmExposeBoxed
         public val Invited: TeamMembershipState = TeamMembershipState(INVITED_VALUE)
 
         /**
          * The member has accepted the invitation.
          */
-        @JvmStatic
-        @get:JvmExposeBoxed
         public val Accepted: TeamMembershipState = TeamMembershipState(ACCEPTED_VALUE)
 
         /**
          * Creates a [TeamMembershipState] from a raw Discord value.
          */
-        @JvmStatic
-        @JvmExposeBoxed
         public fun of(value: Int): TeamMembershipState = TeamMembershipState(value)
     }
 

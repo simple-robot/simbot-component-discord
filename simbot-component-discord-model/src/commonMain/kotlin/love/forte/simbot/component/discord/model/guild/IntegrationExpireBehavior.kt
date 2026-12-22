@@ -20,7 +20,6 @@ package love.forte.simbot.component.discord.model.guild
 import kotlinx.serialization.Serializable
 import kotlin.jvm.JvmExposeBoxed
 import kotlin.jvm.JvmInline
-import kotlin.jvm.JvmStatic
 
 /**
  * [Integration Expire Behaviors](https://docs.discord.com/developers/resources/guild#integration-object-integration-expire-behaviors).
@@ -31,11 +30,12 @@ import kotlin.jvm.JvmStatic
  * @property value The raw Discord integration expiration behavior value.
  */
 @OptIn(ExperimentalStdlibApi::class)
+@Suppress("PropertyName")
 @JvmInline
 @JvmExposeBoxed
 @Serializable
 public value class IntegrationExpireBehavior private constructor(public val value: Int) {
-    public companion object {
+    companion {
         /**
          * Raw value for [RemoveRole].
          */
@@ -49,23 +49,17 @@ public value class IntegrationExpireBehavior private constructor(public val valu
         /**
          * Remove the integration's subscriber role.
          */
-        @JvmStatic
-        @get:JvmExposeBoxed
         public val RemoveRole: IntegrationExpireBehavior =
             IntegrationExpireBehavior(REMOVE_ROLE_VALUE)
 
         /**
          * Remove the expired subscriber from the guild.
          */
-        @JvmStatic
-        @get:JvmExposeBoxed
         public val Kick: IntegrationExpireBehavior = IntegrationExpireBehavior(KICK_VALUE)
 
         /**
          * Creates a behavior from a raw Discord value.
          */
-        @JvmStatic
-        @JvmExposeBoxed
         public fun of(value: Int): IntegrationExpireBehavior =
             IntegrationExpireBehavior(value)
     }

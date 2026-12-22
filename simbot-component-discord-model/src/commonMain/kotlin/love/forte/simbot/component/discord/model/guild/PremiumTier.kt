@@ -20,7 +20,6 @@ package love.forte.simbot.component.discord.model.guild
 import kotlinx.serialization.Serializable
 import kotlin.jvm.JvmExposeBoxed
 import kotlin.jvm.JvmInline
-import kotlin.jvm.JvmStatic
 
 /**
  * [Premium Tier](https://docs.discord.com/developers/resources/guild#guild-object-premium-tier).
@@ -31,11 +30,12 @@ import kotlin.jvm.JvmStatic
  * @property value The raw Discord premium tier value.
  */
 @OptIn(ExperimentalStdlibApi::class)
+@Suppress("PropertyName")
 @JvmInline
 @JvmExposeBoxed
 @Serializable
 public value class PremiumTier private constructor(public val value: Int) {
-    public companion object {
+    companion {
         /**
          * Raw value for [None].
          */
@@ -59,36 +59,26 @@ public value class PremiumTier private constructor(public val value: Int) {
         /**
          * The guild has not unlocked Server Boost perks.
          */
-        @JvmStatic
-        @get:JvmExposeBoxed
         public val None: PremiumTier = PremiumTier(NONE_VALUE)
 
         /**
          * The guild has unlocked Server Boost level 1 perks.
          */
-        @JvmStatic
-        @get:JvmExposeBoxed
         public val Tier1: PremiumTier = PremiumTier(TIER_1_VALUE)
 
         /**
          * The guild has unlocked Server Boost level 2 perks.
          */
-        @JvmStatic
-        @get:JvmExposeBoxed
         public val Tier2: PremiumTier = PremiumTier(TIER_2_VALUE)
 
         /**
          * The guild has unlocked Server Boost level 3 perks.
          */
-        @JvmStatic
-        @get:JvmExposeBoxed
         public val Tier3: PremiumTier = PremiumTier(TIER_3_VALUE)
 
         /**
          * Creates a tier from a raw Discord value.
          */
-        @JvmStatic
-        @JvmExposeBoxed
         public fun of(value: Int): PremiumTier = PremiumTier(value)
     }
 

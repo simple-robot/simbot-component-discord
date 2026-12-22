@@ -83,7 +83,7 @@ public interface RateLimit {
      */
     public val scope: String
 
-    public companion object {
+    companion {
         /**
          * The number of requests that can be made
          */
@@ -150,14 +150,39 @@ public interface RateLimit {
  * @property code An error code for some limits
  *
  */
+@OptIn(ExperimentalValueClassesApi::class)
+@WillBecomeValue
 @Serializable
-public data class RateLimitResponse(
-    val message: String = "",
+public class RateLimitResponse(
+    public val message: String = "",
     @SerialName("retry_after")
-    val retryAfter: Double = 0.0,
-    val global: Boolean = false,
-    val code: Int? = null,
-)
+    public val retryAfter: Double = 0.0,
+    public val global: Boolean = false,
+    public val code: Int? = null,
+) {
+    override fun equals(other: Any?): Boolean {
+        if (this === other) return true
+        if (other !is RateLimitResponse) return false
+
+        if (message != other.message) return false
+        if (retryAfter.toBits() != other.retryAfter.toBits()) return false
+        if (global != other.global) return false
+        if (code != other.code) return false
+
+        return true
+    }
+
+    override fun hashCode(): Int {
+        var result = message.hashCode()
+        result = 31 * result + retryAfter.hashCode()
+        result = 31 * result + global.hashCode()
+        result = 31 * result + (code?.hashCode() ?: 0)
+        return result
+    }
+
+    override fun toString(): String =
+        "RateLimitResponse(message=$message, retryAfter=$retryAfter, global=$global, code=$code)"
+}
 
 /**
  * The duration to wait before submitting another request.
@@ -178,8 +203,10 @@ public val RateLimitResponse.retryAfterDuration: Duration
  * @property global The global rate-limit response header value.
  * @property scope The rate-limit scope response header value.
  */
+@OptIn(ExperimentalValueClassesApi::class)
+@WillBecomeValue
 @Serializable
-internal data class RateLimitData(
+internal class RateLimitData internal constructor(
     override val bucket: String,
     override val limit: Int,
     override val remaining: Int,
@@ -187,4 +214,42 @@ internal data class RateLimitData(
     override val resetAfter: Double,
     override val global: String,
     override val scope: String
-) : RateLimit
+) : RateLimit {
+    override fun toString(): String {
+        return "RateLimitData(" +
+                "bucket='$bucket', " +
+                "limit=$limit, " +
+                "remaining=$remaining, " +
+                "reset=$reset, " +
+                "resetAfter=$resetAfter, " +
+                "global='$global', " +
+                "scope='$scope')"
+    }
+
+    override fun equals(other: Any?): Boolean {
+        if (this === other) return true
+        if (other !is RateLimitData) return false
+
+        if (limit != other.limit) return false
+        if (remaining != other.remaining) return false
+        if (reset != other.reset) return false
+        if (resetAfter != other.resetAfter) return false
+        if (bucket != other.bucket) return false
+        if (global != other.global) return false
+        if (scope != other.scope) return false
+
+        return true
+    }
+
+    override fun hashCode(): Int {
+        var result = limit
+        result = 31 * result + remaining
+        result = 31 * result + reset
+        result = 31 * result + resetAfter.hashCode()
+        result = 31 * result + bucket.hashCode()
+        result = 31 * result + global.hashCode()
+        result = 31 * result + scope.hashCode()
+        return result
+    }
+
+}

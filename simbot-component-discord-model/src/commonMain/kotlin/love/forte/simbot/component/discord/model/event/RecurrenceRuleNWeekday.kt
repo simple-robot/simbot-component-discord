@@ -27,11 +27,24 @@ import kotlinx.serialization.Serializable
  * @property n The one-based week number, from 1 through 5.
  * @property day The weekday within that week.
  */
-@OptIn(ExperimentalStdlibApi::class)
+@OptIn(ExperimentalStdlibApi::class, ExperimentalValueClassesApi::class)
 @Serializable
+@WillBecomeValue
 public class RecurrenceRuleNWeekday internal constructor(
     public val n: Int,
     public val day: RecurrenceRuleWeekday,
 ) {
+    override fun equals(other: Any?): Boolean {
+        if (this === other) return true
+        if (other !is RecurrenceRuleNWeekday) return false
+
+        if (n != other.n) return false
+        if (day != other.day) return false
+
+        return true
+    }
+
+    override fun hashCode(): Int = 31 * n + day.hashCode()
+
     override fun toString(): String = "RecurrenceRuleNWeekday(n=$n, day=$day)"
 }

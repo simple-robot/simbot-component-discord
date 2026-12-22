@@ -19,8 +19,8 @@ package love.forte.simbot.component.discord.model.soundboard
 
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
-import love.forte.simbot.component.discord.model.user.User
 import love.forte.simbot.component.discord.common.DiscordId
+import love.forte.simbot.component.discord.model.user.User
 import kotlin.jvm.JvmExposeBoxed
 
 /**
@@ -38,8 +38,9 @@ import kotlin.jvm.JvmExposeBoxed
  * @property available Whether the sound can currently be used.
  * @property user The user that created the sound, when included.
  */
-@OptIn(ExperimentalStdlibApi::class)
+@OptIn(ExperimentalStdlibApi::class, ExperimentalValueClassesApi::class)
 @Serializable
+@WillBecomeValue
 public class SoundboardSound internal constructor(
     public val name: String,
     @SerialName("sound_id")
@@ -57,6 +58,24 @@ public class SoundboardSound internal constructor(
     public val available: Boolean,
     public val user: User? = null,
 ) {
+    override fun equals(other: Any?): Boolean =
+        this === other || other is SoundboardSound &&
+                arrayOf(name, soundId, volume, emojiId, emojiName, guildId, available, user).contentEquals(
+                    arrayOf(
+                        other.name,
+                        other.soundId,
+                        other.volume,
+                        other.emojiId,
+                        other.emojiName,
+                        other.guildId,
+                        other.available,
+                        other.user,
+                    )
+                )
+
+    override fun hashCode(): Int =
+        arrayOf(name, soundId, volume, emojiId, emojiName, guildId, available, user).contentHashCode()
+
     override fun toString(): String =
         "SoundboardSound(soundId=$soundId, name=$name, available=$available)"
 }

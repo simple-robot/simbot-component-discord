@@ -32,8 +32,9 @@ import kotlin.jvm.JvmExposeBoxed
  * @property tag The primary guild tag, when configured.
  * @property badge The primary guild badge, when configured.
  */
-@OptIn(ExperimentalStdlibApi::class)
+@OptIn(ExperimentalStdlibApi::class, ExperimentalValueClassesApi::class)
 @Serializable
+@WillBecomeValue
 public class UserPrimaryGuild internal constructor(
     @SerialName("identity_guild_id")
     @get:JvmExposeBoxed
@@ -43,6 +44,14 @@ public class UserPrimaryGuild internal constructor(
     public val tag: String? = null,
     public val badge: String? = null,
 ) {
+    override fun equals(other: Any?): Boolean =
+        this === other || other is UserPrimaryGuild &&
+                arrayOf(identityGuildId, identityEnabled, tag, badge).contentEquals(
+                    arrayOf(other.identityGuildId, other.identityEnabled, other.tag, other.badge)
+                )
+
+    override fun hashCode(): Int = arrayOf(identityGuildId, identityEnabled, tag, badge).contentHashCode()
+
     override fun toString(): String =
         "UserPrimaryGuild(identityGuildId=$identityGuildId, tag=$tag)"
 }

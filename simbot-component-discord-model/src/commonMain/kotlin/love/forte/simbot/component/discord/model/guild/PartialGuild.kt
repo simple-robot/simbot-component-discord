@@ -31,13 +31,20 @@ import kotlin.jvm.JvmExposeBoxed
  * @property name The guild name, when included.
  * @property icon The guild icon hash, when included.
  */
-@OptIn(ExperimentalStdlibApi::class)
+@OptIn(ExperimentalStdlibApi::class, ExperimentalValueClassesApi::class)
 @Serializable
+@WillBecomeValue
 public class PartialGuild internal constructor(
     @get:JvmExposeBoxed
     public val id: DiscordId,
     public val name: String? = null,
     public val icon: String? = null,
 ) {
+    override fun equals(other: Any?): Boolean =
+        this === other || other is PartialGuild &&
+                arrayOf(id, name, icon).contentEquals(arrayOf(other.id, other.name, other.icon))
+
+    override fun hashCode(): Int = arrayOf(id, name, icon).contentHashCode()
+
     override fun toString(): String = "PartialGuild(id=$id, name=$name)"
 }

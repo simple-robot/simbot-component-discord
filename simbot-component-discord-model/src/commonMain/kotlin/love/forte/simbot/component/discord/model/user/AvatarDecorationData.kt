@@ -30,14 +30,21 @@ import kotlin.jvm.JvmExposeBoxed
  * @property asset The avatar decoration asset hash.
  * @property skuId The SKU ID of the avatar decoration.
  */
-@OptIn(ExperimentalStdlibApi::class)
+@OptIn(ExperimentalStdlibApi::class, ExperimentalValueClassesApi::class)
 @Serializable
+@WillBecomeValue
 public class AvatarDecorationData internal constructor(
     public val asset: String,
     @SerialName("sku_id")
     @get:JvmExposeBoxed
     public val skuId: DiscordId,
 ) {
+    override fun equals(other: Any?): Boolean =
+        this === other || other is AvatarDecorationData &&
+                arrayOf(asset, skuId).contentEquals(arrayOf(other.asset, other.skuId))
+
+    override fun hashCode(): Int = arrayOf(asset, skuId).contentHashCode()
+
     override fun toString(): String =
         "AvatarDecorationData(skuId=$skuId, asset=$asset)"
 }

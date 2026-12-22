@@ -20,7 +20,6 @@ package love.forte.simbot.component.discord.model.guild
 import kotlinx.serialization.Serializable
 import kotlin.jvm.JvmExposeBoxed
 import kotlin.jvm.JvmInline
-import kotlin.jvm.JvmStatic
 
 /**
  * [System Channel Flags](https://docs.discord.com/developers/resources/guild#guild-object-system-channel-flags).
@@ -31,23 +30,19 @@ import kotlin.jvm.JvmStatic
  * @property value The raw system channel flags bit field.
  */
 @OptIn(ExperimentalStdlibApi::class)
+@Suppress("PropertyName")
 @JvmInline
 @JvmExposeBoxed
 @Serializable
 public value class SystemChannelFlags private constructor(public val value: Long) {
-    public companion object {
+    companion {
         /** An empty system channel flags bit field. */
-        @JvmStatic
-        @get:JvmExposeBoxed
         public val None: SystemChannelFlags = SystemChannelFlags(0L)
 
         /** Creates flags from a raw Discord bit field. */
-        @JvmStatic
-        @JvmExposeBoxed
         public fun of(value: Long): SystemChannelFlags = SystemChannelFlags(value)
     }
 
-    @JvmExposeBoxed
     public operator fun plus(other: SystemChannelFlags): SystemChannelFlags =
         SystemChannelFlags(value or other.value)
 

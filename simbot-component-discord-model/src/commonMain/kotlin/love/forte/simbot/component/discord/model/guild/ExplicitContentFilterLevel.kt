@@ -20,7 +20,6 @@ package love.forte.simbot.component.discord.model.guild
 import kotlinx.serialization.Serializable
 import kotlin.jvm.JvmExposeBoxed
 import kotlin.jvm.JvmInline
-import kotlin.jvm.JvmStatic
 
 /**
  * [Explicit Content Filter Level](https://docs.discord.com/developers/resources/guild#guild-object-explicit-content-filter-level).
@@ -31,11 +30,12 @@ import kotlin.jvm.JvmStatic
  * @property value The raw Discord explicit content filter value.
  */
 @OptIn(ExperimentalStdlibApi::class)
+@Suppress("PropertyName")
 @JvmInline
 @JvmExposeBoxed
 @Serializable
 public value class ExplicitContentFilterLevel private constructor(public val value: Int) {
-    public companion object {
+    companion {
         /**
          * Raw value for [Disabled].
          */
@@ -54,32 +54,24 @@ public value class ExplicitContentFilterLevel private constructor(public val val
         /**
          * Media content is not scanned.
          */
-        @JvmStatic
-        @get:JvmExposeBoxed
         public val Disabled: ExplicitContentFilterLevel =
             ExplicitContentFilterLevel(DISABLED_VALUE)
 
         /**
          * Media content from members without roles is scanned.
          */
-        @JvmStatic
-        @get:JvmExposeBoxed
         public val MembersWithoutRoles: ExplicitContentFilterLevel =
             ExplicitContentFilterLevel(MEMBERS_WITHOUT_ROLES_VALUE)
 
         /**
          * Media content from all members is scanned.
          */
-        @JvmStatic
-        @get:JvmExposeBoxed
         public val AllMembers: ExplicitContentFilterLevel =
             ExplicitContentFilterLevel(ALL_MEMBERS_VALUE)
 
         /**
          * Creates a level from a raw Discord value.
          */
-        @JvmStatic
-        @JvmExposeBoxed
         public fun of(value: Int): ExplicitContentFilterLevel =
             ExplicitContentFilterLevel(value)
     }

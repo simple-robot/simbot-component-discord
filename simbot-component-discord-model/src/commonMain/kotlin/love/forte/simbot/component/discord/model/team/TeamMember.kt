@@ -19,8 +19,8 @@ package love.forte.simbot.component.discord.model.team
 
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
-import love.forte.simbot.component.discord.model.user.User
 import love.forte.simbot.component.discord.common.DiscordId
+import love.forte.simbot.component.discord.model.user.User
 import kotlin.jvm.JvmExposeBoxed
 
 /**
@@ -34,8 +34,9 @@ import kotlin.jvm.JvmExposeBoxed
  * @property role The member's team role.
  * @property permissions The member's permissions, when included by Discord.
  */
-@OptIn(ExperimentalStdlibApi::class)
+@OptIn(ExperimentalStdlibApi::class, ExperimentalValueClassesApi::class)
 @Serializable
+@WillBecomeValue
 public class TeamMember internal constructor(
     @SerialName("membership_state")
     @get:JvmExposeBoxed
@@ -47,6 +48,14 @@ public class TeamMember internal constructor(
     public val role: String,
     public val permissions: List<String>? = null,
 ) {
+    override fun equals(other: Any?): Boolean =
+        this === other || other is TeamMember &&
+                arrayOf(membershipState, teamId, user, role, permissions).contentEquals(
+                    arrayOf(other.membershipState, other.teamId, other.user, other.role, other.permissions)
+                )
+
+    override fun hashCode(): Int = arrayOf(membershipState, teamId, user, role, permissions).contentHashCode()
+
     override fun toString(): String =
         "TeamMember(teamId=$teamId, userId=${user.id}, role=$role)"
 }

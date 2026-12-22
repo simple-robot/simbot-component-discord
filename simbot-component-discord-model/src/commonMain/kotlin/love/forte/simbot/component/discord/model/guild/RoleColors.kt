@@ -30,6 +30,8 @@ import kotlinx.serialization.Serializable
  * @property tertiaryColor The optional tertiary holographic color.
  */
 @Serializable
+@OptIn(ExperimentalValueClassesApi::class)
+@WillBecomeValue
 public class RoleColors internal constructor(
     @SerialName("primary_color")
     public val primaryColor: Int,
@@ -38,7 +40,15 @@ public class RoleColors internal constructor(
     @SerialName("tertiary_color")
     public val tertiaryColor: Int?,
 ) {
+    override fun equals(other: Any?): Boolean =
+        this === other || other is RoleColors &&
+                arrayOf(primaryColor, secondaryColor, tertiaryColor).contentEquals(
+                    arrayOf(other.primaryColor, other.secondaryColor, other.tertiaryColor)
+                )
+
+    override fun hashCode(): Int = arrayOf(primaryColor, secondaryColor, tertiaryColor).contentHashCode()
+
     override fun toString(): String =
         "RoleColors(primaryColor=$primaryColor, secondaryColor=$secondaryColor, " +
-            "tertiaryColor=$tertiaryColor)"
+                "tertiaryColor=$tertiaryColor)"
 }

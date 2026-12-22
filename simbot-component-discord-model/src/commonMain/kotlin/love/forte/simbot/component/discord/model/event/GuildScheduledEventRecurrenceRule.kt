@@ -39,8 +39,9 @@ import kotlin.time.Instant
  * @property byYearDay Specific dates within a year.
  * @property count The maximum number of occurrences.
  */
-@OptIn(ExperimentalStdlibApi::class)
+@OptIn(ExperimentalStdlibApi::class, ExperimentalValueClassesApi::class)
 @Serializable
+@WillBecomeValue
 public class GuildScheduledEventRecurrenceRule internal constructor(
     public val start: Instant,
     public val end: Instant?,
@@ -59,7 +60,29 @@ public class GuildScheduledEventRecurrenceRule internal constructor(
     public val byYearDay: List<Int>?,
     public val count: Int?,
 ) {
+    override fun equals(other: Any?): Boolean =
+        this === other || other is GuildScheduledEventRecurrenceRule &&
+                arrayOf(start, end, frequency, interval, byWeekday, byNWeekday, byMonth, byMonthDay, byYearDay, count)
+                    .contentEquals(
+                        arrayOf(
+                            other.start,
+                            other.end,
+                            other.frequency,
+                            other.interval,
+                            other.byWeekday,
+                            other.byNWeekday,
+                            other.byMonth,
+                            other.byMonthDay,
+                            other.byYearDay,
+                            other.count,
+                        )
+                    )
+
+    override fun hashCode(): Int =
+        arrayOf(start, end, frequency, interval, byWeekday, byNWeekday, byMonth, byMonthDay, byYearDay, count)
+            .contentHashCode()
+
     override fun toString(): String =
         "GuildScheduledEventRecurrenceRule(start=$start, frequency=$frequency, " +
-            "interval=$interval)"
+                "interval=$interval)"
 }

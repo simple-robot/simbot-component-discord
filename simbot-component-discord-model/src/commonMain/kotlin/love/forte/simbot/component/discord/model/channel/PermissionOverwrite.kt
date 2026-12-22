@@ -18,8 +18,8 @@
 package love.forte.simbot.component.discord.model.channel
 
 import kotlinx.serialization.Serializable
-import love.forte.simbot.component.discord.model.permission.Permissions
 import love.forte.simbot.component.discord.common.DiscordId
+import love.forte.simbot.component.discord.model.permission.Permissions
 import kotlin.jvm.JvmExposeBoxed
 
 /**
@@ -32,17 +32,25 @@ import kotlin.jvm.JvmExposeBoxed
  * @property allow The permissions explicitly allowed by this overwrite.
  * @property deny The permissions explicitly denied by this overwrite.
  */
-@OptIn(ExperimentalStdlibApi::class)
+@OptIn(ExperimentalStdlibApi::class, ExperimentalValueClassesApi::class)
 @Serializable
+@WillBecomeValue
 public class PermissionOverwrite internal constructor(
     @get:JvmExposeBoxed
     public val id: DiscordId,
     @get:JvmExposeBoxed
     public val type: PermissionOverwriteType,
+    @get:JvmExposeBoxed
     public val allow: Permissions,
+    @get:JvmExposeBoxed
     public val deny: Permissions,
 ) {
+    override fun equals(other: Any?): Boolean =
+        this === other || other is PermissionOverwrite &&
+                arrayOf(id, type, allow, deny).contentEquals(arrayOf(other.id, other.type, other.allow, other.deny))
+
+    override fun hashCode(): Int = arrayOf(id, type, allow, deny).contentHashCode()
+
     override fun toString(): String =
         "PermissionOverwrite(id=$id, type=$type, allow=$allow, deny=$deny)"
 }
-

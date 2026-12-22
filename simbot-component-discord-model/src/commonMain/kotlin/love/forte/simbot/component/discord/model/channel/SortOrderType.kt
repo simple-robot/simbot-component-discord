@@ -20,7 +20,6 @@ package love.forte.simbot.component.discord.model.channel
 import kotlinx.serialization.Serializable
 import kotlin.jvm.JvmExposeBoxed
 import kotlin.jvm.JvmInline
-import kotlin.jvm.JvmStatic
 
 /**
  * [Sort Order Types](https://docs.discord.com/developers/resources/channel#channel-object-sort-order-types).
@@ -38,11 +37,12 @@ import kotlin.jvm.JvmStatic
  * @see Channel
  */
 @OptIn(ExperimentalStdlibApi::class)
+@Suppress("PropertyName")
 @JvmInline
 @JvmExposeBoxed
 @Serializable
 public value class SortOrderType private constructor(public val value: Int) {
-    public companion object {
+    companion {
         /**
          * LATEST_ACTIVITY value constant.
          */
@@ -56,22 +56,16 @@ public value class SortOrderType private constructor(public val value: Int) {
         /**
          * Sort forum posts by activity.
          */
-        @JvmStatic
-        @get:JvmExposeBoxed
         public val LatestActivity: SortOrderType = SortOrderType(LATEST_ACTIVITY_VALUE)
 
         /**
          * Sort forum posts by creation time, from most recent to oldest.
          */
-        @JvmStatic
-        @get:JvmExposeBoxed
         public val CreationDate: SortOrderType = SortOrderType(CREATION_DATE_VALUE)
 
         /**
          * Creates a [SortOrderType] from any integer value.
          */
-        @JvmStatic
-        @JvmExposeBoxed
         public fun of(value: Int): SortOrderType = SortOrderType(value)
     }
 

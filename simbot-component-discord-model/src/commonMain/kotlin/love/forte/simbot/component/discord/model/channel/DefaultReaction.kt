@@ -31,8 +31,9 @@ import kotlin.jvm.JvmExposeBoxed
  * @property emojiId The custom emoji ID, when the reaction uses a custom emoji.
  * @property emojiName The Unicode emoji name, when the reaction uses Unicode.
  */
-@OptIn(ExperimentalStdlibApi::class)
+@OptIn(ExperimentalStdlibApi::class, ExperimentalValueClassesApi::class)
 @Serializable
+@WillBecomeValue
 public class DefaultReaction internal constructor(
     @SerialName("emoji_id")
     @get:JvmExposeBoxed
@@ -40,6 +41,12 @@ public class DefaultReaction internal constructor(
     @SerialName("emoji_name")
     public val emojiName: String? = null,
 ) {
+    override fun equals(other: Any?): Boolean =
+        this === other || other is DefaultReaction &&
+                arrayOf(emojiId, emojiName).contentEquals(arrayOf(other.emojiId, other.emojiName))
+
+    override fun hashCode(): Int = arrayOf(emojiId, emojiName).contentHashCode()
+
     override fun toString(): String =
         "DefaultReaction(emojiId=$emojiId, emojiName=$emojiName)"
 }

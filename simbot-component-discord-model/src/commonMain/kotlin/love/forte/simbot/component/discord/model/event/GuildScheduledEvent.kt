@@ -19,8 +19,8 @@ package love.forte.simbot.component.discord.model.event
 
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
-import love.forte.simbot.component.discord.model.user.User
 import love.forte.simbot.component.discord.common.DiscordId
+import love.forte.simbot.component.discord.model.user.User
 import kotlin.jvm.JvmExposeBoxed
 import kotlin.time.Instant
 
@@ -47,8 +47,9 @@ import kotlin.time.Instant
  * @property image The event cover image hash.
  * @property recurrenceRule The recurrence definition, when configured.
  */
-@OptIn(ExperimentalStdlibApi::class)
+@OptIn(ExperimentalStdlibApi::class, ExperimentalValueClassesApi::class)
 @Serializable
+@WillBecomeValue
 public class GuildScheduledEvent internal constructor(
     @get:JvmExposeBoxed
     public val id: DiscordId,
@@ -87,6 +88,69 @@ public class GuildScheduledEvent internal constructor(
     @SerialName("recurrence_rule")
     public val recurrenceRule: GuildScheduledEventRecurrenceRule?,
 ) {
+    override fun equals(other: Any?): Boolean =
+        this === other || other is GuildScheduledEvent &&
+                arrayOf(
+                    id,
+                    guildId,
+                    channelId,
+                    creatorId,
+                    name,
+                    description,
+                    scheduledStartTime,
+                    scheduledEndTime,
+                    privacyLevel,
+                    status,
+                    entityType,
+                    entityId,
+                    entityMetadata,
+                    creator,
+                    userCount,
+                    image,
+                    recurrenceRule,
+                ).contentEquals(
+                    arrayOf(
+                        other.id,
+                        other.guildId,
+                        other.channelId,
+                        other.creatorId,
+                        other.name,
+                        other.description,
+                        other.scheduledStartTime,
+                        other.scheduledEndTime,
+                        other.privacyLevel,
+                        other.status,
+                        other.entityType,
+                        other.entityId,
+                        other.entityMetadata,
+                        other.creator,
+                        other.userCount,
+                        other.image,
+                        other.recurrenceRule,
+                    )
+                )
+
+    override fun hashCode(): Int =
+        arrayOf(
+            id,
+            guildId,
+            channelId,
+            creatorId,
+            name,
+            description,
+            scheduledStartTime,
+            scheduledEndTime,
+            privacyLevel,
+            status,
+            entityType,
+            entityId,
+            entityMetadata,
+            creator,
+            userCount,
+            image,
+            recurrenceRule,
+        ).contentHashCode()
+
     override fun toString(): String =
         "GuildScheduledEvent(id=$id, guildId=$guildId, name=$name, status=$status)"
 }

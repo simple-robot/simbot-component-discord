@@ -30,13 +30,20 @@ import kotlin.jvm.JvmExposeBoxed
  * @property id The unavailable guild ID.
  * @property unavailable Whether the guild is unavailable because of an outage.
  */
-@OptIn(ExperimentalStdlibApi::class)
+@OptIn(ExperimentalStdlibApi::class, ExperimentalValueClassesApi::class)
 @Serializable
+@WillBecomeValue
 public class UnavailableGuild internal constructor(
     @get:JvmExposeBoxed
     public val id: DiscordId,
     public val unavailable: Boolean? = null,
 ) {
+    override fun equals(other: Any?): Boolean =
+        this === other || other is UnavailableGuild &&
+                arrayOf(id, unavailable).contentEquals(arrayOf(other.id, other.unavailable))
+
+    override fun hashCode(): Int = arrayOf(id, unavailable).contentHashCode()
+
     override fun toString(): String =
         "UnavailableGuild(id=$id, unavailable=$unavailable)"
 }

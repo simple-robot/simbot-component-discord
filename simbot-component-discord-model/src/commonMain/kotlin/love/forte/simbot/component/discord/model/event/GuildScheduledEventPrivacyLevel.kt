@@ -20,7 +20,6 @@ package love.forte.simbot.component.discord.model.event
 import kotlinx.serialization.Serializable
 import kotlin.jvm.JvmExposeBoxed
 import kotlin.jvm.JvmInline
-import kotlin.jvm.JvmStatic
 
 /**
  * [Guild Scheduled Event Privacy Level](https://docs.discord.com/developers/resources/guild-scheduled-event#guild-scheduled-event-object-guild-scheduled-event-privacy-level).
@@ -30,11 +29,12 @@ import kotlin.jvm.JvmStatic
  * @property value The raw Discord scheduled event privacy level value.
  */
 @OptIn(ExperimentalStdlibApi::class)
+@Suppress("PropertyName")
 @JvmInline
 @JvmExposeBoxed
 @Serializable
 public value class GuildScheduledEventPrivacyLevel private constructor(public val value: Int) {
-    public companion object {
+    companion {
         /**
          * Raw guild-only privacy level value.
          */
@@ -43,16 +43,12 @@ public value class GuildScheduledEventPrivacyLevel private constructor(public va
         /**
          * The event is accessible only to guild members.
          */
-        @JvmStatic
-        @get:JvmExposeBoxed
         public val GuildOnly: GuildScheduledEventPrivacyLevel =
             GuildScheduledEventPrivacyLevel(GUILD_ONLY_VALUE)
 
         /**
          * Creates a level from a raw Discord value.
          */
-        @JvmStatic
-        @JvmExposeBoxed
         public fun of(value: Int): GuildScheduledEventPrivacyLevel =
             GuildScheduledEventPrivacyLevel(value)
     }

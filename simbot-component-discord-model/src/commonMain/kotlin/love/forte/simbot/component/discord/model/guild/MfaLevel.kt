@@ -20,7 +20,6 @@ package love.forte.simbot.component.discord.model.guild
 import kotlinx.serialization.Serializable
 import kotlin.jvm.JvmExposeBoxed
 import kotlin.jvm.JvmInline
-import kotlin.jvm.JvmStatic
 
 /**
  * [MFA Level](https://docs.discord.com/developers/resources/guild#guild-object-mfa-level).
@@ -31,11 +30,12 @@ import kotlin.jvm.JvmStatic
  * @property value The raw Discord MFA level value.
  */
 @OptIn(ExperimentalStdlibApi::class)
+@Suppress("PropertyName")
 @JvmInline
 @JvmExposeBoxed
 @Serializable
 public value class MfaLevel private constructor(public val value: Int) {
-    public companion object {
+    companion {
         /**
          * Raw value for [None].
          */
@@ -49,22 +49,16 @@ public value class MfaLevel private constructor(public val value: Int) {
         /**
          * Moderation actions do not require two-factor authentication.
          */
-        @JvmStatic
-        @get:JvmExposeBoxed
         public val None: MfaLevel = MfaLevel(NONE_VALUE)
 
         /**
          * Moderation actions require two-factor authentication.
          */
-        @JvmStatic
-        @get:JvmExposeBoxed
         public val Elevated: MfaLevel = MfaLevel(ELEVATED_VALUE)
 
         /**
          * Creates a level from a raw Discord value.
          */
-        @JvmStatic
-        @JvmExposeBoxed
         public fun of(value: Int): MfaLevel = MfaLevel(value)
     }
 

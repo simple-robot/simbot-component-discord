@@ -29,11 +29,19 @@ import kotlinx.serialization.Serializable
  * @property welcomeChannels The promoted channels shown on the welcome screen.
  */
 @Serializable
+@OptIn(ExperimentalValueClassesApi::class)
+@WillBecomeValue
 public class WelcomeScreen internal constructor(
     public val description: String?,
     @SerialName("welcome_channels")
     public val welcomeChannels: List<WelcomeScreenChannel>,
 ) {
+    override fun equals(other: Any?): Boolean =
+        this === other || other is WelcomeScreen &&
+                arrayOf(description, welcomeChannels).contentEquals(arrayOf(other.description, other.welcomeChannels))
+
+    override fun hashCode(): Int = arrayOf(description, welcomeChannels).contentHashCode()
+
     override fun toString(): String =
         "WelcomeScreen(description=$description, welcomeChannels=$welcomeChannels)"
 }

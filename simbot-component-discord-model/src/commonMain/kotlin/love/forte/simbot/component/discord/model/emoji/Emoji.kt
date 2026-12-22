@@ -19,8 +19,8 @@ package love.forte.simbot.component.discord.model.emoji
 
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
-import love.forte.simbot.component.discord.model.user.User
 import love.forte.simbot.component.discord.common.DiscordId
+import love.forte.simbot.component.discord.model.user.User
 import kotlin.jvm.JvmExposeBoxed
 
 /**
@@ -38,8 +38,9 @@ import kotlin.jvm.JvmExposeBoxed
  * @property animated Whether the emoji is animated.
  * @property available Whether the emoji can currently be used.
  */
-@OptIn(ExperimentalStdlibApi::class)
+@OptIn(ExperimentalStdlibApi::class, ExperimentalValueClassesApi::class)
 @Serializable
+@WillBecomeValue
 public class Emoji internal constructor(
     @get:JvmExposeBoxed
     public val id: DiscordId?,
@@ -52,5 +53,23 @@ public class Emoji internal constructor(
     public val animated: Boolean? = null,
     public val available: Boolean? = null,
 ) {
+    override fun equals(other: Any?): Boolean =
+        this === other || other is Emoji &&
+                arrayOf(id, name, roles, user, requireColons, managed, animated, available).contentEquals(
+                    arrayOf(
+                        other.id,
+                        other.name,
+                        other.roles,
+                        other.user,
+                        other.requireColons,
+                        other.managed,
+                        other.animated,
+                        other.available,
+                    )
+                )
+
+    override fun hashCode(): Int =
+        arrayOf(id, name, roles, user, requireColons, managed, animated, available).contentHashCode()
+
     override fun toString(): String = "Emoji(id=$id, name=$name)"
 }

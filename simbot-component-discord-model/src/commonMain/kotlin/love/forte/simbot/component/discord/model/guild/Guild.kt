@@ -20,6 +20,7 @@ package love.forte.simbot.component.discord.model.guild
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.json.JsonObject
+import love.forte.simbot.component.discord.common.DiscordId
 import love.forte.simbot.component.discord.model.channel.Channel
 import love.forte.simbot.component.discord.model.emoji.Emoji
 import love.forte.simbot.component.discord.model.event.GuildScheduledEvent
@@ -28,7 +29,6 @@ import love.forte.simbot.component.discord.model.soundboard.SoundboardSound
 import love.forte.simbot.component.discord.model.stage.StageInstance
 import love.forte.simbot.component.discord.model.sticker.Sticker
 import love.forte.simbot.component.discord.model.voice.VoiceState
-import love.forte.simbot.component.discord.common.DiscordId
 import kotlin.jvm.JvmExposeBoxed
 import kotlin.time.Instant
 
@@ -97,8 +97,9 @@ import kotlin.time.Instant
  * @property guildScheduledEvents Scheduled events included by Guild Create.
  * @property soundboardSounds Guild soundboard sounds included by Guild Create.
  */
-@OptIn(ExperimentalStdlibApi::class)
+@OptIn(ExperimentalStdlibApi::class, ExperimentalValueClassesApi::class)
 @Serializable
+@WillBecomeValue
 public class Guild internal constructor(
     @get:JvmExposeBoxed
     public val id: DiscordId,
@@ -213,6 +214,71 @@ public class Guild internal constructor(
     @SerialName("soundboard_sounds")
     public val soundboardSounds: List<SoundboardSound>? = null,
 ) {
+    private fun valueProperties(): Array<out Any?> =
+        arrayOf(
+            id,
+            name,
+            icon,
+            iconHash,
+            splash,
+            discoverySplash,
+            owner,
+            ownerId,
+            permissions,
+            region,
+            afkChannelId,
+            afkTimeout,
+            widgetEnabled,
+            widgetChannelId,
+            verificationLevel,
+            defaultMessageNotifications,
+            explicitContentFilter,
+            roles,
+            emojis,
+            features,
+            mfaLevel,
+            applicationId,
+            systemChannelId,
+            systemChannelFlags,
+            rulesChannelId,
+            maxPresences,
+            maxMembers,
+            vanityUrlCode,
+            description,
+            banner,
+            premiumTier,
+            premiumSubscriptionCount,
+            preferredLocale,
+            publicUpdatesChannelId,
+            maxVideoChannelUsers,
+            maxStageVideoChannelUsers,
+            approximateMemberCount,
+            approximatePresenceCount,
+            welcomeScreen,
+            nsfwLevel,
+            stickers,
+            premiumProgressBarEnabled,
+            safetyAlertsChannelId,
+            incidentsData,
+            joinedAt,
+            large,
+            unavailable,
+            memberCount,
+            voiceStates,
+            members,
+            channels,
+            threads,
+            presences,
+            stageInstances,
+            guildScheduledEvents,
+            soundboardSounds,
+        )
+
+    override fun equals(other: Any?): Boolean =
+        this === other || other is Guild && valueProperties().contentEquals(other.valueProperties())
+
+    override fun hashCode(): Int = valueProperties().contentHashCode()
+
     override fun toString(): String =
         "Guild(id=$id, name=$name, ownerId=$ownerId)"
 }

@@ -20,7 +20,6 @@ package love.forte.simbot.component.discord.model.guild
 import kotlinx.serialization.Serializable
 import kotlin.jvm.JvmExposeBoxed
 import kotlin.jvm.JvmInline
-import kotlin.jvm.JvmStatic
 
 /**
  * [Verification Level](https://docs.discord.com/developers/resources/guild#guild-object-verification-level).
@@ -31,11 +30,12 @@ import kotlin.jvm.JvmStatic
  * @property value The raw Discord verification level value.
  */
 @OptIn(ExperimentalStdlibApi::class)
+@Suppress("PropertyName")
 @JvmInline
 @JvmExposeBoxed
 @Serializable
 public value class VerificationLevel private constructor(public val value: Int) {
-    public companion object {
+    companion {
         /**
          * Raw value for [None].
          */
@@ -64,43 +64,31 @@ public value class VerificationLevel private constructor(public val value: Int) 
         /**
          * No verification requirement is applied.
          */
-        @JvmStatic
-        @get:JvmExposeBoxed
         public val None: VerificationLevel = VerificationLevel(NONE_VALUE)
 
         /**
          * The account must have a verified email address.
          */
-        @JvmStatic
-        @get:JvmExposeBoxed
         public val Low: VerificationLevel = VerificationLevel(LOW_VALUE)
 
         /**
          * The account must be registered for more than five minutes.
          */
-        @JvmStatic
-        @get:JvmExposeBoxed
         public val Medium: VerificationLevel = VerificationLevel(MEDIUM_VALUE)
 
         /**
          * The user must be a guild member for more than ten minutes.
          */
-        @JvmStatic
-        @get:JvmExposeBoxed
         public val High: VerificationLevel = VerificationLevel(HIGH_VALUE)
 
         /**
          * The account must have a verified phone number.
          */
-        @JvmStatic
-        @get:JvmExposeBoxed
         public val VeryHigh: VerificationLevel = VerificationLevel(VERY_HIGH_VALUE)
 
         /**
          * Creates a level from a raw Discord value.
          */
-        @JvmStatic
-        @JvmExposeBoxed
         public fun of(value: Int): VerificationLevel = VerificationLevel(value)
     }
 

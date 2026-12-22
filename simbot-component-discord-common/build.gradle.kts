@@ -36,6 +36,10 @@ apply(plugin = "simbot-discord-multiplatform-maven-publish")
 //configJsTestTasks()
 
 kotlin {
+    compilerOptions {
+        freeCompilerArgs.add("-Xcompanion-blocks")
+    }
+
     explicitApi()
     applyDefaultHierarchyTemplate()
 

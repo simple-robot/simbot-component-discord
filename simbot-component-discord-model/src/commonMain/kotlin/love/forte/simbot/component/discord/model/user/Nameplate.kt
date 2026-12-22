@@ -32,8 +32,9 @@ import kotlin.jvm.JvmExposeBoxed
  * @property label The nameplate label.
  * @property palette The nameplate color palette.
  */
-@OptIn(ExperimentalStdlibApi::class)
+@OptIn(ExperimentalStdlibApi::class, ExperimentalValueClassesApi::class)
 @Serializable
+@WillBecomeValue
 public class Nameplate internal constructor(
     @SerialName("sku_id")
     @get:JvmExposeBoxed
@@ -42,6 +43,12 @@ public class Nameplate internal constructor(
     public val label: String,
     public val palette: String,
 ) {
+    override fun equals(other: Any?): Boolean =
+        this === other || other is Nameplate &&
+                arrayOf(skuId, asset, label, palette).contentEquals(arrayOf(other.skuId, other.asset, other.label, other.palette))
+
+    override fun hashCode(): Int = arrayOf(skuId, asset, label, palette).contentHashCode()
+
     override fun toString(): String =
         "Nameplate(skuId=$skuId, label=$label, palette=$palette)"
 }

@@ -33,8 +33,9 @@ import kotlin.jvm.JvmExposeBoxed
  * @property name The team's name.
  * @property ownerUserId The Discord ID of the team's owner.
  */
-@OptIn(ExperimentalStdlibApi::class)
+@OptIn(ExperimentalStdlibApi::class, ExperimentalValueClassesApi::class)
 @Serializable
+@WillBecomeValue
 public class Team internal constructor(
     public val icon: String? = null,
     @get:JvmExposeBoxed
@@ -45,7 +46,14 @@ public class Team internal constructor(
     @get:JvmExposeBoxed
     public val ownerUserId: DiscordId,
 ) {
+    override fun equals(other: Any?): Boolean =
+        this === other || other is Team &&
+                arrayOf(icon, id, members, name, ownerUserId).contentEquals(
+                    arrayOf(other.icon, other.id, other.members, other.name, other.ownerUserId)
+                )
+
+    override fun hashCode(): Int = arrayOf(icon, id, members, name, ownerUserId).contentHashCode()
+
     override fun toString(): String =
         "Team(id=$id, name=$name, ownerUserId=$ownerUserId)"
 }
-

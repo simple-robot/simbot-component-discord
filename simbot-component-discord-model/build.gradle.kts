@@ -34,6 +34,10 @@ configJavaCompileWithModule("simbot.component.discord.model")
 apply(plugin = "simbot-discord-multiplatform-maven-publish")
 
 kotlin {
+    compilerOptions {
+        freeCompilerArgs.add("-Xcompanion-blocks")
+    }
+
     explicitApi()
     applyDefaultHierarchyTemplate()
 

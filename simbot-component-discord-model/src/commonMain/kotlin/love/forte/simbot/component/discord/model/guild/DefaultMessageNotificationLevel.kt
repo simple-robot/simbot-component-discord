@@ -20,7 +20,6 @@ package love.forte.simbot.component.discord.model.guild
 import kotlinx.serialization.Serializable
 import kotlin.jvm.JvmExposeBoxed
 import kotlin.jvm.JvmInline
-import kotlin.jvm.JvmStatic
 
 /**
  * [Default Message Notification Level](https://docs.discord.com/developers/resources/guild#guild-object-default-message-notification-level).
@@ -31,11 +30,12 @@ import kotlin.jvm.JvmStatic
  * @property value The raw Discord notification level value.
  */
 @OptIn(ExperimentalStdlibApi::class)
+@Suppress("PropertyName")
 @JvmInline
 @JvmExposeBoxed
 @Serializable
 public value class DefaultMessageNotificationLevel private constructor(public val value: Int) {
-    public companion object {
+    companion {
         /**
          * Raw value for [AllMessages].
          */
@@ -49,24 +49,18 @@ public value class DefaultMessageNotificationLevel private constructor(public va
         /**
          * Members receive notifications for all messages by default.
          */
-        @JvmStatic
-        @get:JvmExposeBoxed
         public val AllMessages: DefaultMessageNotificationLevel =
             DefaultMessageNotificationLevel(ALL_MESSAGES_VALUE)
 
         /**
          * Members receive notifications only for messages that mention them.
          */
-        @JvmStatic
-        @get:JvmExposeBoxed
         public val OnlyMentions: DefaultMessageNotificationLevel =
             DefaultMessageNotificationLevel(ONLY_MENTIONS_VALUE)
 
         /**
          * Creates a level from a raw Discord value.
          */
-        @JvmStatic
-        @JvmExposeBoxed
         public fun of(value: Int): DefaultMessageNotificationLevel =
             DefaultMessageNotificationLevel(value)
     }

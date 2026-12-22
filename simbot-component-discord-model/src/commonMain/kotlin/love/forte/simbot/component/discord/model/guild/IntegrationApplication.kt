@@ -18,8 +18,8 @@
 package love.forte.simbot.component.discord.model.guild
 
 import kotlinx.serialization.Serializable
-import love.forte.simbot.component.discord.model.user.User
 import love.forte.simbot.component.discord.common.DiscordId
+import love.forte.simbot.component.discord.model.user.User
 import kotlin.jvm.JvmExposeBoxed
 
 /**
@@ -33,8 +33,9 @@ import kotlin.jvm.JvmExposeBoxed
  * @property description The application description.
  * @property bot The bot user associated with the application.
  */
-@OptIn(ExperimentalStdlibApi::class)
+@OptIn(ExperimentalStdlibApi::class, ExperimentalValueClassesApi::class)
 @Serializable
+@WillBecomeValue
 public class IntegrationApplication internal constructor(
     @get:JvmExposeBoxed
     public val id: DiscordId,
@@ -43,5 +44,13 @@ public class IntegrationApplication internal constructor(
     public val description: String,
     public val bot: User? = null,
 ) {
+    override fun equals(other: Any?): Boolean =
+        this === other || other is IntegrationApplication &&
+                arrayOf(id, name, icon, description, bot).contentEquals(
+                    arrayOf(other.id, other.name, other.icon, other.description, other.bot)
+                )
+
+    override fun hashCode(): Int = arrayOf(id, name, icon, description, bot).contentHashCode()
+
     override fun toString(): String = "IntegrationApplication(id=$id, name=$name)"
 }

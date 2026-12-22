@@ -19,11 +19,11 @@ package love.forte.simbot.component.discord.model.guild
 
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
+import love.forte.simbot.component.discord.common.DiscordId
 import love.forte.simbot.component.discord.model.permission.Permissions
 import love.forte.simbot.component.discord.model.user.AvatarDecorationData
 import love.forte.simbot.component.discord.model.user.Collectibles
 import love.forte.simbot.component.discord.model.user.User
-import love.forte.simbot.component.discord.common.DiscordId
 import kotlin.jvm.JvmExposeBoxed
 import kotlin.time.Instant
 
@@ -49,8 +49,9 @@ import kotlin.time.Instant
  * @property avatarDecorationData The member's guild avatar decoration data.
  * @property collectibles The member's guild collectibles data.
  */
-@OptIn(ExperimentalStdlibApi::class)
+@OptIn(ExperimentalStdlibApi::class, ExperimentalValueClassesApi::class)
 @Serializable
+@WillBecomeValue
 public class GuildMember internal constructor(
     public val user: User? = null,
     public val nick: String? = null,
@@ -74,6 +75,63 @@ public class GuildMember internal constructor(
     public val avatarDecorationData: AvatarDecorationData? = null,
     public val collectibles: Collectibles? = null,
 ) {
+    override fun equals(other: Any?): Boolean =
+        this === other || other is GuildMember &&
+                arrayOf(
+                    user,
+                    nick,
+                    avatar,
+                    banner,
+                    roles,
+                    joinedAt,
+                    premiumSince,
+                    deaf,
+                    mute,
+                    flags,
+                    pending,
+                    permissions,
+                    communicationDisabledUntil,
+                    avatarDecorationData,
+                    collectibles,
+                ).contentEquals(
+                    arrayOf(
+                        other.user,
+                        other.nick,
+                        other.avatar,
+                        other.banner,
+                        other.roles,
+                        other.joinedAt,
+                        other.premiumSince,
+                        other.deaf,
+                        other.mute,
+                        other.flags,
+                        other.pending,
+                        other.permissions,
+                        other.communicationDisabledUntil,
+                        other.avatarDecorationData,
+                        other.collectibles,
+                    )
+                )
+
+    override fun hashCode(): Int =
+        arrayOf(
+            user,
+            nick,
+            avatar,
+            banner,
+            roles,
+            joinedAt,
+            premiumSince,
+            deaf,
+            mute,
+            flags,
+            pending,
+            permissions,
+            communicationDisabledUntil,
+            avatarDecorationData,
+            collectibles,
+        ).contentHashCode()
+
     override fun toString(): String =
         "GuildMember(user=${user?.id}, nick=$nick, roles=${roles.size})"
 }

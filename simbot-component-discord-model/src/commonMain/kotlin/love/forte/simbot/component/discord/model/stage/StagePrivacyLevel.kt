@@ -20,7 +20,6 @@ package love.forte.simbot.component.discord.model.stage
 import kotlinx.serialization.Serializable
 import kotlin.jvm.JvmExposeBoxed
 import kotlin.jvm.JvmInline
-import kotlin.jvm.JvmStatic
 
 /**
  * [Stage Instance Privacy Level](https://docs.discord.com/developers/resources/stage-instance#stage-instance-object-privacy-level).
@@ -31,11 +30,12 @@ import kotlin.jvm.JvmStatic
  * @property value The raw Discord stage privacy level value.
  */
 @OptIn(ExperimentalStdlibApi::class)
+@Suppress("PropertyName")
 @JvmInline
 @JvmExposeBoxed
 @Serializable
 public value class StagePrivacyLevel private constructor(public val value: Int) {
-    public companion object {
+    companion {
         /**
          * Raw deprecated public privacy level value.
          */
@@ -49,22 +49,16 @@ public value class StagePrivacyLevel private constructor(public val value: Int) 
         /**
          * A deprecated publicly visible stage.
          */
-        @JvmStatic
-        @get:JvmExposeBoxed
         public val Public: StagePrivacyLevel = StagePrivacyLevel(PUBLIC_VALUE)
 
         /**
          * A stage visible only to guild members.
          */
-        @JvmStatic
-        @get:JvmExposeBoxed
         public val GuildOnly: StagePrivacyLevel = StagePrivacyLevel(GUILD_ONLY_VALUE)
 
         /**
          * Creates a level from a raw Discord value.
          */
-        @JvmStatic
-        @JvmExposeBoxed
         public fun of(value: Int): StagePrivacyLevel = StagePrivacyLevel(value)
     }
 

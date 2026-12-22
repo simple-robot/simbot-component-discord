@@ -20,7 +20,6 @@ package love.forte.simbot.component.discord.model.event
 import kotlinx.serialization.Serializable
 import kotlin.jvm.JvmExposeBoxed
 import kotlin.jvm.JvmInline
-import kotlin.jvm.JvmStatic
 
 /**
  * [Recurrence Rule Frequency](https://docs.discord.com/developers/resources/guild-scheduled-event#guild-scheduled-event-recurrence-rule-object-guild-scheduled-event-recurrence-rule-frequency).
@@ -31,11 +30,12 @@ import kotlin.jvm.JvmStatic
  * @property value The raw Discord recurrence frequency value.
  */
 @OptIn(ExperimentalStdlibApi::class)
+@Suppress("PropertyName")
 @JvmInline
 @JvmExposeBoxed
 @Serializable
 public value class RecurrenceRuleFrequency private constructor(public val value: Int) {
-    public companion object {
+    companion {
         /**
          * Raw yearly recurrence value.
          */
@@ -63,36 +63,26 @@ public value class RecurrenceRuleFrequency private constructor(public val value:
         /**
          * A yearly recurrence.
          */
-        @JvmStatic
-        @get:JvmExposeBoxed
         public val Yearly: RecurrenceRuleFrequency = RecurrenceRuleFrequency(YEARLY_VALUE)
 
         /**
          * A monthly recurrence.
          */
-        @JvmStatic
-        @get:JvmExposeBoxed
         public val Monthly: RecurrenceRuleFrequency = RecurrenceRuleFrequency(MONTHLY_VALUE)
 
         /**
          * A weekly recurrence.
          */
-        @JvmStatic
-        @get:JvmExposeBoxed
         public val Weekly: RecurrenceRuleFrequency = RecurrenceRuleFrequency(WEEKLY_VALUE)
 
         /**
          * A daily recurrence.
          */
-        @JvmStatic
-        @get:JvmExposeBoxed
         public val Daily: RecurrenceRuleFrequency = RecurrenceRuleFrequency(DAILY_VALUE)
 
         /**
          * Creates a frequency from a raw Discord value.
          */
-        @JvmStatic
-        @JvmExposeBoxed
         public fun of(value: Int): RecurrenceRuleFrequency = RecurrenceRuleFrequency(value)
     }
 

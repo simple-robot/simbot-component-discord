@@ -20,7 +20,6 @@ package love.forte.simbot.component.discord.model.guild
 import kotlinx.serialization.Serializable
 import kotlin.jvm.JvmExposeBoxed
 import kotlin.jvm.JvmInline
-import kotlin.jvm.JvmStatic
 
 /**
  * [Onboarding Prompt Types](https://docs.discord.com/developers/resources/guild#guild-onboarding-object-prompt-types).
@@ -31,11 +30,12 @@ import kotlin.jvm.JvmStatic
  * @property value The raw Discord onboarding prompt type value.
  */
 @OptIn(ExperimentalStdlibApi::class)
+@Suppress("PropertyName")
 @JvmInline
 @JvmExposeBoxed
 @Serializable
 public value class OnboardingPromptType private constructor(public val value: Int) {
-    public companion object {
+    companion {
         /**
          * Raw multiple-choice prompt value.
          */
@@ -49,23 +49,17 @@ public value class OnboardingPromptType private constructor(public val value: In
         /**
          * A multiple-choice prompt.
          */
-        @JvmStatic
-        @get:JvmExposeBoxed
         public val MultipleChoice: OnboardingPromptType =
             OnboardingPromptType(MULTIPLE_CHOICE_VALUE)
 
         /**
          * A dropdown prompt.
          */
-        @JvmStatic
-        @get:JvmExposeBoxed
         public val Dropdown: OnboardingPromptType = OnboardingPromptType(DROPDOWN_VALUE)
 
         /**
          * Creates a type from a raw Discord value.
          */
-        @JvmStatic
-        @JvmExposeBoxed
         public fun of(value: Int): OnboardingPromptType = OnboardingPromptType(value)
     }
 

@@ -20,7 +20,6 @@ package love.forte.simbot.component.discord.model.channel
 import kotlinx.serialization.Serializable
 import kotlin.jvm.JvmExposeBoxed
 import kotlin.jvm.JvmInline
-import kotlin.jvm.JvmStatic
 
 /**
  * [Video Quality Modes](https://docs.discord.com/developers/resources/channel#channel-object-video-quality-modes).
@@ -37,11 +36,12 @@ import kotlin.jvm.JvmStatic
  * @see Channel
  */
 @OptIn(ExperimentalStdlibApi::class)
+@Suppress("PropertyName")
 @JvmInline
 @JvmExposeBoxed
 @Serializable
 public value class VideoQualityMode private constructor(public val value: Int) {
-    public companion object {
+    companion {
         /**
          * AUTO value constant.
          */
@@ -55,22 +55,16 @@ public value class VideoQualityMode private constructor(public val value: Int) {
         /**
          * Discord chooses the quality for optimal performance.
          */
-        @JvmStatic
-        @get:JvmExposeBoxed
         public val Auto: VideoQualityMode = VideoQualityMode(AUTO_VALUE)
 
         /**
          * Full video quality, currently 720p.
          */
-        @JvmStatic
-        @get:JvmExposeBoxed
         public val Full: VideoQualityMode = VideoQualityMode(FULL_VALUE)
 
         /**
          * Creates a [VideoQualityMode] from any integer value.
          */
-        @JvmStatic
-        @JvmExposeBoxed
         public fun of(value: Int): VideoQualityMode = VideoQualityMode(value)
     }
 

@@ -20,7 +20,6 @@ package love.forte.simbot.component.discord.model.sticker
 import kotlinx.serialization.Serializable
 import kotlin.jvm.JvmExposeBoxed
 import kotlin.jvm.JvmInline
-import kotlin.jvm.JvmStatic
 
 /**
  * [Sticker Format Types](https://docs.discord.com/developers/resources/sticker#sticker-object-sticker-format-types).
@@ -31,11 +30,12 @@ import kotlin.jvm.JvmStatic
  * @property value The raw Discord sticker format value.
  */
 @OptIn(ExperimentalStdlibApi::class)
+@Suppress("PropertyName")
 @JvmInline
 @JvmExposeBoxed
 @Serializable
 public value class StickerFormatType private constructor(public val value: Int) {
-    public companion object {
+    companion {
         /**
          * Raw PNG format value.
          */
@@ -59,36 +59,26 @@ public value class StickerFormatType private constructor(public val value: Int) 
         /**
          * A PNG sticker.
          */
-        @JvmStatic
-        @get:JvmExposeBoxed
         public val Png: StickerFormatType = StickerFormatType(PNG_VALUE)
 
         /**
          * An animated PNG sticker.
          */
-        @JvmStatic
-        @get:JvmExposeBoxed
         public val Apng: StickerFormatType = StickerFormatType(APNG_VALUE)
 
         /**
          * A Lottie JSON sticker.
          */
-        @JvmStatic
-        @get:JvmExposeBoxed
         public val Lottie: StickerFormatType = StickerFormatType(LOTTIE_VALUE)
 
         /**
          * A GIF sticker.
          */
-        @JvmStatic
-        @get:JvmExposeBoxed
         public val Gif: StickerFormatType = StickerFormatType(GIF_VALUE)
 
         /**
          * Creates a format from a raw Discord value.
          */
-        @JvmStatic
-        @JvmExposeBoxed
         public fun of(value: Int): StickerFormatType = StickerFormatType(value)
     }
 

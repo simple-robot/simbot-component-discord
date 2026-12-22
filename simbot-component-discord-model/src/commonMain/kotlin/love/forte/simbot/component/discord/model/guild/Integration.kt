@@ -19,8 +19,8 @@ package love.forte.simbot.component.discord.model.guild
 
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
-import love.forte.simbot.component.discord.model.user.User
 import love.forte.simbot.component.discord.common.DiscordId
+import love.forte.simbot.component.discord.model.user.User
 import kotlin.jvm.JvmExposeBoxed
 import kotlin.time.Instant
 
@@ -47,8 +47,9 @@ import kotlin.time.Instant
  * @property application The application attached to a Discord integration.
  * @property scopes The authorized OAuth2 scopes.
  */
-@OptIn(ExperimentalStdlibApi::class)
+@OptIn(ExperimentalStdlibApi::class, ExperimentalValueClassesApi::class)
 @Serializable
+@WillBecomeValue
 public class Integration internal constructor(
     @get:JvmExposeBoxed
     public val id: DiscordId,
@@ -76,6 +77,66 @@ public class Integration internal constructor(
     public val application: IntegrationApplication? = null,
     public val scopes: List<String>? = null,
 ) {
+    override fun equals(other: Any?): Boolean =
+        this === other || other is Integration &&
+                arrayOf(
+                    id,
+                    name,
+                    type,
+                    enabled,
+                    syncing,
+                    roleId,
+                    enableEmoticons,
+                    expireBehavior,
+                    expireGracePeriod,
+                    user,
+                    account,
+                    syncedAt,
+                    subscriberCount,
+                    revoked,
+                    application,
+                    scopes,
+                ).contentEquals(
+                    arrayOf(
+                        other.id,
+                        other.name,
+                        other.type,
+                        other.enabled,
+                        other.syncing,
+                        other.roleId,
+                        other.enableEmoticons,
+                        other.expireBehavior,
+                        other.expireGracePeriod,
+                        other.user,
+                        other.account,
+                        other.syncedAt,
+                        other.subscriberCount,
+                        other.revoked,
+                        other.application,
+                        other.scopes,
+                    )
+                )
+
+    override fun hashCode(): Int =
+        arrayOf(
+            id,
+            name,
+            type,
+            enabled,
+            syncing,
+            roleId,
+            enableEmoticons,
+            expireBehavior,
+            expireGracePeriod,
+            user,
+            account,
+            syncedAt,
+            subscriberCount,
+            revoked,
+            application,
+            scopes,
+        ).contentHashCode()
+
     override fun toString(): String =
         "Integration(id=$id, name=$name, type=$type, enabled=$enabled)"
 }

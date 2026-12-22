@@ -19,8 +19,8 @@ package love.forte.simbot.component.discord.model.sticker
 
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
-import love.forte.simbot.component.discord.model.user.User
 import love.forte.simbot.component.discord.common.DiscordId
+import love.forte.simbot.component.discord.model.user.User
 import kotlin.jvm.JvmExposeBoxed
 
 /**
@@ -40,8 +40,9 @@ import kotlin.jvm.JvmExposeBoxed
  * @property user The user that uploaded this guild sticker, when included.
  * @property sortValue The sticker's order within its standard pack.
  */
-@OptIn(ExperimentalStdlibApi::class)
+@OptIn(ExperimentalStdlibApi::class, ExperimentalValueClassesApi::class)
 @Serializable
+@WillBecomeValue
 public class Sticker internal constructor(
     @get:JvmExposeBoxed
     public val id: DiscordId,
@@ -64,6 +65,29 @@ public class Sticker internal constructor(
     @SerialName("sort_value")
     public val sortValue: Int? = null,
 ) {
+    override fun equals(other: Any?): Boolean =
+        this === other || other is Sticker &&
+                arrayOf(id, packId, name, description, tags, type, formatType, available, guildId, user, sortValue)
+                    .contentEquals(
+                        arrayOf(
+                            other.id,
+                            other.packId,
+                            other.name,
+                            other.description,
+                            other.tags,
+                            other.type,
+                            other.formatType,
+                            other.available,
+                            other.guildId,
+                            other.user,
+                            other.sortValue,
+                        )
+                    )
+
+    override fun hashCode(): Int =
+        arrayOf(id, packId, name, description, tags, type, formatType, available, guildId, user, sortValue)
+            .contentHashCode()
+
     override fun toString(): String =
         "Sticker(id=$id, name=$name, type=$type, formatType=$formatType)"
 }

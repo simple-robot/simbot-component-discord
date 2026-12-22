@@ -27,9 +27,16 @@ import kotlinx.serialization.Serializable
  * @property nameplate The user's nameplate, when equipped.
  */
 @Serializable
+@OptIn(ExperimentalValueClassesApi::class)
+@WillBecomeValue
 public class Collectibles internal constructor(
     public val nameplate: Nameplate? = null,
 ) {
+    override fun equals(other: Any?): Boolean =
+        this === other || other is Collectibles && arrayOf(nameplate).contentEquals(arrayOf(other.nameplate))
+
+    override fun hashCode(): Int = arrayOf(nameplate).contentHashCode()
+
     override fun toString(): String =
         "Collectibles(nameplate=$nameplate)"
 }

@@ -20,7 +20,6 @@ package love.forte.simbot.component.discord.model.guild
 import kotlinx.serialization.Serializable
 import kotlin.jvm.JvmExposeBoxed
 import kotlin.jvm.JvmInline
-import kotlin.jvm.JvmStatic
 
 /**
  * [Guild Age-Restriction Level](https://docs.discord.com/developers/resources/guild#guild-object-guild-nsfw-level).
@@ -31,11 +30,12 @@ import kotlin.jvm.JvmStatic
  * @property value The raw Discord age-restriction level value.
  */
 @OptIn(ExperimentalStdlibApi::class)
+@Suppress("PropertyName")
 @JvmInline
 @JvmExposeBoxed
 @Serializable
 public value class GuildNsfwLevel private constructor(public val value: Int) {
-    public companion object {
+    companion {
         /**
          * Raw value for [Default].
          */
@@ -59,36 +59,26 @@ public value class GuildNsfwLevel private constructor(public val value: Int) {
         /**
          * The guild uses Discord's default classification.
          */
-        @JvmStatic
-        @get:JvmExposeBoxed
         public val Default: GuildNsfwLevel = GuildNsfwLevel(DEFAULT_VALUE)
 
         /**
          * The guild is classified as explicit.
          */
-        @JvmStatic
-        @get:JvmExposeBoxed
         public val Explicit: GuildNsfwLevel = GuildNsfwLevel(EXPLICIT_VALUE)
 
         /**
          * The guild is classified as safe.
          */
-        @JvmStatic
-        @get:JvmExposeBoxed
         public val Safe: GuildNsfwLevel = GuildNsfwLevel(SAFE_VALUE)
 
         /**
          * The guild is age-restricted.
          */
-        @JvmStatic
-        @get:JvmExposeBoxed
         public val AgeRestricted: GuildNsfwLevel = GuildNsfwLevel(AGE_RESTRICTED_VALUE)
 
         /**
          * Creates a level from a raw Discord value.
          */
-        @JvmStatic
-        @JvmExposeBoxed
         public fun of(value: Int): GuildNsfwLevel = GuildNsfwLevel(value)
     }
 

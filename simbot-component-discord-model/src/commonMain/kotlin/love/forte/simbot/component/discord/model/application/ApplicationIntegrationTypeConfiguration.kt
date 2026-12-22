@@ -32,11 +32,19 @@ import kotlinx.serialization.Serializable
  * @see Application
  */
 @Serializable
-public class ApplicationIntegrationTypeConfiguration internal constructor(
+@OptIn(ExperimentalValueClassesApi::class)
+@WillBecomeValue
+ public class ApplicationIntegrationTypeConfiguration internal constructor(
     @SerialName("oauth2_install_params")
     public val oauth2InstallParams: InstallParams? = null,
-) {
+ ) {
+    override fun equals(other: Any?): Boolean =
+        this === other || other is ApplicationIntegrationTypeConfiguration &&
+                arrayOf(oauth2InstallParams).contentEquals(arrayOf(other.oauth2InstallParams))
+
+    override fun hashCode(): Int = arrayOf(oauth2InstallParams).contentHashCode()
+
     override fun toString(): String =
         "ApplicationIntegrationTypeConfiguration(" +
-            "oauth2InstallParams=$oauth2InstallParams)"
+                "oauth2InstallParams=$oauth2InstallParams)"
 }

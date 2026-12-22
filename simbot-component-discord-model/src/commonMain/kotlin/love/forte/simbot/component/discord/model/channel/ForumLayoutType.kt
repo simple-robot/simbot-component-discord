@@ -20,7 +20,6 @@ package love.forte.simbot.component.discord.model.channel
 import kotlinx.serialization.Serializable
 import kotlin.jvm.JvmExposeBoxed
 import kotlin.jvm.JvmInline
-import kotlin.jvm.JvmStatic
 
 /**
  * [Forum Layout Types](https://docs.discord.com/developers/resources/channel#channel-object-forum-layout-types).
@@ -38,11 +37,12 @@ import kotlin.jvm.JvmStatic
  * @see Channel
  */
 @OptIn(ExperimentalStdlibApi::class)
+@Suppress("PropertyName")
 @JvmInline
 @JvmExposeBoxed
 @Serializable
 public value class ForumLayoutType private constructor(public val value: Int) {
-    public companion object {
+    companion {
         /**
          * NOT_SET value constant.
          */
@@ -61,29 +61,21 @@ public value class ForumLayoutType private constructor(public val value: Int) {
         /**
          * No default layout has been set for the forum channel.
          */
-        @JvmStatic
-        @get:JvmExposeBoxed
         public val NotSet: ForumLayoutType = ForumLayoutType(NOT_SET_VALUE)
 
         /**
          * Display posts as a list.
          */
-        @JvmStatic
-        @get:JvmExposeBoxed
         public val ListView: ForumLayoutType = ForumLayoutType(LIST_VIEW_VALUE)
 
         /**
          * Display posts as a collection of tiles.
          */
-        @JvmStatic
-        @get:JvmExposeBoxed
         public val GalleryView: ForumLayoutType = ForumLayoutType(GALLERY_VIEW_VALUE)
 
         /**
          * Creates a [ForumLayoutType] from any integer value.
          */
-        @JvmStatic
-        @JvmExposeBoxed
         public fun of(value: Int): ForumLayoutType = ForumLayoutType(value)
     }
 

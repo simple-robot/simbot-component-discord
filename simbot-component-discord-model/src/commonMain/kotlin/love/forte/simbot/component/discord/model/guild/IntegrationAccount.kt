@@ -28,9 +28,17 @@ import kotlinx.serialization.Serializable
  * @property name The external account name.
  */
 @Serializable
+@OptIn(ExperimentalValueClassesApi::class)
+@WillBecomeValue
 public class IntegrationAccount internal constructor(
     public val id: String,
     public val name: String,
 ) {
+    override fun equals(other: Any?): Boolean =
+        this === other || other is IntegrationAccount &&
+                arrayOf(id, name).contentEquals(arrayOf(other.id, other.name))
+
+    override fun hashCode(): Int = arrayOf(id, name).contentHashCode()
+
     override fun toString(): String = "IntegrationAccount(id=$id, name=$name)"
 }

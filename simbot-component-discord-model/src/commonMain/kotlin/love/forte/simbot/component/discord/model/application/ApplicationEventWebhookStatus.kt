@@ -20,7 +20,6 @@ package love.forte.simbot.component.discord.model.application
 import kotlinx.serialization.Serializable
 import kotlin.jvm.JvmExposeBoxed
 import kotlin.jvm.JvmInline
-import kotlin.jvm.JvmStatic
 
 /**
  * [Application Event Webhook Status](https://docs.discord.com/developers/resources/application#application-event-webhook-status).
@@ -34,12 +33,13 @@ import kotlin.jvm.JvmStatic
  *
  * @see Application
  */
+@Suppress("PropertyName")
 @OptIn(ExperimentalStdlibApi::class)
 @JvmInline
 @JvmExposeBoxed
 @Serializable
 public value class ApplicationEventWebhookStatus private constructor(public val value: Int) {
-    public companion object {
+    companion {
         /**
          * Raw value for developer-disabled webhook events.
          */
@@ -58,30 +58,22 @@ public value class ApplicationEventWebhookStatus private constructor(public val 
         /**
          * Webhook events are disabled by the developer.
          */
-        @JvmStatic
-        @get:JvmExposeBoxed
         public val Disabled: ApplicationEventWebhookStatus = ApplicationEventWebhookStatus(DISABLED_VALUE)
 
         /**
          * Webhook events are enabled by the developer.
          */
-        @JvmStatic
-        @get:JvmExposeBoxed
         public val Enabled: ApplicationEventWebhookStatus = ApplicationEventWebhookStatus(ENABLED_VALUE)
 
         /**
          * Webhook events are disabled by Discord, usually because of inactivity.
          */
-        @JvmStatic
-        @get:JvmExposeBoxed
         public val DisabledByDiscord: ApplicationEventWebhookStatus =
             ApplicationEventWebhookStatus(DISABLED_BY_DISCORD_VALUE)
 
         /**
          * Creates an [ApplicationEventWebhookStatus] from a raw Discord value.
          */
-        @JvmStatic
-        @JvmExposeBoxed
         public fun of(value: Int): ApplicationEventWebhookStatus = ApplicationEventWebhookStatus(value)
     }
 

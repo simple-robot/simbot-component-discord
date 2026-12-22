@@ -20,7 +20,6 @@ package love.forte.simbot.component.discord.model.guild
 import kotlinx.serialization.Serializable
 import kotlin.jvm.JvmExposeBoxed
 import kotlin.jvm.JvmInline
-import kotlin.jvm.JvmStatic
 
 /**
  * [Role Flags](https://docs.discord.com/developers/topics/permissions#role-object-role-flags).
@@ -31,19 +30,16 @@ import kotlin.jvm.JvmStatic
  * @property value The raw role flags bit field.
  */
 @OptIn(ExperimentalStdlibApi::class)
+@Suppress("PropertyName")
 @JvmInline
 @JvmExposeBoxed
 @Serializable
 public value class RoleFlags private constructor(public val value: Long) {
-    public companion object {
+    companion {
         /** An empty role flags bit field. */
-        @JvmStatic
-        @get:JvmExposeBoxed
         public val None: RoleFlags = RoleFlags(0L)
 
         /** Creates flags from a raw Discord bit field. */
-        @JvmStatic
-        @JvmExposeBoxed
         public fun of(value: Long): RoleFlags = RoleFlags(value)
     }
 

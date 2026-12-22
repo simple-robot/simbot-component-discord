@@ -35,8 +35,9 @@ import kotlin.jvm.JvmExposeBoxed
  * @property required Whether the prompt is required to complete onboarding.
  * @property inOnboarding Whether the prompt appears in the onboarding flow.
  */
-@OptIn(ExperimentalStdlibApi::class)
+@OptIn(ExperimentalStdlibApi::class, ExperimentalValueClassesApi::class)
 @Serializable
+@WillBecomeValue
 public class OnboardingPrompt internal constructor(
     @get:JvmExposeBoxed
     public val id: DiscordId,
@@ -50,6 +51,23 @@ public class OnboardingPrompt internal constructor(
     @SerialName("in_onboarding")
     public val inOnboarding: Boolean,
 ) {
+    override fun equals(other: Any?): Boolean =
+        this === other || other is OnboardingPrompt &&
+                arrayOf(id, type, options, title, singleSelect, required, inOnboarding).contentEquals(
+                    arrayOf(
+                        other.id,
+                        other.type,
+                        other.options,
+                        other.title,
+                        other.singleSelect,
+                        other.required,
+                        other.inOnboarding,
+                    )
+                )
+
+    override fun hashCode(): Int =
+        arrayOf(id, type, options, title, singleSelect, required, inOnboarding).contentHashCode()
+
     override fun toString(): String =
         "OnboardingPrompt(id=$id, type=$type, title=$title)"
 }

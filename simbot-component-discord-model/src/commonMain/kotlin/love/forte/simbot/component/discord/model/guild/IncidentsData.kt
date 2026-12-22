@@ -33,6 +33,8 @@ import kotlin.time.Instant
  * @property raidDetectedAt When a raid was detected, when included.
  */
 @Serializable
+@OptIn(ExperimentalValueClassesApi::class)
+@WillBecomeValue
 public class IncidentsData internal constructor(
     @SerialName("invites_disabled_until")
     public val invitesDisabledUntil: Instant?,
@@ -43,7 +45,21 @@ public class IncidentsData internal constructor(
     @SerialName("raid_detected_at")
     public val raidDetectedAt: Instant? = null,
 ) {
+    override fun equals(other: Any?): Boolean =
+        this === other || other is IncidentsData &&
+                arrayOf(invitesDisabledUntil, dmsDisabledUntil, dmSpamDetectedAt, raidDetectedAt).contentEquals(
+                    arrayOf(
+                        other.invitesDisabledUntil,
+                        other.dmsDisabledUntil,
+                        other.dmSpamDetectedAt,
+                        other.raidDetectedAt,
+                    )
+                )
+
+    override fun hashCode(): Int =
+        arrayOf(invitesDisabledUntil, dmsDisabledUntil, dmSpamDetectedAt, raidDetectedAt).contentHashCode()
+
     override fun toString(): String =
         "IncidentsData(invitesDisabledUntil=$invitesDisabledUntil, " +
-            "dmsDisabledUntil=$dmsDisabledUntil)"
+                "dmsDisabledUntil=$dmsDisabledUntil)"
 }

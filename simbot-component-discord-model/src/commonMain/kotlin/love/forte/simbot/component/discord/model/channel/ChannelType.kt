@@ -20,7 +20,6 @@ package love.forte.simbot.component.discord.model.channel
 import kotlinx.serialization.Serializable
 import kotlin.jvm.JvmExposeBoxed
 import kotlin.jvm.JvmInline
-import kotlin.jvm.JvmStatic
 
 /**
  * [Channel Types](https://docs.discord.com/developers/resources/channel#channel-object-channel-types).
@@ -48,109 +47,100 @@ import kotlin.jvm.JvmStatic
  * @see Channel
  */
 @OptIn(ExperimentalStdlibApi::class)
+@Suppress("PropertyName")
 @JvmInline
 @JvmExposeBoxed
 @Serializable
 public value class ChannelType private constructor(public val value: Int) {
-    public companion object {
+    companion {
         /**
-         * GUILD_TEXT value constant. 
+         * GUILD_TEXT value constant.
          */
         public const val GUILD_TEXT_VALUE: Int = 0
 
         /**
-         * DM value constant. 
+         * DM value constant.
          */
         public const val DM_VALUE: Int = 1
 
         /**
-         * GUILD_VOICE value constant. 
+         * GUILD_VOICE value constant.
          */
         public const val GUILD_VOICE_VALUE: Int = 2
 
         /**
-         * GROUP_DM value constant. 
+         * GROUP_DM value constant.
          */
         public const val GROUP_DM_VALUE: Int = 3
 
         /**
-         * GUILD_CATEGORY value constant. 
+         * GUILD_CATEGORY value constant.
          */
         public const val GUILD_CATEGORY_VALUE: Int = 4
 
         /**
-         * GUILD_ANNOUNCEMENT value constant. 
+         * GUILD_ANNOUNCEMENT value constant.
          */
         public const val GUILD_ANNOUNCEMENT_VALUE: Int = 5
 
         /**
-         * ANNOUNCEMENT_THREAD value constant. 
+         * ANNOUNCEMENT_THREAD value constant.
          */
         public const val ANNOUNCEMENT_THREAD_VALUE: Int = 10
 
         /**
-         * PUBLIC_THREAD value constant. 
+         * PUBLIC_THREAD value constant.
          */
         public const val PUBLIC_THREAD_VALUE: Int = 11
 
         /**
-         * PRIVATE_THREAD value constant. 
+         * PRIVATE_THREAD value constant.
          */
         public const val PRIVATE_THREAD_VALUE: Int = 12
 
         /**
-         * GUILD_STAGE_VOICE value constant. 
+         * GUILD_STAGE_VOICE value constant.
          */
         public const val GUILD_STAGE_VOICE_VALUE: Int = 13
 
         /**
-         * GUILD_DIRECTORY value constant. 
+         * GUILD_DIRECTORY value constant.
          */
         public const val GUILD_DIRECTORY_VALUE: Int = 14
 
         /**
-         * GUILD_FORUM value constant. 
+         * GUILD_FORUM value constant.
          */
         public const val GUILD_FORUM_VALUE: Int = 15
 
         /**
-         * GUILD_MEDIA value constant. 
+         * GUILD_MEDIA value constant.
          */
         public const val GUILD_MEDIA_VALUE: Int = 16
 
         /**
-         * A text channel within a guild. 
+         * A text channel within a guild.
          */
-        @JvmStatic
-        @get:JvmExposeBoxed
         public val GuildText: ChannelType = ChannelType(GUILD_TEXT_VALUE)
 
         /**
-         * A direct message between users. 
+         * A direct message between users.
          */
-        @JvmStatic
-        @get:JvmExposeBoxed
         public val Dm: ChannelType = ChannelType(DM_VALUE)
 
         /**
-         * A voice channel within a guild. 
+         * A voice channel within a guild.
          */
-        @JvmStatic
-        @get:JvmExposeBoxed
         public val GuildVoice: ChannelType = ChannelType(GUILD_VOICE_VALUE)
 
         /**
-         * A direct message between multiple users. 
+         * A direct message between multiple users.
          */
-        @JvmStatic
-        @get:JvmExposeBoxed
         public val GroupDm: ChannelType = ChannelType(GROUP_DM_VALUE)
 
         /**
-         * An organizational category that contains channels. 
+         * An organizational category that contains channels.
          */
-        @JvmStatic
-        @get:JvmExposeBoxed
         public val GuildCategory: ChannelType = ChannelType(GUILD_CATEGORY_VALUE)
 
         /**
@@ -158,58 +148,42 @@ public value class ChannelType private constructor(public val value: Int) {
          *
          * Formerly known as a news channel.
          */
-        @JvmStatic
-        @get:JvmExposeBoxed
         public val GuildAnnouncement: ChannelType = ChannelType(GUILD_ANNOUNCEMENT_VALUE)
 
         /**
          * A temporary sub-channel within a GUILD_ANNOUNCEMENT channel.
          */
-        @JvmStatic
-        @get:JvmExposeBoxed
         public val AnnouncementThread: ChannelType = ChannelType(ANNOUNCEMENT_THREAD_VALUE)
 
         /**
          * A temporary sub-channel within a GUILD_TEXT or GUILD_FORUM channel.
          */
-        @JvmStatic
-        @get:JvmExposeBoxed
         public val PublicThread: ChannelType = ChannelType(PUBLIC_THREAD_VALUE)
 
         /**
          * A temporary sub-channel within a GUILD_TEXT channel that is only
          * viewable by invited users and users with the MANAGE_THREADS permission.
          */
-        @JvmStatic
-        @get:JvmExposeBoxed
         public val PrivateThread: ChannelType = ChannelType(PRIVATE_THREAD_VALUE)
 
         /**
          * A voice channel for hosting events with an audience.
          */
-        @JvmStatic
-        @get:JvmExposeBoxed
         public val GuildStageVoice: ChannelType = ChannelType(GUILD_STAGE_VOICE_VALUE)
 
         /**
          * A channel in a hub containing listed guilds.
          */
-        @JvmStatic
-        @get:JvmExposeBoxed
         public val GuildDirectory: ChannelType = ChannelType(GUILD_DIRECTORY_VALUE)
 
         /**
          * A channel that can only contain threads.
          */
-        @JvmStatic
-        @get:JvmExposeBoxed
         public val GuildForum: ChannelType = ChannelType(GUILD_FORUM_VALUE)
 
         /**
          * A channel that can only contain threads, similar to a GUILD_FORUM channel.
          */
-        @JvmStatic
-        @get:JvmExposeBoxed
         public val GuildMedia: ChannelType = ChannelType(GUILD_MEDIA_VALUE)
 
         /**
@@ -218,8 +192,6 @@ public value class ChannelType private constructor(public val value: Int) {
          * This can be used for channel types introduced by Discord that are not
          * yet known by this library.
          */
-        @JvmStatic
-        @JvmExposeBoxed
         public fun of(value: Int): ChannelType = ChannelType(value)
     }
 

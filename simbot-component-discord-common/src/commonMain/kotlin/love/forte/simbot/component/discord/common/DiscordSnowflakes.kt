@@ -80,14 +80,14 @@ public value class DiscordSnowflake internal constructor(
     public val increment: Int
         get() = (value and 0xFFFu).toInt()
 
-    public companion object {
+    override fun toString(): String = stringValue
+
+    companion {
         /**
          * Discord's epoch in Unix milliseconds.
          */
         private const val DISCORD_EPOCH: Long = 1420070400000L
     }
-
-    override fun toString(): String = stringValue
 }
 
 /**

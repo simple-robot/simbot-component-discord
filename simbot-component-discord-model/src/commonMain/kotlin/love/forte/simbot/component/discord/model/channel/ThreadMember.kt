@@ -19,8 +19,8 @@ package love.forte.simbot.component.discord.model.channel
 
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
-import love.forte.simbot.component.discord.model.guild.GuildMember
 import love.forte.simbot.component.discord.common.DiscordId
+import love.forte.simbot.component.discord.model.guild.GuildMember
 import kotlin.jvm.JvmExposeBoxed
 import kotlin.time.Instant
 
@@ -36,8 +36,9 @@ import kotlin.time.Instant
  * @property flags Thread member flags.
  * @property member The associated guild member payload, when included.
  */
-@OptIn(ExperimentalStdlibApi::class)
+@OptIn(ExperimentalStdlibApi::class, ExperimentalValueClassesApi::class)
 @Serializable
+@WillBecomeValue
 public class ThreadMember internal constructor(
     @get:JvmExposeBoxed
     public val id: DiscordId? = null,
@@ -49,6 +50,14 @@ public class ThreadMember internal constructor(
     public val flags: Int,
     public val member: GuildMember? = null,
 ) {
+    override fun equals(other: Any?): Boolean =
+        this === other || other is ThreadMember &&
+                arrayOf(id, userId, joinTimestamp, flags, member).contentEquals(
+                    arrayOf(other.id, other.userId, other.joinTimestamp, other.flags, other.member)
+                )
+
+    override fun hashCode(): Int = arrayOf(id, userId, joinTimestamp, flags, member).contentHashCode()
+
     override fun toString(): String =
         "ThreadMember(id=$id, userId=$userId, joinTimestamp=$joinTimestamp)"
 }
