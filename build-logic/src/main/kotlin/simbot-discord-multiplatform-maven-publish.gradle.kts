@@ -15,10 +15,11 @@
  * If not, see <https://www.gnu.org/licenses/>.
  */
 
-import love.forte.gradle.common.core.Gpg
-import love.forte.gradle.common.core.project.setup
-import love.forte.gradle.common.core.property.systemProp
-import love.forte.gradle.common.publication.configure.multiplatformConfigPublishing
+// import love.forte.gradle.common.core.Gpg
+// import love.forte.gradle.common.core.project.setup
+// import love.forte.gradle.common.core.property.systemProp
+// import love.forte.gradle.common.publication.configure.multiplatformConfigPublishing
+import util.systemProp
 
 plugins {
     signing
@@ -29,37 +30,25 @@ plugins {
 setup(P.ComponentDiscord)
 
 val p = project
-multiplatformConfigPublishing {
-    project = P.ComponentDiscord
-    isSnapshot = p.version.toString().contains("SNAPSHOT", true)
+val snapshotVersion = p.version.toString().contains("SNAPSHOT", ignoreCase = true)
 
-    val jarJavadoc by tasks.registering(Jar::class) {
-        group = "documentation"
-        archiveClassifier.set("javadoc")
-        if (!(isSnapshot || isSnapshot() || isSimbotLocal())) {
-            archiveClassifier.set("javadoc")
-            from(tasks.findByName("dokkaHtml"))
-        }
+val jarJavadoc by tasks.registering(Jar::class) {
+    group = "documentation"
+    archiveClassifier.set("javadoc")
+    if (!(snapshotVersion || isSnapshot() || isSimbotLocal())) {
+        from(tasks.named("dokkaHtml"))
     }
-
-    artifact(jarJavadoc)
-    releasesRepository = ReleaseRepository
-    snapshotRepository = SnapshotRepository
-    gpg = Gpg.ofSystemPropOrNull()
-
-    if (isSimbotLocal()) {
-        mainHost = null
-    }
-
-    publicationsFromMainHost += listOf("wasm", "wasm32", "wasm_js")
-    mainHostSupportedTargets += listOf("wasm", "wasm32", "wasm_js")
 }
+
+// Previously configured by the common publishing helper; KMP publications are now configured directly.
+// if (isSimbotLocal()) mainHost = null
+// publicationsFromMainHost += listOf("wasm", "wasm32", "wasm_js")
+// mainHostSupportedTargets += listOf("wasm", "wasm32", "wasm_js")
+configureDiscordMavenPublishing(jarJavadoc)
 
 // TODO see https://github.com/gradle-nexus/publish-plugin/issues/208#issuecomment-1465029831
 val signingTasks: TaskCollection<Sign> = tasks.withType<Sign>()
-tasks.withType<PublishToMavenRepository>().configureEach {
-    mustRunAfter(signingTasks)
-}
+tasks.withType<PublishToMavenRepository>().configureEach { mustRunAfter(signingTasks) }
 
 show()
 

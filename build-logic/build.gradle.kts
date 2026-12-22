@@ -39,8 +39,8 @@ dependencies {
     // suspend transform
     implementation(libs.suspend.transform.gradle)
 
-    // gradle common
-    implementation(libs.bundles.gradle.common)
+    // Replaced by project-local build logic; keep the old dependency for review.
+    // implementation(libs.bundles.gradle.common)
 }
 
 //tasks.withType<KotlinCompile> {

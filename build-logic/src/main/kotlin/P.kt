@@ -15,11 +15,38 @@
  * If not, see <https://www.gnu.org/licenses/>.
  */
 
-import love.forte.gradle.common.core.project.ProjectDetail
-import love.forte.gradle.common.core.property.systemProp
+import org.gradle.api.Project
 
 
 const val SIMBOT_GROUP = "love.forte.simbot"
+
+data class ProjectDeveloper(
+    val id: String,
+    val name: String,
+    val email: String,
+    val url: String,
+)
+
+data class ProjectLicense(
+    val name: String,
+    val url: String,
+)
+
+data class ProjectScm(
+    val url: String,
+    val connection: String,
+    val developerConnection: String,
+)
+
+open class ProjectDetail(
+    val group: String,
+    val version: String,
+    val description: String,
+    val homepage: String,
+    val developers: List<ProjectDeveloper>,
+    val licenses: List<ProjectLicense>,
+    val scm: ProjectScm,
+)
 
 /**
  * Project versions.
@@ -30,54 +57,31 @@ object P {
         const val GROUP = "love.forte.simbot"
     }
 
-    object ComponentDiscord : ProjectDetail() {
+    object ComponentDiscord : ProjectDetail(
+        group = "love.forte.simbot.component",
+        version = if (isSnapshot()) "0.0.1-SNAPSHOT" else "0.0.1",
+        description = "Simple Robot 框架下针对 Discord 的组件实现",
+        homepage = "https://github.com/simple-robot/simbot-component-discord",
+        developers = listOf(
+            ProjectDeveloper("forte", "ForteScarlet", "ForteScarlet@163.com", "https://github.com/ForteScarlet"),
+            ProjectDeveloper("forliy", "ForliyScarlet", "ForliyScarlet@163.com", "https://github.com/ForliyScarlet"),
+        ),
+        licenses = listOf(
+            ProjectLicense("GNU GENERAL PUBLIC LICENSE, Version 3", "https://www.gnu.org/licenses/gpl-3.0-standalone.html"),
+            ProjectLicense("GNU LESSER GENERAL PUBLIC LICENSE, Version 3", "https://www.gnu.org/licenses/lgpl-3.0-standalone.html"),
+        ),
+        scm = ProjectScm(
+            url = "https://github.com/simple-robot/simbot-component-discord",
+            connection = "scm:git:https://github.com/simple-robot/simbot-component-discord.git",
+            developerConnection = "scm:git:ssh://git@github.com/simple-robot/simbot-component-discord.git",
+        ),
+    ) {
         const val GROUP = "love.forte.simbot.component"
         const val DESCRIPTION = "Simple Robot 框架下针对 Discord 的组件实现"
         const val HOMEPAGE = "https://github.com/simple-robot/simbot-component-discord"
 
-        override val group: String get() = GROUP
-        override val description: String get() = DESCRIPTION
-        override val homepage: String get() = HOMEPAGE
-
-
-        private const val baseVersion = "0.0.1"
-
-        override val version: String = if (isSnapshot()) "$baseVersion-SNAPSHOT" else baseVersion
-
-        override val developers: List<Developer> = developers {
-            developer {
-                id = "forte"
-                name = "ForteScarlet"
-                email = "ForteScarlet@163.com"
-                url = "https://github.com/ForteScarlet"
-            }
-            developer {
-                id = "forliy"
-                name = "ForliyScarlet"
-                email = "ForliyScarlet@163.com"
-                url = "https://github.com/ForliyScarlet"
-            }
-        }
-
-        override val licenses: List<License> = licenses {
-            license {
-                name = "GNU GENERAL PUBLIC LICENSE, Version 3"
-                url = "https://www.gnu.org/licenses/gpl-3.0-standalone.html"
-            }
-            license {
-                name = "GNU LESSER GENERAL PUBLIC LICENSE, Version 3"
-                url = "https://www.gnu.org/licenses/lgpl-3.0-standalone.html"
-            }
-        }
-
-        override val scm: Scm = scm {
-            url = HOMEPAGE
-            connection = "scm:git:$HOMEPAGE.git"
-            developerConnection = "scm:git:ssh://git@github.com/simple-robot/simbot-component-discord.git"
-        }
+        private const val BASE_VERSION = "0.0.1"
     }
-
-
 }
 
 private val _isSnapshot by lazy { initIsSnapshot() }
@@ -91,4 +95,10 @@ private fun initIsSnapshot(): Boolean {
 
 fun isSnapshot(): Boolean = _isSnapshot
 
-fun isSimbotLocal(): Boolean = systemProp("SIMBOT_LOCAL").toBoolean()
+fun isSimbotLocal(): Boolean = (System.getProperty("SIMBOT_LOCAL") ?: System.getenv("SIMBOT_LOCAL")).toBoolean()
+
+fun Project.setup(projectDetail: ProjectDetail) {
+    group = projectDetail.group
+    version = projectDetail.version
+    description = projectDetail.description
+}

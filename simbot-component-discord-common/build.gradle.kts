@@ -15,11 +15,11 @@
  * If not, see <https://www.gnu.org/licenses/>.
  */
 
-import love.forte.gradle.common.core.project.setup
-import love.forte.gradle.common.kotlin.multiplatform.applyTier1
-import love.forte.gradle.common.kotlin.multiplatform.applyTier2
-import love.forte.gradle.common.kotlin.multiplatform.applyTier3
-import org.jetbrains.kotlin.gradle.ExperimentalWasmDsl
+// import love.forte.gradle.common.core.project.setup
+// import love.forte.gradle.common.kotlin.multiplatform.applyTier3
+import love.forte.simbot.gradle.applyTier1
+import love.forte.simbot.gradle.applyTier2
+import love.forte.simbot.gradle.applyTier3
 
 plugins {
     kotlin("multiplatform")
@@ -44,13 +44,16 @@ kotlin {
     js {
         configJs()
     }
-    @OptIn(ExperimentalWasmDsl::class)
     wasmJs {
         nodejs()
         binaries.library()
     }
 
+    // Kotlin 2.5.0 no longer supports the deprecated Intel macOS and x86_64 Apple targets.
+    // applyTier1(macosX64 = false)
     applyTier1()
+    // Kotlin 2.5.0 no longer supports these deprecated Apple targets.
+    // applyTier2(watchosX64 = false, watchosArm32 = false, tvosX64 = false)
     applyTier2()
     applyTier3()
 

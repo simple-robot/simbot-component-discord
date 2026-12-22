@@ -15,8 +15,8 @@
  * If not, see <https://www.gnu.org/licenses/>.
  */
 
-import love.forte.gradle.common.core.project.setup
-import love.forte.gradle.common.core.repository.Repositories
+// import love.forte.gradle.common.core.project.setup
+// import love.forte.gradle.common.core.repository.Repositories
 
 plugins {
     idea

@@ -15,9 +15,9 @@
  * If not, see <https://www.gnu.org/licenses/>.
  */
 
-import love.forte.gradle.common.core.project.setup
-import love.forte.gradle.common.core.repository.Repositories
-import love.forte.gradle.common.publication.configure.nexusPublishConfig
+// import love.forte.gradle.common.core.project.setup
+// import love.forte.gradle.common.core.repository.Repositories
+// import love.forte.gradle.common.publication.configure.nexusPublishConfig
 
 plugins {
     id("io.github.gradle-nexus.publish-plugin")
@@ -25,17 +25,17 @@ plugins {
 
 setup(P.ComponentDiscord)
 
-val userInfo = love.forte.gradle.common.publication.sonatypeUserInfoOrNull
+val userInfo = project.sonatypeUserInfoOrNull
 
 if (userInfo == null) {
     logger.warn("sonatype.username or sonatype.password is null, cannot config nexus publishing.")
 }
 
-nexusPublishConfig {
-    projectDetail = P.ComponentDiscord
-    useStaging = project.provider { !project.version.toString().endsWith("SNAPSHOT", ignoreCase = true) }
-    repositoriesConfig = {
+nexusPublishing {
+    useStaging.set(project.provider { !project.version.toString().endsWith("SNAPSHOT", ignoreCase = true) })
+    repositories {
         sonatype {
+            nexusUrl.set(uri(Repositories.Central.NEXUS_URL))
             snapshotRepositoryUrl.set(uri(Repositories.Snapshot.URL))
             username.set(userInfo?.username)
             password.set(userInfo?.password)

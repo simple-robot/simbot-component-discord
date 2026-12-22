@@ -15,28 +15,33 @@
  * If not, see <https://www.gnu.org/licenses/>.
  */
 
-import love.forte.gradle.common.core.repository.Repositories
-import love.forte.gradle.common.core.repository.SimpleCredentials
-import org.slf4j.LoggerFactory
+import org.gradle.api.Project
 
-val logger = LoggerFactory.getLogger("Sonatype Userinfo")
-
-private val sonatypeUserInfo by lazy {
-    val userInfo = love.forte.gradle.common.publication.sonatypeUserInfoOrNull
-    
-    if (userInfo == null) {
-        logger.warn("sonatype.username or sonatype.password is null, cannot config nexus publishing.")
+object Repositories {
+    object Central {
+        const val URL = "https://oss.sonatype.org/service/local/staging/deploy/maven2/"
+        const val NEXUS_URL = "https://oss.sonatype.org/service/local/"
     }
-    
-    userInfo
+
+    object Snapshot {
+        const val URL = "https://oss.sonatype.org/content/repositories/snapshots/"
+    }
 }
 
-val sonatypeUsername: String? get() = sonatypeUserInfo?.username
-val sonatypePassword: String? get() = sonatypeUserInfo?.password
+data class SonatypeUserInfo(val username: String, val password: String)
 
-val ReleaseRepository by lazy {
-    Repositories.Central.Default.copy(SimpleCredentials(sonatypeUsername, sonatypePassword))
+private fun Project.configuredValue(name: String): String? {
+    val envName = name.replace('.', '_').uppercase()
+    val gradlePropertyName = name.substringBefore('.') + name.substringAfter('.').replaceFirstChar(Char::uppercase)
+    return (findProperty(name) as? String)
+        ?: (findProperty(gradlePropertyName) as? String)
+        ?: System.getProperty(name)
+        ?: System.getenv(envName)
 }
-val SnapshotRepository by lazy {
-    Repositories.Snapshot.Default.copy(SimpleCredentials(sonatypeUsername, sonatypePassword))
-}
+
+val Project.sonatypeUserInfoOrNull: SonatypeUserInfo?
+    get() {
+        val username = configuredValue("sonatype.username") ?: return null
+        val password = configuredValue("sonatype.password") ?: return null
+        return SonatypeUserInfo(username, password)
+    }

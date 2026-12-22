@@ -1,18 +1,18 @@
 [versions]
-kotlin = "2.4.20"
+kotlin = "2.5.0"
 kotlinx-coroutines = "1.11.0"
 kotlinx-serialization = "1.11.0"
 kotlinx-datetime = "0.8.0"
+kotlinx-io = "0.9.0"
 dokka = "2.1.0"
-okio = "3.16.4"
 ktor = "3.3.3"
 openjdk-jmh = "1.37"
 log4j = "2.24.3"
 reactor = "3.8.6"
 # simbot
-simbot = "5.0.0-Preview5"
-suspendTransform = "2.4.20-0.15.0"
-gradleCommon = "0.6.0"
+simbot = "5.0.0-Alpha3"
+suspendTransform = "2.5.0-0.15.0"
+# gradleCommon = "0.6.0"
 # ksp
 ksp = "2.3.9"
 # https://square.github.io/kotlinpoet/
@@ -60,6 +60,8 @@ charleskorn-kaml = "com.charleskorn.kaml:kaml:0.104.0"
 
 # kotlinx-datetime
 kotlinx-datetime = { group = "org.jetbrains.kotlinx", name = "kotlinx-datetime", version.ref = "kotlinx-datetime" }
+# kotlinx-io
+kotlinx-io-core = { module = "org.jetbrains.kotlinx:kotlinx-io-core", version.ref = "kotlinx-io" }
 
 # ktor
 ktor-serialization-kotlinxJson = { group = "io.ktor", name = "ktor-serialization-kotlinx-json", version.ref = "ktor" }
@@ -111,14 +113,14 @@ dokka-base = { group = "org.jetbrains.dokka", name = "dokka-base", version.ref =
 
 suspend-transform-gradle = { module = "love.forte.plugin.suspend-transform:suspend-transform-plugin-gradle", version.ref = "suspendTransform" }
 
-# gradle-common
-gradle-common-core = { group = "love.forte.gradle.common", name = "gradle-common-core", version.ref = "gradleCommon" }
-gradle-common-multiplatform = { group = "love.forte.gradle.common", name = "gradle-common-kotlin-multiplatform", version.ref = "gradleCommon" }
-gradle-common-publication = { group = "love.forte.gradle.common", name = "gradle-common-publication", version.ref = "gradleCommon" }
+# Replaced by project-local build logic; keep the old catalog entries for review.
+# gradle-common-core = { group = "love.forte.gradle.common", name = "gradle-common-core", version.ref = "gradleCommon" }
+# gradle-common-multiplatform = { group = "love.forte.gradle.common", name = "gradle-common-kotlin-multiplatform", version.ref = "gradleCommon" }
+# gradle-common-publication = { group = "love.forte.gradle.common", name = "gradle-common-publication", version.ref = "gradleCommon" }
 
 [plugins]
 ksp = { id = "com.google.devtools.ksp", version.ref = "ksp" }
 
 [bundles]
-gradle-common = ["gradle-common-core", "gradle-common-multiplatform", "gradle-common-publication"]
+# gradle-common = ["gradle-common-core", "gradle-common-multiplatform", "gradle-common-publication"]
 dokka = ["dokka-plugin", "dokka-base"]

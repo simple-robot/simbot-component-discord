@@ -15,8 +15,8 @@
  * If not, see <https://www.gnu.org/licenses/>.
  */
 
-import love.forte.gradle.common.core.Gpg
-import love.forte.gradle.common.publication.configure.jvmConfigPublishing
+// import love.forte.gradle.common.core.Gpg
+// import love.forte.gradle.common.publication.configure.jvmConfigPublishing
 import util.checkPublishConfigurable
 import util.isCi
 import util.isLinux
@@ -36,36 +36,29 @@ logger.info("isPublishConfigurable: {}", isPublishConfigurable)
 
 if (!isCi || isLinux) {
     checkPublishConfigurable {
-        jvmConfigPublishing {
-            project = P.ComponentDiscord
-            publicationName = "QQGuildDist"
-            isSnapshot = isSnapshot().also {
-                logger.info("jvmConfigPublishing.isSnapshot: {}", it)
-            }
+        logger.info("Maven publication snapshot mode: {}", isSnapshot())
 
-            val jarSources by tasks.registering(Jar::class) {
-                archiveClassifier.set("sources")
-                from(sourceSets["main"].allSource)
-            }
-
-            val jarJavadoc by tasks.registering(Jar::class) {
-                if (!(isSnapshot || isSnapshot())) {
-                    dependsOn(tasks.dokkaHtml)
-                    from(tasks.dokkaHtml.flatMap { it.outputDirectory })
-                }
-                archiveClassifier.set("javadoc")
-            }
-
-            artifact(jarSources)
-            artifact(jarJavadoc)
-
-            releasesRepository = ReleaseRepository
-            snapshotRepository = SnapshotRepository
-            gpg = Gpg.ofSystemPropOrNull()
+        val jarSources by tasks.registering(Jar::class) {
+            archiveClassifier.set("sources")
+            from(sourceSets["main"].allSource)
         }
-    }
 
-    show()
+        val jarJavadoc by tasks.registering(Jar::class) {
+            if (!(version.toString().contains("SNAPSHOT", true) || isSnapshot())) {
+                dependsOn(tasks.named("dokkaHtml"))
+                from(tasks.named("dokkaHtml"))
+            }
+            archiveClassifier.set("javadoc")
+        }
+
+        publishing.publications.create<MavenPublication>("QQGuildDist") {
+            from(components["java"])
+            artifact(jarSources)
+        }
+        configureDiscordMavenPublishing(jarJavadoc)
+
+        show()
+    }
 }
 
 
@@ -84,5 +77,4 @@ fun Project.show() {
     logger.info("== project.description: $description")
     logger.info("========================================================")
 }
-
 
