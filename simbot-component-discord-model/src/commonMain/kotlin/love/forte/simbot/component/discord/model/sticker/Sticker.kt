@@ -65,28 +65,40 @@ public class Sticker internal constructor(
     @SerialName("sort_value")
     public val sortValue: Int? = null,
 ) {
-    override fun equals(other: Any?): Boolean =
-        this === other || other is Sticker &&
-                arrayOf(id, packId, name, description, tags, type, formatType, available, guildId, user, sortValue)
-                    .contentEquals(
-                        arrayOf(
-                            other.id,
-                            other.packId,
-                            other.name,
-                            other.description,
-                            other.tags,
-                            other.type,
-                            other.formatType,
-                            other.available,
-                            other.guildId,
-                            other.user,
-                            other.sortValue,
-                        )
-                    )
+    override fun equals(other: Any?): Boolean {
+        if (this === other) return true
+        if (other !is Sticker) return false
 
-    override fun hashCode(): Int =
-        arrayOf(id, packId, name, description, tags, type, formatType, available, guildId, user, sortValue)
-            .contentHashCode()
+        if (id != other.id) return false
+        if (packId != other.packId) return false
+        if (name != other.name) return false
+        if (description != other.description) return false
+        if (tags != other.tags) return false
+        if (type != other.type) return false
+        if (formatType != other.formatType) return false
+        if (available != other.available) return false
+        if (guildId != other.guildId) return false
+        if (user != other.user) return false
+        if (sortValue != other.sortValue) return false
+
+        return true
+    }
+
+    override fun hashCode(): Int {
+        var result = 1
+        result = 31 * result + id.hashCode()
+        result = 31 * result + packId.hashCode()
+        result = 31 * result + name.hashCode()
+        result = 31 * result + description.hashCode()
+        result = 31 * result + tags.hashCode()
+        result = 31 * result + type.hashCode()
+        result = 31 * result + formatType.hashCode()
+        result = 31 * result + available.hashCode()
+        result = 31 * result + guildId.hashCode()
+        result = 31 * result + user.hashCode()
+        result = 31 * result + sortValue.hashCode()
+        return result
+    }
 
     override fun toString(): String =
         "Sticker(id=$id, name=$name, type=$type, formatType=$formatType)"

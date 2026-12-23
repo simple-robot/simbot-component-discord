@@ -60,24 +60,36 @@ public class OnboardingPromptOption internal constructor(
     public val title: String,
     public val description: String?,
 ) {
-    override fun equals(other: Any?): Boolean =
-        this === other || other is OnboardingPromptOption &&
-                arrayOf(id, channelIds, roleIds, emoji, emojiId, emojiName, emojiAnimated, title, description).contentEquals(
-                    arrayOf(
-                        other.id,
-                        other.channelIds,
-                        other.roleIds,
-                        other.emoji,
-                        other.emojiId,
-                        other.emojiName,
-                        other.emojiAnimated,
-                        other.title,
-                        other.description,
-                    )
-                )
+    override fun equals(other: Any?): Boolean {
+        if (this === other) return true
+        if (other !is OnboardingPromptOption) return false
 
-    override fun hashCode(): Int =
-        arrayOf(id, channelIds, roleIds, emoji, emojiId, emojiName, emojiAnimated, title, description).contentHashCode()
+        if (id != other.id) return false
+        if (channelIds != other.channelIds) return false
+        if (roleIds != other.roleIds) return false
+        if (emoji != other.emoji) return false
+        if (emojiId != other.emojiId) return false
+        if (emojiName != other.emojiName) return false
+        if (emojiAnimated != other.emojiAnimated) return false
+        if (title != other.title) return false
+        if (description != other.description) return false
+
+        return true
+    }
+
+    override fun hashCode(): Int {
+        var result = 1
+        result = 31 * result + id.hashCode()
+        result = 31 * result + channelIds.hashCode()
+        result = 31 * result + roleIds.hashCode()
+        result = 31 * result + emoji.hashCode()
+        result = 31 * result + emojiId.hashCode()
+        result = 31 * result + emojiName.hashCode()
+        result = 31 * result + emojiAnimated.hashCode()
+        result = 31 * result + title.hashCode()
+        result = 31 * result + description.hashCode()
+        return result
+    }
 
     override fun toString(): String =
         "OnboardingPromptOption(id=$id, title=$title)"

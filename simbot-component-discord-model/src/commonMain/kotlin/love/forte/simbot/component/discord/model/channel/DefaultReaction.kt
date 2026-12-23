@@ -41,11 +41,22 @@ public class DefaultReaction internal constructor(
     @SerialName("emoji_name")
     public val emojiName: String? = null,
 ) {
-    override fun equals(other: Any?): Boolean =
-        this === other || other is DefaultReaction &&
-                arrayOf(emojiId, emojiName).contentEquals(arrayOf(other.emojiId, other.emojiName))
+    override fun equals(other: Any?): Boolean {
+        if (this === other) return true
+        if (other !is DefaultReaction) return false
 
-    override fun hashCode(): Int = arrayOf(emojiId, emojiName).contentHashCode()
+        if (emojiId != other.emojiId) return false
+        if (emojiName != other.emojiName) return false
+
+        return true
+    }
+
+    override fun hashCode(): Int {
+        var result = 1
+        result = 31 * result + emojiId.hashCode()
+        result = 31 * result + emojiName.hashCode()
+        return result
+    }
 
     override fun toString(): String =
         "DefaultReaction(emojiId=$emojiId, emojiName=$emojiName)"

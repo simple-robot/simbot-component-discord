@@ -44,13 +44,28 @@ public class IntegrationApplication internal constructor(
     public val description: String,
     public val bot: User? = null,
 ) {
-    override fun equals(other: Any?): Boolean =
-        this === other || other is IntegrationApplication &&
-                arrayOf(id, name, icon, description, bot).contentEquals(
-                    arrayOf(other.id, other.name, other.icon, other.description, other.bot)
-                )
+    override fun equals(other: Any?): Boolean {
+        if (this === other) return true
+        if (other !is IntegrationApplication) return false
 
-    override fun hashCode(): Int = arrayOf(id, name, icon, description, bot).contentHashCode()
+        if (id != other.id) return false
+        if (name != other.name) return false
+        if (icon != other.icon) return false
+        if (description != other.description) return false
+        if (bot != other.bot) return false
+
+        return true
+    }
+
+    override fun hashCode(): Int {
+        var result = 1
+        result = 31 * result + id.hashCode()
+        result = 31 * result + name.hashCode()
+        result = 31 * result + icon.hashCode()
+        result = 31 * result + description.hashCode()
+        result = 31 * result + bot.hashCode()
+        return result
+    }
 
     override fun toString(): String = "IntegrationApplication(id=$id, name=$name)"
 }

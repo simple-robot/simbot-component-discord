@@ -34,11 +34,22 @@ public class IntegrationAccount internal constructor(
     public val id: String,
     public val name: String,
 ) {
-    override fun equals(other: Any?): Boolean =
-        this === other || other is IntegrationAccount &&
-                arrayOf(id, name).contentEquals(arrayOf(other.id, other.name))
+    override fun equals(other: Any?): Boolean {
+        if (this === other) return true
+        if (other !is IntegrationAccount) return false
 
-    override fun hashCode(): Int = arrayOf(id, name).contentHashCode()
+        if (id != other.id) return false
+        if (name != other.name) return false
+
+        return true
+    }
+
+    override fun hashCode(): Int {
+        var result = 1
+        result = 31 * result + id.hashCode()
+        result = 31 * result + name.hashCode()
+        return result
+    }
 
     override fun toString(): String = "IntegrationAccount(id=$id, name=$name)"
 }

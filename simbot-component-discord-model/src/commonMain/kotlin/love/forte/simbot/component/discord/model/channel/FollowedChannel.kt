@@ -41,11 +41,22 @@ public class FollowedChannel internal constructor(
     @get:JvmExposeBoxed
     public val webhookId: DiscordId,
 ) {
-    override fun equals(other: Any?): Boolean =
-        this === other || other is FollowedChannel &&
-                arrayOf(channelId, webhookId).contentEquals(arrayOf(other.channelId, other.webhookId))
+    override fun equals(other: Any?): Boolean {
+        if (this === other) return true
+        if (other !is FollowedChannel) return false
 
-    override fun hashCode(): Int = arrayOf(channelId, webhookId).contentHashCode()
+        if (channelId != other.channelId) return false
+        if (webhookId != other.webhookId) return false
+
+        return true
+    }
+
+    override fun hashCode(): Int {
+        var result = 1
+        result = 31 * result + channelId.hashCode()
+        result = 31 * result + webhookId.hashCode()
+        return result
+    }
 
     override fun toString(): String =
         "FollowedChannel(channelId=$channelId, webhookId=$webhookId)"

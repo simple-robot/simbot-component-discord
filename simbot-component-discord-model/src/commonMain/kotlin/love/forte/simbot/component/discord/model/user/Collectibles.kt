@@ -32,10 +32,20 @@ import kotlinx.serialization.Serializable
 public class Collectibles internal constructor(
     public val nameplate: Nameplate? = null,
 ) {
-    override fun equals(other: Any?): Boolean =
-        this === other || other is Collectibles && arrayOf(nameplate).contentEquals(arrayOf(other.nameplate))
+    override fun equals(other: Any?): Boolean {
+        if (this === other) return true
+        if (other !is Collectibles) return false
 
-    override fun hashCode(): Int = arrayOf(nameplate).contentHashCode()
+        if (nameplate != other.nameplate) return false
+
+        return true
+    }
+
+    override fun hashCode(): Int {
+        var result = 1
+        result = 31 * result + nameplate.hashCode()
+        return result
+    }
 
     override fun toString(): String =
         "Collectibles(nameplate=$nameplate)"

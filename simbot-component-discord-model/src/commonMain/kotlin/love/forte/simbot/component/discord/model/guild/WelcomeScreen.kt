@@ -36,11 +36,22 @@ public class WelcomeScreen internal constructor(
     @SerialName("welcome_channels")
     public val welcomeChannels: List<WelcomeScreenChannel>,
 ) {
-    override fun equals(other: Any?): Boolean =
-        this === other || other is WelcomeScreen &&
-                arrayOf(description, welcomeChannels).contentEquals(arrayOf(other.description, other.welcomeChannels))
+    override fun equals(other: Any?): Boolean {
+        if (this === other) return true
+        if (other !is WelcomeScreen) return false
 
-    override fun hashCode(): Int = arrayOf(description, welcomeChannels).contentHashCode()
+        if (description != other.description) return false
+        if (welcomeChannels != other.welcomeChannels) return false
+
+        return true
+    }
+
+    override fun hashCode(): Int {
+        var result = 1
+        result = 31 * result + description.hashCode()
+        result = 31 * result + welcomeChannels.hashCode()
+        return result
+    }
 
     override fun toString(): String =
         "WelcomeScreen(description=$description, welcomeChannels=$welcomeChannels)"

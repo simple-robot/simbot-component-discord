@@ -74,56 +74,44 @@ public class VoiceState internal constructor(
     @SerialName("request_to_speak_timestamp")
     public val requestToSpeakTimestamp: Instant?,
 ) {
-    override fun equals(other: Any?): Boolean =
-        this === other || other is VoiceState &&
-                arrayOf(
-                    guildId,
-                    channelId,
-                    userId,
-                    member,
-                    sessionId,
-                    deaf,
-                    mute,
-                    selfDeaf,
-                    selfMute,
-                    selfStream,
-                    selfVideo,
-                    suppress,
-                    requestToSpeakTimestamp,
-                ).contentEquals(
-                    arrayOf(
-                        other.guildId,
-                        other.channelId,
-                        other.userId,
-                        other.member,
-                        other.sessionId,
-                        other.deaf,
-                        other.mute,
-                        other.selfDeaf,
-                        other.selfMute,
-                        other.selfStream,
-                        other.selfVideo,
-                        other.suppress,
-                        other.requestToSpeakTimestamp,
-                    )
-                )
+    override fun equals(other: Any?): Boolean {
+        if (this === other) return true
+        if (other !is VoiceState) return false
 
-    override fun hashCode(): Int =
-        arrayOf(
-            guildId,
-            channelId,
-            userId,
-            member,
-            sessionId,
-            deaf,
-            mute,
-            selfDeaf,
-            selfMute,
-            selfStream,
-            selfVideo,
-            suppress,
-            requestToSpeakTimestamp,
-        ).contentHashCode()
+        if (guildId != other.guildId) return false
+        if (channelId != other.channelId) return false
+        if (userId != other.userId) return false
+        if (member != other.member) return false
+        if (sessionId != other.sessionId) return false
+        if (deaf != other.deaf) return false
+        if (mute != other.mute) return false
+        if (selfDeaf != other.selfDeaf) return false
+        if (selfMute != other.selfMute) return false
+        if (selfStream != other.selfStream) return false
+        if (selfVideo != other.selfVideo) return false
+        if (suppress != other.suppress) return false
+        if (requestToSpeakTimestamp != other.requestToSpeakTimestamp) return false
+
+        return true
+    }
+
+    override fun hashCode(): Int {
+        var result = 1
+        result = 31 * result + guildId.hashCode()
+        result = 31 * result + channelId.hashCode()
+        result = 31 * result + userId.hashCode()
+        result = 31 * result + member.hashCode()
+        result = 31 * result + sessionId.hashCode()
+        result = 31 * result + deaf.hashCode()
+        result = 31 * result + mute.hashCode()
+        result = 31 * result + selfDeaf.hashCode()
+        result = 31 * result + selfMute.hashCode()
+        result = 31 * result + selfStream.hashCode()
+        result = 31 * result + selfVideo.hashCode()
+        result = 31 * result + suppress.hashCode()
+        result = 31 * result + requestToSpeakTimestamp.hashCode()
+        return result
+    }
 
     override fun toString(): String =
         "VoiceState(userId=$userId, channelId=$channelId, sessionId=$sessionId)"

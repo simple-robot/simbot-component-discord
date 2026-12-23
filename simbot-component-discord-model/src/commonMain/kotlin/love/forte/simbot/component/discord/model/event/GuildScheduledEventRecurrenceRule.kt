@@ -60,27 +60,38 @@ public class GuildScheduledEventRecurrenceRule internal constructor(
     public val byYearDay: List<Int>?,
     public val count: Int?,
 ) {
-    override fun equals(other: Any?): Boolean =
-        this === other || other is GuildScheduledEventRecurrenceRule &&
-                arrayOf(start, end, frequency, interval, byWeekday, byNWeekday, byMonth, byMonthDay, byYearDay, count)
-                    .contentEquals(
-                        arrayOf(
-                            other.start,
-                            other.end,
-                            other.frequency,
-                            other.interval,
-                            other.byWeekday,
-                            other.byNWeekday,
-                            other.byMonth,
-                            other.byMonthDay,
-                            other.byYearDay,
-                            other.count,
-                        )
-                    )
+    override fun equals(other: Any?): Boolean {
+        if (this === other) return true
+        if (other !is GuildScheduledEventRecurrenceRule) return false
 
-    override fun hashCode(): Int =
-        arrayOf(start, end, frequency, interval, byWeekday, byNWeekday, byMonth, byMonthDay, byYearDay, count)
-            .contentHashCode()
+        if (start != other.start) return false
+        if (end != other.end) return false
+        if (frequency != other.frequency) return false
+        if (interval != other.interval) return false
+        if (byWeekday != other.byWeekday) return false
+        if (byNWeekday != other.byNWeekday) return false
+        if (byMonth != other.byMonth) return false
+        if (byMonthDay != other.byMonthDay) return false
+        if (byYearDay != other.byYearDay) return false
+        if (count != other.count) return false
+
+        return true
+    }
+
+    override fun hashCode(): Int {
+        var result = 1
+        result = 31 * result + start.hashCode()
+        result = 31 * result + end.hashCode()
+        result = 31 * result + frequency.hashCode()
+        result = 31 * result + interval.hashCode()
+        result = 31 * result + byWeekday.hashCode()
+        result = 31 * result + byNWeekday.hashCode()
+        result = 31 * result + byMonth.hashCode()
+        result = 31 * result + byMonthDay.hashCode()
+        result = 31 * result + byYearDay.hashCode()
+        result = 31 * result + count.hashCode()
+        return result
+    }
 
     override fun toString(): String =
         "GuildScheduledEventRecurrenceRule(start=$start, frequency=$frequency, " +

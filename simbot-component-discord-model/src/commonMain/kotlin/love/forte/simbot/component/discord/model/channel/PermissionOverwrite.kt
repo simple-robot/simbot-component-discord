@@ -45,11 +45,26 @@ public class PermissionOverwrite internal constructor(
     @get:JvmExposeBoxed
     public val deny: Permissions,
 ) {
-    override fun equals(other: Any?): Boolean =
-        this === other || other is PermissionOverwrite &&
-                arrayOf(id, type, allow, deny).contentEquals(arrayOf(other.id, other.type, other.allow, other.deny))
+    override fun equals(other: Any?): Boolean {
+        if (this === other) return true
+        if (other !is PermissionOverwrite) return false
 
-    override fun hashCode(): Int = arrayOf(id, type, allow, deny).contentHashCode()
+        if (id != other.id) return false
+        if (type != other.type) return false
+        if (allow != other.allow) return false
+        if (deny != other.deny) return false
+
+        return true
+    }
+
+    override fun hashCode(): Int {
+        var result = 1
+        result = 31 * result + id.hashCode()
+        result = 31 * result + type.hashCode()
+        result = 31 * result + allow.hashCode()
+        result = 31 * result + deny.hashCode()
+        return result
+    }
 
     override fun toString(): String =
         "PermissionOverwrite(id=$id, type=$type, allow=$allow, deny=$deny)"

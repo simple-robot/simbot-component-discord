@@ -48,13 +48,28 @@ public class TeamMember internal constructor(
     public val role: String,
     public val permissions: List<String>? = null,
 ) {
-    override fun equals(other: Any?): Boolean =
-        this === other || other is TeamMember &&
-                arrayOf(membershipState, teamId, user, role, permissions).contentEquals(
-                    arrayOf(other.membershipState, other.teamId, other.user, other.role, other.permissions)
-                )
+    override fun equals(other: Any?): Boolean {
+        if (this === other) return true
+        if (other !is TeamMember) return false
 
-    override fun hashCode(): Int = arrayOf(membershipState, teamId, user, role, permissions).contentHashCode()
+        if (membershipState != other.membershipState) return false
+        if (teamId != other.teamId) return false
+        if (user != other.user) return false
+        if (role != other.role) return false
+        if (permissions != other.permissions) return false
+
+        return true
+    }
+
+    override fun hashCode(): Int {
+        var result = 1
+        result = 31 * result + membershipState.hashCode()
+        result = 31 * result + teamId.hashCode()
+        result = 31 * result + user.hashCode()
+        result = 31 * result + role.hashCode()
+        result = 31 * result + permissions.hashCode()
+        return result
+    }
 
     override fun toString(): String =
         "TeamMember(teamId=$teamId, userId=${user.id}, role=$role)"

@@ -50,13 +50,28 @@ public class ThreadMember internal constructor(
     public val flags: Int,
     public val member: GuildMember? = null,
 ) {
-    override fun equals(other: Any?): Boolean =
-        this === other || other is ThreadMember &&
-                arrayOf(id, userId, joinTimestamp, flags, member).contentEquals(
-                    arrayOf(other.id, other.userId, other.joinTimestamp, other.flags, other.member)
-                )
+    override fun equals(other: Any?): Boolean {
+        if (this === other) return true
+        if (other !is ThreadMember) return false
 
-    override fun hashCode(): Int = arrayOf(id, userId, joinTimestamp, flags, member).contentHashCode()
+        if (id != other.id) return false
+        if (userId != other.userId) return false
+        if (joinTimestamp != other.joinTimestamp) return false
+        if (flags != other.flags) return false
+        if (member != other.member) return false
+
+        return true
+    }
+
+    override fun hashCode(): Int {
+        var result = 1
+        result = 31 * result + id.hashCode()
+        result = 31 * result + userId.hashCode()
+        result = 31 * result + joinTimestamp.hashCode()
+        result = 31 * result + flags.hashCode()
+        result = 31 * result + member.hashCode()
+        return result
+    }
 
     override fun toString(): String =
         "ThreadMember(id=$id, userId=$userId, joinTimestamp=$joinTimestamp)"

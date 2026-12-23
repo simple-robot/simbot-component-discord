@@ -43,11 +43,26 @@ public class Nameplate internal constructor(
     public val label: String,
     public val palette: String,
 ) {
-    override fun equals(other: Any?): Boolean =
-        this === other || other is Nameplate &&
-                arrayOf(skuId, asset, label, palette).contentEquals(arrayOf(other.skuId, other.asset, other.label, other.palette))
+    override fun equals(other: Any?): Boolean {
+        if (this === other) return true
+        if (other !is Nameplate) return false
 
-    override fun hashCode(): Int = arrayOf(skuId, asset, label, palette).contentHashCode()
+        if (skuId != other.skuId) return false
+        if (asset != other.asset) return false
+        if (label != other.label) return false
+        if (palette != other.palette) return false
+
+        return true
+    }
+
+    override fun hashCode(): Int {
+        var result = 1
+        result = 31 * result + skuId.hashCode()
+        result = 31 * result + asset.hashCode()
+        result = 31 * result + label.hashCode()
+        result = 31 * result + palette.hashCode()
+        return result
+    }
 
     override fun toString(): String =
         "Nameplate(skuId=$skuId, label=$label, palette=$palette)"

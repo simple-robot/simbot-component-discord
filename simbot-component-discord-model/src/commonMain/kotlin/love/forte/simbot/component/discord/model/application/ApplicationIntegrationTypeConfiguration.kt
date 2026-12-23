@@ -38,11 +38,20 @@ import kotlinx.serialization.Serializable
     @SerialName("oauth2_install_params")
     public val oauth2InstallParams: InstallParams? = null,
  ) {
-    override fun equals(other: Any?): Boolean =
-        this === other || other is ApplicationIntegrationTypeConfiguration &&
-                arrayOf(oauth2InstallParams).contentEquals(arrayOf(other.oauth2InstallParams))
+    override fun equals(other: Any?): Boolean {
+        if (this === other) return true
+        if (other !is ApplicationIntegrationTypeConfiguration) return false
 
-    override fun hashCode(): Int = arrayOf(oauth2InstallParams).contentHashCode()
+        if (oauth2InstallParams != other.oauth2InstallParams) return false
+
+        return true
+    }
+
+    override fun hashCode(): Int {
+        var result = 1
+        result = 31 * result + oauth2InstallParams.hashCode()
+        return result
+    }
 
     override fun toString(): String =
         "ApplicationIntegrationTypeConfiguration(" +

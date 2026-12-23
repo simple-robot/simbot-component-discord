@@ -58,23 +58,34 @@ public class SoundboardSound internal constructor(
     public val available: Boolean,
     public val user: User? = null,
 ) {
-    override fun equals(other: Any?): Boolean =
-        this === other || other is SoundboardSound &&
-                arrayOf(name, soundId, volume, emojiId, emojiName, guildId, available, user).contentEquals(
-                    arrayOf(
-                        other.name,
-                        other.soundId,
-                        other.volume,
-                        other.emojiId,
-                        other.emojiName,
-                        other.guildId,
-                        other.available,
-                        other.user,
-                    )
-                )
+    override fun equals(other: Any?): Boolean {
+        if (this === other) return true
+        if (other !is SoundboardSound) return false
 
-    override fun hashCode(): Int =
-        arrayOf(name, soundId, volume, emojiId, emojiName, guildId, available, user).contentHashCode()
+        if (name != other.name) return false
+        if (soundId != other.soundId) return false
+        if (volume.toBits() != other.volume.toBits()) return false
+        if (emojiId != other.emojiId) return false
+        if (emojiName != other.emojiName) return false
+        if (guildId != other.guildId) return false
+        if (available != other.available) return false
+        if (user != other.user) return false
+
+        return true
+    }
+
+    override fun hashCode(): Int {
+        var result = 1
+        result = 31 * result + name.hashCode()
+        result = 31 * result + soundId.hashCode()
+        result = 31 * result + volume.hashCode()
+        result = 31 * result + emojiId.hashCode()
+        result = 31 * result + emojiName.hashCode()
+        result = 31 * result + guildId.hashCode()
+        result = 31 * result + available.hashCode()
+        result = 31 * result + user.hashCode()
+        return result
+    }
 
     override fun toString(): String =
         "SoundboardSound(soundId=$soundId, name=$name, available=$available)"

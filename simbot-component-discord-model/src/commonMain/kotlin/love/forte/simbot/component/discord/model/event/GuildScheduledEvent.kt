@@ -88,68 +88,52 @@ public class GuildScheduledEvent internal constructor(
     @SerialName("recurrence_rule")
     public val recurrenceRule: GuildScheduledEventRecurrenceRule?,
 ) {
-    override fun equals(other: Any?): Boolean =
-        this === other || other is GuildScheduledEvent &&
-                arrayOf(
-                    id,
-                    guildId,
-                    channelId,
-                    creatorId,
-                    name,
-                    description,
-                    scheduledStartTime,
-                    scheduledEndTime,
-                    privacyLevel,
-                    status,
-                    entityType,
-                    entityId,
-                    entityMetadata,
-                    creator,
-                    userCount,
-                    image,
-                    recurrenceRule,
-                ).contentEquals(
-                    arrayOf(
-                        other.id,
-                        other.guildId,
-                        other.channelId,
-                        other.creatorId,
-                        other.name,
-                        other.description,
-                        other.scheduledStartTime,
-                        other.scheduledEndTime,
-                        other.privacyLevel,
-                        other.status,
-                        other.entityType,
-                        other.entityId,
-                        other.entityMetadata,
-                        other.creator,
-                        other.userCount,
-                        other.image,
-                        other.recurrenceRule,
-                    )
-                )
+    override fun equals(other: Any?): Boolean {
+        if (this === other) return true
+        if (other !is GuildScheduledEvent) return false
 
-    override fun hashCode(): Int =
-        arrayOf(
-            id,
-            guildId,
-            channelId,
-            creatorId,
-            name,
-            description,
-            scheduledStartTime,
-            scheduledEndTime,
-            privacyLevel,
-            status,
-            entityType,
-            entityId,
-            entityMetadata,
-            creator,
-            userCount,
-            image,
-            recurrenceRule,
-        ).contentHashCode()
+        if (id != other.id) return false
+        if (guildId != other.guildId) return false
+        if (channelId != other.channelId) return false
+        if (creatorId != other.creatorId) return false
+        if (name != other.name) return false
+        if (description != other.description) return false
+        if (scheduledStartTime != other.scheduledStartTime) return false
+        if (scheduledEndTime != other.scheduledEndTime) return false
+        if (privacyLevel != other.privacyLevel) return false
+        if (status != other.status) return false
+        if (entityType != other.entityType) return false
+        if (entityId != other.entityId) return false
+        if (entityMetadata != other.entityMetadata) return false
+        if (creator != other.creator) return false
+        if (userCount != other.userCount) return false
+        if (image != other.image) return false
+        if (recurrenceRule != other.recurrenceRule) return false
+
+        return true
+    }
+
+    override fun hashCode(): Int {
+        var result = 1
+        result = 31 * result + id.hashCode()
+        result = 31 * result + guildId.hashCode()
+        result = 31 * result + channelId.hashCode()
+        result = 31 * result + creatorId.hashCode()
+        result = 31 * result + name.hashCode()
+        result = 31 * result + description.hashCode()
+        result = 31 * result + scheduledStartTime.hashCode()
+        result = 31 * result + scheduledEndTime.hashCode()
+        result = 31 * result + privacyLevel.hashCode()
+        result = 31 * result + status.hashCode()
+        result = 31 * result + entityType.hashCode()
+        result = 31 * result + entityId.hashCode()
+        result = 31 * result + entityMetadata.hashCode()
+        result = 31 * result + creator.hashCode()
+        result = 31 * result + userCount.hashCode()
+        result = 31 * result + image.hashCode()
+        result = 31 * result + recurrenceRule.hashCode()
+        return result
+    }
 
     override fun toString(): String =
         "GuildScheduledEvent(id=$id, guildId=$guildId, name=$name, status=$status)"

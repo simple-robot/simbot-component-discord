@@ -62,50 +62,40 @@ public class GuildPreview internal constructor(
     public val description: String?,
     public val stickers: List<Sticker>,
 ) {
-    override fun equals(other: Any?): Boolean =
-        this === other || other is GuildPreview &&
-                arrayOf(
-                    id,
-                    name,
-                    icon,
-                    splash,
-                    discoverySplash,
-                    emojis,
-                    features,
-                    approximateMemberCount,
-                    approximatePresenceCount,
-                    description,
-                    stickers,
-                ).contentEquals(
-                    arrayOf(
-                        other.id,
-                        other.name,
-                        other.icon,
-                        other.splash,
-                        other.discoverySplash,
-                        other.emojis,
-                        other.features,
-                        other.approximateMemberCount,
-                        other.approximatePresenceCount,
-                        other.description,
-                        other.stickers,
-                    )
-                )
+    override fun equals(other: Any?): Boolean {
+        if (this === other) return true
+        if (other !is GuildPreview) return false
 
-    override fun hashCode(): Int =
-        arrayOf(
-            id,
-            name,
-            icon,
-            splash,
-            discoverySplash,
-            emojis,
-            features,
-            approximateMemberCount,
-            approximatePresenceCount,
-            description,
-            stickers,
-        ).contentHashCode()
+        if (id != other.id) return false
+        if (name != other.name) return false
+        if (icon != other.icon) return false
+        if (splash != other.splash) return false
+        if (discoverySplash != other.discoverySplash) return false
+        if (emojis != other.emojis) return false
+        if (features != other.features) return false
+        if (approximateMemberCount != other.approximateMemberCount) return false
+        if (approximatePresenceCount != other.approximatePresenceCount) return false
+        if (description != other.description) return false
+        if (stickers != other.stickers) return false
+
+        return true
+    }
+
+    override fun hashCode(): Int {
+        var result = 1
+        result = 31 * result + id.hashCode()
+        result = 31 * result + name.hashCode()
+        result = 31 * result + icon.hashCode()
+        result = 31 * result + splash.hashCode()
+        result = 31 * result + discoverySplash.hashCode()
+        result = 31 * result + emojis.hashCode()
+        result = 31 * result + features.hashCode()
+        result = 31 * result + approximateMemberCount.hashCode()
+        result = 31 * result + approximatePresenceCount.hashCode()
+        result = 31 * result + description.hashCode()
+        result = 31 * result + stickers.hashCode()
+        return result
+    }
 
     override fun toString(): String =
         "GuildPreview(id=$id, name=$name, " +

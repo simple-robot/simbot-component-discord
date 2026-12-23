@@ -207,50 +207,90 @@ public class Channel internal constructor(
     @get:JvmExposeBoxed
     public val defaultForumLayout: ForumLayoutType? = null,
 ) {
-    private fun valueProperties(): Array<out Any?> =
-        arrayOf(
-            id,
-            type,
-            guildId,
-            position,
-            permissionOverwrites,
-            name,
-            topic,
-            nsfw,
-            lastMessageId,
-            bitrate,
-            userLimit,
-            rateLimitPerUser,
-            recipients,
-            icon,
-            ownerId,
-            applicationId,
-            managed,
-            parentId,
-            lastPinTimestamp,
-            rtcRegion,
-            videoQualityMode,
-            messageCount,
-            memberCount,
-            threadMetadata,
-            member,
-            defaultAutoArchiveDuration,
-            permissions,
-            appPermissions,
-            flags,
-            totalMessageSent,
-            availableTags,
-            appliedTags,
-            defaultReactionEmoji,
-            defaultThreadRateLimitPerUser,
-            defaultSortOrder,
-            defaultForumLayout,
-        )
+    override fun equals(other: Any?): Boolean {
+        if (this === other) return true
+        if (other !is Channel) return false
 
-    override fun equals(other: Any?): Boolean =
-        this === other || other is Channel && valueProperties().contentEquals(other.valueProperties())
+        if (id != other.id) return false
+        if (type != other.type) return false
+        if (guildId != other.guildId) return false
+        if (position != other.position) return false
+        if (permissionOverwrites != other.permissionOverwrites) return false
+        if (name != other.name) return false
+        if (topic != other.topic) return false
+        if (nsfw != other.nsfw) return false
+        if (lastMessageId != other.lastMessageId) return false
+        if (bitrate != other.bitrate) return false
+        if (userLimit != other.userLimit) return false
+        if (rateLimitPerUser != other.rateLimitPerUser) return false
+        if (recipients != other.recipients) return false
+        if (icon != other.icon) return false
+        if (ownerId != other.ownerId) return false
+        if (applicationId != other.applicationId) return false
+        if (managed != other.managed) return false
+        if (parentId != other.parentId) return false
+        if (lastPinTimestamp != other.lastPinTimestamp) return false
+        if (rtcRegion != other.rtcRegion) return false
+        if (videoQualityMode != other.videoQualityMode) return false
+        if (messageCount != other.messageCount) return false
+        if (memberCount != other.memberCount) return false
+        if (threadMetadata != other.threadMetadata) return false
+        if (member != other.member) return false
+        if (defaultAutoArchiveDuration != other.defaultAutoArchiveDuration) return false
+        if (permissions != other.permissions) return false
+        if (appPermissions != other.appPermissions) return false
+        if (flags != other.flags) return false
+        if (totalMessageSent != other.totalMessageSent) return false
+        if (availableTags != other.availableTags) return false
+        if (appliedTags != other.appliedTags) return false
+        if (defaultReactionEmoji != other.defaultReactionEmoji) return false
+        if (defaultThreadRateLimitPerUser != other.defaultThreadRateLimitPerUser) return false
+        if (defaultSortOrder != other.defaultSortOrder) return false
+        if (defaultForumLayout != other.defaultForumLayout) return false
 
-    override fun hashCode(): Int = valueProperties().contentHashCode()
+        return true
+    }
+
+    override fun hashCode(): Int {
+        var result = 1
+        result = 31 * result + id.hashCode()
+        result = 31 * result + type.hashCode()
+        result = 31 * result + guildId.hashCode()
+        result = 31 * result + position.hashCode()
+        result = 31 * result + permissionOverwrites.hashCode()
+        result = 31 * result + name.hashCode()
+        result = 31 * result + topic.hashCode()
+        result = 31 * result + nsfw.hashCode()
+        result = 31 * result + lastMessageId.hashCode()
+        result = 31 * result + bitrate.hashCode()
+        result = 31 * result + userLimit.hashCode()
+        result = 31 * result + rateLimitPerUser.hashCode()
+        result = 31 * result + recipients.hashCode()
+        result = 31 * result + icon.hashCode()
+        result = 31 * result + ownerId.hashCode()
+        result = 31 * result + applicationId.hashCode()
+        result = 31 * result + managed.hashCode()
+        result = 31 * result + parentId.hashCode()
+        result = 31 * result + lastPinTimestamp.hashCode()
+        result = 31 * result + rtcRegion.hashCode()
+        result = 31 * result + videoQualityMode.hashCode()
+        result = 31 * result + messageCount.hashCode()
+        result = 31 * result + memberCount.hashCode()
+        result = 31 * result + threadMetadata.hashCode()
+        result = 31 * result + member.hashCode()
+        result = 31 * result + defaultAutoArchiveDuration.hashCode()
+        result = 31 * result + permissions.hashCode()
+        result = 31 * result + appPermissions.hashCode()
+        result = 31 * result + flags.hashCode()
+        result = 31 * result + totalMessageSent.hashCode()
+        result = 31 * result + availableTags.hashCode()
+        result = 31 * result + appliedTags.hashCode()
+        result = 31 * result + defaultReactionEmoji.hashCode()
+        result = 31 * result + defaultThreadRateLimitPerUser.hashCode()
+        result = 31 * result + defaultSortOrder.hashCode()
+        result = 31 * result + defaultForumLayout.hashCode()
+        return result
+    }
 
     override fun toString(): String =
         "Channel(id=$id, type=$type, name=$name)"

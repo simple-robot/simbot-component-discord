@@ -47,13 +47,28 @@ public class GuildOnboarding internal constructor(
     @get:JvmExposeBoxed
     public val mode: OnboardingMode,
 ) {
-    override fun equals(other: Any?): Boolean =
-        this === other || other is GuildOnboarding &&
-                arrayOf(guildId, prompts, defaultChannelIds, enabled, mode).contentEquals(
-                    arrayOf(other.guildId, other.prompts, other.defaultChannelIds, other.enabled, other.mode)
-                )
+    override fun equals(other: Any?): Boolean {
+        if (this === other) return true
+        if (other !is GuildOnboarding) return false
 
-    override fun hashCode(): Int = arrayOf(guildId, prompts, defaultChannelIds, enabled, mode).contentHashCode()
+        if (guildId != other.guildId) return false
+        if (prompts != other.prompts) return false
+        if (defaultChannelIds != other.defaultChannelIds) return false
+        if (enabled != other.enabled) return false
+        if (mode != other.mode) return false
+
+        return true
+    }
+
+    override fun hashCode(): Int {
+        var result = 1
+        result = 31 * result + guildId.hashCode()
+        result = 31 * result + prompts.hashCode()
+        result = 31 * result + defaultChannelIds.hashCode()
+        result = 31 * result + enabled.hashCode()
+        result = 31 * result + mode.hashCode()
+        return result
+    }
 
     override fun toString(): String =
         "GuildOnboarding(guildId=$guildId, enabled=$enabled, mode=$mode)"

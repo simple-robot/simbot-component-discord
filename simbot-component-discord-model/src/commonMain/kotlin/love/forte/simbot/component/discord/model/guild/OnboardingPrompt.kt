@@ -51,22 +51,32 @@ public class OnboardingPrompt internal constructor(
     @SerialName("in_onboarding")
     public val inOnboarding: Boolean,
 ) {
-    override fun equals(other: Any?): Boolean =
-        this === other || other is OnboardingPrompt &&
-                arrayOf(id, type, options, title, singleSelect, required, inOnboarding).contentEquals(
-                    arrayOf(
-                        other.id,
-                        other.type,
-                        other.options,
-                        other.title,
-                        other.singleSelect,
-                        other.required,
-                        other.inOnboarding,
-                    )
-                )
+    override fun equals(other: Any?): Boolean {
+        if (this === other) return true
+        if (other !is OnboardingPrompt) return false
 
-    override fun hashCode(): Int =
-        arrayOf(id, type, options, title, singleSelect, required, inOnboarding).contentHashCode()
+        if (id != other.id) return false
+        if (type != other.type) return false
+        if (options != other.options) return false
+        if (title != other.title) return false
+        if (singleSelect != other.singleSelect) return false
+        if (required != other.required) return false
+        if (inOnboarding != other.inOnboarding) return false
+
+        return true
+    }
+
+    override fun hashCode(): Int {
+        var result = 1
+        result = 31 * result + id.hashCode()
+        result = 31 * result + type.hashCode()
+        result = 31 * result + options.hashCode()
+        result = 31 * result + title.hashCode()
+        result = 31 * result + singleSelect.hashCode()
+        result = 31 * result + required.hashCode()
+        result = 31 * result + inOnboarding.hashCode()
+        return result
+    }
 
     override fun toString(): String =
         "OnboardingPrompt(id=$id, type=$type, title=$title)"

@@ -43,11 +43,24 @@ public class StickerItem internal constructor(
     @get:JvmExposeBoxed
     public val formatType: StickerFormatType,
 ) {
-    override fun equals(other: Any?): Boolean =
-        this === other || other is StickerItem &&
-                arrayOf(id, name, formatType).contentEquals(arrayOf(other.id, other.name, other.formatType))
+    override fun equals(other: Any?): Boolean {
+        if (this === other) return true
+        if (other !is StickerItem) return false
 
-    override fun hashCode(): Int = arrayOf(id, name, formatType).contentHashCode()
+        if (id != other.id) return false
+        if (name != other.name) return false
+        if (formatType != other.formatType) return false
+
+        return true
+    }
+
+    override fun hashCode(): Int {
+        var result = 1
+        result = 31 * result + id.hashCode()
+        result = 31 * result + name.hashCode()
+        result = 31 * result + formatType.hashCode()
+        return result
+    }
 
     override fun toString(): String =
         "StickerItem(id=$id, name=$name, formatType=$formatType)"

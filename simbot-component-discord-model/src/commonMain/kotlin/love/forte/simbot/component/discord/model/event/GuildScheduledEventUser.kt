@@ -43,13 +43,24 @@ public class GuildScheduledEventUser internal constructor(
     public val user: User,
     public val member: GuildMember? = null,
 ) {
-    override fun equals(other: Any?): Boolean =
-        this === other || other is GuildScheduledEventUser &&
-                arrayOf(guildScheduledEventId, user, member).contentEquals(
-                    arrayOf(other.guildScheduledEventId, other.user, other.member)
-                )
+    override fun equals(other: Any?): Boolean {
+        if (this === other) return true
+        if (other !is GuildScheduledEventUser) return false
 
-    override fun hashCode(): Int = arrayOf(guildScheduledEventId, user, member).contentHashCode()
+        if (guildScheduledEventId != other.guildScheduledEventId) return false
+        if (user != other.user) return false
+        if (member != other.member) return false
+
+        return true
+    }
+
+    override fun hashCode(): Int {
+        var result = 1
+        result = 31 * result + guildScheduledEventId.hashCode()
+        result = 31 * result + user.hashCode()
+        result = 31 * result + member.hashCode()
+        return result
+    }
 
     override fun toString(): String =
         "GuildScheduledEventUser(guildScheduledEventId=$guildScheduledEventId, " +

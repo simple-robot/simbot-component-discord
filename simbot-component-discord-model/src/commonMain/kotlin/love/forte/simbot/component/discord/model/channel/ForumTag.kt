@@ -48,13 +48,28 @@ public class ForumTag internal constructor(
     @SerialName("emoji_name")
     public val emojiName: String? = null,
 ) {
-    override fun equals(other: Any?): Boolean =
-        this === other || other is ForumTag &&
-                arrayOf(id, name, moderated, emojiId, emojiName).contentEquals(
-                    arrayOf(other.id, other.name, other.moderated, other.emojiId, other.emojiName)
-                )
+    override fun equals(other: Any?): Boolean {
+        if (this === other) return true
+        if (other !is ForumTag) return false
 
-    override fun hashCode(): Int = arrayOf(id, name, moderated, emojiId, emojiName).contentHashCode()
+        if (id != other.id) return false
+        if (name != other.name) return false
+        if (moderated != other.moderated) return false
+        if (emojiId != other.emojiId) return false
+        if (emojiName != other.emojiName) return false
+
+        return true
+    }
+
+    override fun hashCode(): Int {
+        var result = 1
+        result = 31 * result + id.hashCode()
+        result = 31 * result + name.hashCode()
+        result = 31 * result + moderated.hashCode()
+        result = 31 * result + emojiId.hashCode()
+        result = 31 * result + emojiName.hashCode()
+        return result
+    }
 
     override fun toString(): String =
         "ForumTag(id=$id, name=$name, moderated=$moderated)"

@@ -40,13 +40,24 @@ public class RoleColors internal constructor(
     @SerialName("tertiary_color")
     public val tertiaryColor: Int?,
 ) {
-    override fun equals(other: Any?): Boolean =
-        this === other || other is RoleColors &&
-                arrayOf(primaryColor, secondaryColor, tertiaryColor).contentEquals(
-                    arrayOf(other.primaryColor, other.secondaryColor, other.tertiaryColor)
-                )
+    override fun equals(other: Any?): Boolean {
+        if (this === other) return true
+        if (other !is RoleColors) return false
 
-    override fun hashCode(): Int = arrayOf(primaryColor, secondaryColor, tertiaryColor).contentHashCode()
+        if (primaryColor != other.primaryColor) return false
+        if (secondaryColor != other.secondaryColor) return false
+        if (tertiaryColor != other.tertiaryColor) return false
+
+        return true
+    }
+
+    override fun hashCode(): Int {
+        var result = 1
+        result = 31 * result + primaryColor.hashCode()
+        result = 31 * result + secondaryColor.hashCode()
+        result = 31 * result + tertiaryColor.hashCode()
+        return result
+    }
 
     override fun toString(): String =
         "RoleColors(primaryColor=$primaryColor, secondaryColor=$secondaryColor, " +

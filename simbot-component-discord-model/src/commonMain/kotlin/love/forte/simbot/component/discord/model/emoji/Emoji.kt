@@ -53,23 +53,34 @@ public class Emoji internal constructor(
     public val animated: Boolean? = null,
     public val available: Boolean? = null,
 ) {
-    override fun equals(other: Any?): Boolean =
-        this === other || other is Emoji &&
-                arrayOf(id, name, roles, user, requireColons, managed, animated, available).contentEquals(
-                    arrayOf(
-                        other.id,
-                        other.name,
-                        other.roles,
-                        other.user,
-                        other.requireColons,
-                        other.managed,
-                        other.animated,
-                        other.available,
-                    )
-                )
+    override fun equals(other: Any?): Boolean {
+        if (this === other) return true
+        if (other !is Emoji) return false
 
-    override fun hashCode(): Int =
-        arrayOf(id, name, roles, user, requireColons, managed, animated, available).contentHashCode()
+        if (id != other.id) return false
+        if (name != other.name) return false
+        if (roles != other.roles) return false
+        if (user != other.user) return false
+        if (requireColons != other.requireColons) return false
+        if (managed != other.managed) return false
+        if (animated != other.animated) return false
+        if (available != other.available) return false
+
+        return true
+    }
+
+    override fun hashCode(): Int {
+        var result = 1
+        result = 31 * result + id.hashCode()
+        result = 31 * result + name.hashCode()
+        result = 31 * result + roles.hashCode()
+        result = 31 * result + user.hashCode()
+        result = 31 * result + requireColons.hashCode()
+        result = 31 * result + managed.hashCode()
+        result = 31 * result + animated.hashCode()
+        result = 31 * result + available.hashCode()
+        return result
+    }
 
     override fun toString(): String = "Emoji(id=$id, name=$name)"
 }

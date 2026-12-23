@@ -45,19 +45,26 @@ public class IncidentsData internal constructor(
     @SerialName("raid_detected_at")
     public val raidDetectedAt: Instant? = null,
 ) {
-    override fun equals(other: Any?): Boolean =
-        this === other || other is IncidentsData &&
-                arrayOf(invitesDisabledUntil, dmsDisabledUntil, dmSpamDetectedAt, raidDetectedAt).contentEquals(
-                    arrayOf(
-                        other.invitesDisabledUntil,
-                        other.dmsDisabledUntil,
-                        other.dmSpamDetectedAt,
-                        other.raidDetectedAt,
-                    )
-                )
+    override fun equals(other: Any?): Boolean {
+        if (this === other) return true
+        if (other !is IncidentsData) return false
 
-    override fun hashCode(): Int =
-        arrayOf(invitesDisabledUntil, dmsDisabledUntil, dmSpamDetectedAt, raidDetectedAt).contentHashCode()
+        if (invitesDisabledUntil != other.invitesDisabledUntil) return false
+        if (dmsDisabledUntil != other.dmsDisabledUntil) return false
+        if (dmSpamDetectedAt != other.dmSpamDetectedAt) return false
+        if (raidDetectedAt != other.raidDetectedAt) return false
+
+        return true
+    }
+
+    override fun hashCode(): Int {
+        var result = 1
+        result = 31 * result + invitesDisabledUntil.hashCode()
+        result = 31 * result + dmsDisabledUntil.hashCode()
+        result = 31 * result + dmSpamDetectedAt.hashCode()
+        result = 31 * result + raidDetectedAt.hashCode()
+        return result
+    }
 
     override fun toString(): String =
         "IncidentsData(invitesDisabledUntil=$invitesDisabledUntil, " +

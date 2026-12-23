@@ -75,62 +75,48 @@ public class GuildMember internal constructor(
     public val avatarDecorationData: AvatarDecorationData? = null,
     public val collectibles: Collectibles? = null,
 ) {
-    override fun equals(other: Any?): Boolean =
-        this === other || other is GuildMember &&
-                arrayOf(
-                    user,
-                    nick,
-                    avatar,
-                    banner,
-                    roles,
-                    joinedAt,
-                    premiumSince,
-                    deaf,
-                    mute,
-                    flags,
-                    pending,
-                    permissions,
-                    communicationDisabledUntil,
-                    avatarDecorationData,
-                    collectibles,
-                ).contentEquals(
-                    arrayOf(
-                        other.user,
-                        other.nick,
-                        other.avatar,
-                        other.banner,
-                        other.roles,
-                        other.joinedAt,
-                        other.premiumSince,
-                        other.deaf,
-                        other.mute,
-                        other.flags,
-                        other.pending,
-                        other.permissions,
-                        other.communicationDisabledUntil,
-                        other.avatarDecorationData,
-                        other.collectibles,
-                    )
-                )
+    override fun equals(other: Any?): Boolean {
+        if (this === other) return true
+        if (other !is GuildMember) return false
 
-    override fun hashCode(): Int =
-        arrayOf(
-            user,
-            nick,
-            avatar,
-            banner,
-            roles,
-            joinedAt,
-            premiumSince,
-            deaf,
-            mute,
-            flags,
-            pending,
-            permissions,
-            communicationDisabledUntil,
-            avatarDecorationData,
-            collectibles,
-        ).contentHashCode()
+        if (user != other.user) return false
+        if (nick != other.nick) return false
+        if (avatar != other.avatar) return false
+        if (banner != other.banner) return false
+        if (roles != other.roles) return false
+        if (joinedAt != other.joinedAt) return false
+        if (premiumSince != other.premiumSince) return false
+        if (deaf != other.deaf) return false
+        if (mute != other.mute) return false
+        if (flags != other.flags) return false
+        if (pending != other.pending) return false
+        if (permissions != other.permissions) return false
+        if (communicationDisabledUntil != other.communicationDisabledUntil) return false
+        if (avatarDecorationData != other.avatarDecorationData) return false
+        if (collectibles != other.collectibles) return false
+
+        return true
+    }
+
+    override fun hashCode(): Int {
+        var result = 1
+        result = 31 * result + user.hashCode()
+        result = 31 * result + nick.hashCode()
+        result = 31 * result + avatar.hashCode()
+        result = 31 * result + banner.hashCode()
+        result = 31 * result + roles.hashCode()
+        result = 31 * result + joinedAt.hashCode()
+        result = 31 * result + premiumSince.hashCode()
+        result = 31 * result + deaf.hashCode()
+        result = 31 * result + mute.hashCode()
+        result = 31 * result + flags.hashCode()
+        result = 31 * result + pending.hashCode()
+        result = 31 * result + permissions.hashCode()
+        result = 31 * result + communicationDisabledUntil.hashCode()
+        result = 31 * result + avatarDecorationData.hashCode()
+        result = 31 * result + collectibles.hashCode()
+        return result
+    }
 
     override fun toString(): String =
         "GuildMember(user=${user?.id}, nick=$nick, roles=${roles.size})"

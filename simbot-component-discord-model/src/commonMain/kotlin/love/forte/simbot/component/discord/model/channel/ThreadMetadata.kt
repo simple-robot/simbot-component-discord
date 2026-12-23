@@ -49,21 +49,30 @@ public class ThreadMetadata internal constructor(
     @SerialName("create_timestamp")
     public val createTimestamp: Instant? = null,
 ) {
-    override fun equals(other: Any?): Boolean =
-        this === other || other is ThreadMetadata &&
-                arrayOf(archived, autoArchiveDuration, archiveTimestamp, locked, invitable, createTimestamp).contentEquals(
-                    arrayOf(
-                        other.archived,
-                        other.autoArchiveDuration,
-                        other.archiveTimestamp,
-                        other.locked,
-                        other.invitable,
-                        other.createTimestamp,
-                    )
-                )
+    override fun equals(other: Any?): Boolean {
+        if (this === other) return true
+        if (other !is ThreadMetadata) return false
 
-    override fun hashCode(): Int =
-        arrayOf(archived, autoArchiveDuration, archiveTimestamp, locked, invitable, createTimestamp).contentHashCode()
+        if (archived != other.archived) return false
+        if (autoArchiveDuration != other.autoArchiveDuration) return false
+        if (archiveTimestamp != other.archiveTimestamp) return false
+        if (locked != other.locked) return false
+        if (invitable != other.invitable) return false
+        if (createTimestamp != other.createTimestamp) return false
+
+        return true
+    }
+
+    override fun hashCode(): Int {
+        var result = 1
+        result = 31 * result + archived.hashCode()
+        result = 31 * result + autoArchiveDuration.hashCode()
+        result = 31 * result + archiveTimestamp.hashCode()
+        result = 31 * result + locked.hashCode()
+        result = 31 * result + invitable.hashCode()
+        result = 31 * result + createTimestamp.hashCode()
+        return result
+    }
 
     override fun toString(): String =
         "ThreadMetadata(archived=$archived, " +

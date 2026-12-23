@@ -81,74 +81,56 @@ public class User internal constructor(
     @SerialName("primary_guild")
     public val primaryGuild: UserPrimaryGuild? = null,
 ) {
-    override fun equals(other: Any?): Boolean =
-        this === other || other is User &&
-                arrayOf(
-                    id,
-                    username,
-                    discriminator,
-                    globalName,
-                    avatar,
-                    bot,
-                    system,
-                    mfaEnabled,
-                    banner,
-                    accentColor,
-                    locale,
-                    verified,
-                    email,
-                    flags,
-                    premiumType,
-                    publicFlags,
-                    avatarDecorationData,
-                    collectibles,
-                    primaryGuild,
-                ).contentEquals(
-                    arrayOf(
-                        other.id,
-                        other.username,
-                        other.discriminator,
-                        other.globalName,
-                        other.avatar,
-                        other.bot,
-                        other.system,
-                        other.mfaEnabled,
-                        other.banner,
-                        other.accentColor,
-                        other.locale,
-                        other.verified,
-                        other.email,
-                        other.flags,
-                        other.premiumType,
-                        other.publicFlags,
-                        other.avatarDecorationData,
-                        other.collectibles,
-                        other.primaryGuild,
-                    )
-                )
+    override fun equals(other: Any?): Boolean {
+        if (this === other) return true
+        if (other !is User) return false
 
-    override fun hashCode(): Int =
-        arrayOf(
-            id,
-            username,
-            discriminator,
-            globalName,
-            avatar,
-            bot,
-            system,
-            mfaEnabled,
-            banner,
-            accentColor,
-            locale,
-            verified,
-            email,
-            flags,
-            premiumType,
-            publicFlags,
-            avatarDecorationData,
-            collectibles,
-            primaryGuild,
-        ).contentHashCode()
+        if (id != other.id) return false
+        if (username != other.username) return false
+        if (discriminator != other.discriminator) return false
+        if (globalName != other.globalName) return false
+        if (avatar != other.avatar) return false
+        if (bot != other.bot) return false
+        if (system != other.system) return false
+        if (mfaEnabled != other.mfaEnabled) return false
+        if (banner != other.banner) return false
+        if (accentColor != other.accentColor) return false
+        if (locale != other.locale) return false
+        if (verified != other.verified) return false
+        if (email != other.email) return false
+        if (flags != other.flags) return false
+        if (premiumType != other.premiumType) return false
+        if (publicFlags != other.publicFlags) return false
+        if (avatarDecorationData != other.avatarDecorationData) return false
+        if (collectibles != other.collectibles) return false
+        if (primaryGuild != other.primaryGuild) return false
+
+        return true
+    }
+
+    override fun hashCode(): Int {
+        var result = 1
+        result = 31 * result + id.hashCode()
+        result = 31 * result + username.hashCode()
+        result = 31 * result + discriminator.hashCode()
+        result = 31 * result + globalName.hashCode()
+        result = 31 * result + avatar.hashCode()
+        result = 31 * result + bot.hashCode()
+        result = 31 * result + system.hashCode()
+        result = 31 * result + mfaEnabled.hashCode()
+        result = 31 * result + banner.hashCode()
+        result = 31 * result + accentColor.hashCode()
+        result = 31 * result + locale.hashCode()
+        result = 31 * result + verified.hashCode()
+        result = 31 * result + email.hashCode()
+        result = 31 * result + flags.hashCode()
+        result = 31 * result + premiumType.hashCode()
+        result = 31 * result + publicFlags.hashCode()
+        result = 31 * result + avatarDecorationData.hashCode()
+        result = 31 * result + collectibles.hashCode()
+        result = 31 * result + primaryGuild.hashCode()
+        return result
+    }
 
     override fun toString(): String =
         "User(id=$id, username=$username)"

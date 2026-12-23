@@ -65,30 +65,44 @@ public class Role internal constructor(
     @get:JvmExposeBoxed
     public val flags: RoleFlags,
 ) {
-    override fun equals(other: Any?): Boolean =
-        this === other || other is Role &&
-                arrayOf(id, name, color, colors, hoist, icon, unicodeEmoji, position, permissions, managed, mentionable, tags, flags)
-                    .contentEquals(
-                        arrayOf(
-                            other.id,
-                            other.name,
-                            other.color,
-                            other.colors,
-                            other.hoist,
-                            other.icon,
-                            other.unicodeEmoji,
-                            other.position,
-                            other.permissions,
-                            other.managed,
-                            other.mentionable,
-                            other.tags,
-                            other.flags,
-                        )
-                    )
+    override fun equals(other: Any?): Boolean {
+        if (this === other) return true
+        if (other !is Role) return false
 
-    override fun hashCode(): Int =
-        arrayOf(id, name, color, colors, hoist, icon, unicodeEmoji, position, permissions, managed, mentionable, tags, flags)
-            .contentHashCode()
+        if (id != other.id) return false
+        if (name != other.name) return false
+        if (color != other.color) return false
+        if (colors != other.colors) return false
+        if (hoist != other.hoist) return false
+        if (icon != other.icon) return false
+        if (unicodeEmoji != other.unicodeEmoji) return false
+        if (position != other.position) return false
+        if (permissions != other.permissions) return false
+        if (managed != other.managed) return false
+        if (mentionable != other.mentionable) return false
+        if (tags != other.tags) return false
+        if (flags != other.flags) return false
+
+        return true
+    }
+
+    override fun hashCode(): Int {
+        var result = 1
+        result = 31 * result + id.hashCode()
+        result = 31 * result + name.hashCode()
+        result = 31 * result + color.hashCode()
+        result = 31 * result + colors.hashCode()
+        result = 31 * result + hoist.hashCode()
+        result = 31 * result + icon.hashCode()
+        result = 31 * result + unicodeEmoji.hashCode()
+        result = 31 * result + position.hashCode()
+        result = 31 * result + permissions.hashCode()
+        result = 31 * result + managed.hashCode()
+        result = 31 * result + mentionable.hashCode()
+        result = 31 * result + tags.hashCode()
+        result = 31 * result + flags.hashCode()
+        return result
+    }
 
     override fun toString(): String =
         "Role(id=$id, name=$name, position=$position)"

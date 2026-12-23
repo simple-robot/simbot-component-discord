@@ -23,65 +23,64 @@ import kotlin.time.Duration
 import kotlin.time.Duration.Companion.seconds
 
 /**
- * The [Rate Limits](https://discord.com/developers/docs/topics/rate-limits#rate-limits).
+ * [Rate limit headers](https://discord.com/developers/docs/topics/rate-limits#rate-limits) for a request route.
  *
- * Rate limits exist across Discord's APIs to prevent spam, abuse, and service overload.
- * Limits are applied to individual bots and users both on a per-route basis and globally.
- * Individuals are determined using a request's authentication—for example, a bot token for a bot.
+ * @property bucket The identifier of the rate limit bucket.
+ * @property limit The maximum number of requests allowed in the bucket.
+ * @property remaining The number of requests remaining in the bucket.
+ * @property reset The Unix timestamp in seconds when the bucket resets.
+ * @property resetAfter The number of seconds until the bucket resets.
+ * @property global The value of the [RATE_LIMIT_GLOBAL] header.
+ * @property scope The value of the [RATE_LIMIT_SCOPE] header.
  */
-public interface RateLimit {
-    /**
-     * The number of requests that can be made
-     *
-     * @see RATE_LIMIT_LIMIT
-     */
-    public val limit: Int
-
-    /**
-     * The number of remaining requests that can be made
-     *
-     * @see RATE_LIMIT_REMAINING
-     */
-    public val remaining: Int
-
-    /**
-     * Epoch time (seconds since 00:00:00 UTC on January 1, 1970)
-     * at which the rate limit resets
-     *
-     * @see RATE_LIMIT_RESET
-     */
-    public val reset: Int
-
-    /**
-     * Total time (in seconds) of when the current rate limit bucket will reset.
-     * Can have decimals to match previous millisecond ratelimit precision
-     *
-     * @see RATE_LIMIT_RESET_AFTER
-     */
-    public val resetAfter: Double
-
-    /**
-     * A unique string denoting the rate limit being encountered
-     * (non-inclusive of top-level resources in the path)
-     *
-     * @see RATE_LIMIT_BUCKET
-     */
-    public val bucket: String
-
-    /**
-     * Returned only on HTTP 429 responses if the rate limit encountered is the global rate limit (not per-route)
-     *
-     * @see RATE_LIMIT_GLOBAL
-     */
-    public val global: String
-
-    /**
-     * Returned only on HTTP 429 responses.
-     * Value can be `user` (per bot or user limit), `global` (per bot or user global limit), or `shared` (per resource limit)
-     *
-     * @see RATE_LIMIT_SCOPE
-     */
+@OptIn(ExperimentalValueClassesApi::class)
+@WillBecomeValue
+@Serializable
+public class RateLimit internal constructor(
+    public val bucket: String,
+    public val limit: Int,
+    public val remaining: Int,
+    public val reset: Int,
+    public val resetAfter: Double,
+    public val global: String,
     public val scope: String
+) {
+    override fun toString(): String {
+        return "RateLimit(" +
+                "bucket='$bucket', " +
+                "limit=$limit, " +
+                "remaining=$remaining, " +
+                "reset=$reset, " +
+                "resetAfter=$resetAfter, " +
+                "global='$global', " +
+                "scope='$scope')"
+    }
+
+    override fun equals(other: Any?): Boolean {
+        if (this === other) return true
+        if (other !is RateLimit) return false
+
+        if (limit != other.limit) return false
+        if (remaining != other.remaining) return false
+        if (reset != other.reset) return false
+        if (resetAfter.toBits() != other.resetAfter.toBits()) return false
+        if (bucket != other.bucket) return false
+        if (global != other.global) return false
+        if (scope != other.scope) return false
+
+        return true
+    }
+
+    override fun hashCode(): Int {
+        var result = limit
+        result = 31 * result + remaining
+        result = 31 * result + reset
+        result = 31 * result + resetAfter.hashCode()
+        result = 31 * result + bucket.hashCode()
+        result = 31 * result + global.hashCode()
+        result = 31 * result + scope.hashCode()
+        return result
+    }
 
     companion {
         /**
@@ -176,7 +175,7 @@ public class RateLimitResponse(
         var result = message.hashCode()
         result = 31 * result + retryAfter.hashCode()
         result = 31 * result + global.hashCode()
-        result = 31 * result + (code?.hashCode() ?: 0)
+        result = 31 * result + code.hashCode()
         return result
     }
 
@@ -190,66 +189,3 @@ public class RateLimitResponse(
  */
 public val RateLimitResponse.retryAfterDuration: Duration
     get() = retryAfter.seconds
-
-
-/**
- * Cached rate-limit response headers for a request route.
- *
- * @property bucket The identifier of the rate limit bucket.
- * @property limit The maximum requests allowed in the bucket.
- * @property remaining The requests remaining in the bucket.
- * @property reset The epoch-second timestamp when the bucket resets.
- * @property resetAfter The seconds until the bucket resets.
- * @property global The global rate-limit response header value.
- * @property scope The rate-limit scope response header value.
- */
-@OptIn(ExperimentalValueClassesApi::class)
-@WillBecomeValue
-@Serializable
-internal class RateLimitData internal constructor(
-    override val bucket: String,
-    override val limit: Int,
-    override val remaining: Int,
-    override val reset: Int,
-    override val resetAfter: Double,
-    override val global: String,
-    override val scope: String
-) : RateLimit {
-    override fun toString(): String {
-        return "RateLimitData(" +
-                "bucket='$bucket', " +
-                "limit=$limit, " +
-                "remaining=$remaining, " +
-                "reset=$reset, " +
-                "resetAfter=$resetAfter, " +
-                "global='$global', " +
-                "scope='$scope')"
-    }
-
-    override fun equals(other: Any?): Boolean {
-        if (this === other) return true
-        if (other !is RateLimitData) return false
-
-        if (limit != other.limit) return false
-        if (remaining != other.remaining) return false
-        if (reset != other.reset) return false
-        if (resetAfter != other.resetAfter) return false
-        if (bucket != other.bucket) return false
-        if (global != other.global) return false
-        if (scope != other.scope) return false
-
-        return true
-    }
-
-    override fun hashCode(): Int {
-        var result = limit
-        result = 31 * result + remaining
-        result = 31 * result + reset
-        result = 31 * result + resetAfter.hashCode()
-        result = 31 * result + bucket.hashCode()
-        result = 31 * result + global.hashCode()
-        result = 31 * result + scope.hashCode()
-        return result
-    }
-
-}

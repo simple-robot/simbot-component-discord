@@ -46,13 +46,28 @@ public class Team internal constructor(
     @get:JvmExposeBoxed
     public val ownerUserId: DiscordId,
 ) {
-    override fun equals(other: Any?): Boolean =
-        this === other || other is Team &&
-                arrayOf(icon, id, members, name, ownerUserId).contentEquals(
-                    arrayOf(other.icon, other.id, other.members, other.name, other.ownerUserId)
-                )
+    override fun equals(other: Any?): Boolean {
+        if (this === other) return true
+        if (other !is Team) return false
 
-    override fun hashCode(): Int = arrayOf(icon, id, members, name, ownerUserId).contentHashCode()
+        if (icon != other.icon) return false
+        if (id != other.id) return false
+        if (members != other.members) return false
+        if (name != other.name) return false
+        if (ownerUserId != other.ownerUserId) return false
+
+        return true
+    }
+
+    override fun hashCode(): Int {
+        var result = 1
+        result = 31 * result + icon.hashCode()
+        result = 31 * result + id.hashCode()
+        result = 31 * result + members.hashCode()
+        result = 31 * result + name.hashCode()
+        result = 31 * result + ownerUserId.hashCode()
+        return result
+    }
 
     override fun toString(): String =
         "Team(id=$id, name=$name, ownerUserId=$ownerUserId)"

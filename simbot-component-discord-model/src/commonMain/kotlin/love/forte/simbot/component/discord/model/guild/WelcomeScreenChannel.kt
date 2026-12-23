@@ -46,13 +46,26 @@ public class WelcomeScreenChannel internal constructor(
     @SerialName("emoji_name")
     public val emojiName: String?,
 ) {
-    override fun equals(other: Any?): Boolean =
-        this === other || other is WelcomeScreenChannel &&
-                arrayOf(channelId, description, emojiId, emojiName).contentEquals(
-                    arrayOf(other.channelId, other.description, other.emojiId, other.emojiName)
-                )
+    override fun equals(other: Any?): Boolean {
+        if (this === other) return true
+        if (other !is WelcomeScreenChannel) return false
 
-    override fun hashCode(): Int = arrayOf(channelId, description, emojiId, emojiName).contentHashCode()
+        if (channelId != other.channelId) return false
+        if (description != other.description) return false
+        if (emojiId != other.emojiId) return false
+        if (emojiName != other.emojiName) return false
+
+        return true
+    }
+
+    override fun hashCode(): Int {
+        var result = 1
+        result = 31 * result + channelId.hashCode()
+        result = 31 * result + description.hashCode()
+        result = 31 * result + emojiId.hashCode()
+        result = 31 * result + emojiName.hashCode()
+        return result
+    }
 
     override fun toString(): String =
         "WelcomeScreenChannel(channelId=$channelId, description=$description)"

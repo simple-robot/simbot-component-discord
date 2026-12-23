@@ -32,11 +32,20 @@ import kotlinx.serialization.Serializable
 public class GuildScheduledEventEntityMetadata internal constructor(
     public val location: String? = null,
 ) {
-    override fun equals(other: Any?): Boolean =
-        this === other || other is GuildScheduledEventEntityMetadata &&
-                arrayOf(location).contentEquals(arrayOf(other.location))
+    override fun equals(other: Any?): Boolean {
+        if (this === other) return true
+        if (other !is GuildScheduledEventEntityMetadata) return false
 
-    override fun hashCode(): Int = arrayOf(location).contentHashCode()
+        if (location != other.location) return false
+
+        return true
+    }
+
+    override fun hashCode(): Int {
+        var result = 1
+        result = 31 * result + location.hashCode()
+        return result
+    }
 
     override fun toString(): String =
         "GuildScheduledEventEntityMetadata(location=$location)"

@@ -36,11 +36,22 @@ public class InstallParams internal constructor(
     public val scopes: List<String> = emptyList(),
     public val permissions: String,
 ) {
-    override fun equals(other: Any?): Boolean =
-        this === other || other is InstallParams &&
-                arrayOf(scopes, permissions).contentEquals(arrayOf(other.scopes, other.permissions))
+    override fun equals(other: Any?): Boolean {
+        if (this === other) return true
+        if (other !is InstallParams) return false
 
-    override fun hashCode(): Int = arrayOf(scopes, permissions).contentHashCode()
+        if (scopes != other.scopes) return false
+        if (permissions != other.permissions) return false
+
+        return true
+    }
+
+    override fun hashCode(): Int {
+        var result = 1
+        result = 31 * result + scopes.hashCode()
+        result = 31 * result + permissions.hashCode()
+        return result
+    }
 
     override fun toString(): String =
         "InstallParams(scopes=$scopes, permissions=$permissions)"

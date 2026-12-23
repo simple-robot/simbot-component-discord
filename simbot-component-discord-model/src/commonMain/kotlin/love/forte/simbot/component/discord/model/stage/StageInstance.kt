@@ -57,22 +57,32 @@ public class StageInstance internal constructor(
     @get:JvmExposeBoxed
     public val guildScheduledEventId: DiscordId?,
 ) {
-    override fun equals(other: Any?): Boolean =
-        this === other || other is StageInstance &&
-                arrayOf(id, guildId, channelId, topic, privacyLevel, discoverableDisabled, guildScheduledEventId).contentEquals(
-                    arrayOf(
-                        other.id,
-                        other.guildId,
-                        other.channelId,
-                        other.topic,
-                        other.privacyLevel,
-                        other.discoverableDisabled,
-                        other.guildScheduledEventId,
-                    )
-                )
+    override fun equals(other: Any?): Boolean {
+        if (this === other) return true
+        if (other !is StageInstance) return false
 
-    override fun hashCode(): Int =
-        arrayOf(id, guildId, channelId, topic, privacyLevel, discoverableDisabled, guildScheduledEventId).contentHashCode()
+        if (id != other.id) return false
+        if (guildId != other.guildId) return false
+        if (channelId != other.channelId) return false
+        if (topic != other.topic) return false
+        if (privacyLevel != other.privacyLevel) return false
+        if (discoverableDisabled != other.discoverableDisabled) return false
+        if (guildScheduledEventId != other.guildScheduledEventId) return false
+
+        return true
+    }
+
+    override fun hashCode(): Int {
+        var result = 1
+        result = 31 * result + id.hashCode()
+        result = 31 * result + guildId.hashCode()
+        result = 31 * result + channelId.hashCode()
+        result = 31 * result + topic.hashCode()
+        result = 31 * result + privacyLevel.hashCode()
+        result = 31 * result + discoverableDisabled.hashCode()
+        result = 31 * result + guildScheduledEventId.hashCode()
+        return result
+    }
 
     override fun toString(): String =
         "StageInstance(id=$id, guildId=$guildId, channelId=$channelId, topic=$topic)"

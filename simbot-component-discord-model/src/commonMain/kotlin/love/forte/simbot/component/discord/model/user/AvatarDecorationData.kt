@@ -39,11 +39,22 @@ public class AvatarDecorationData internal constructor(
     @get:JvmExposeBoxed
     public val skuId: DiscordId,
 ) {
-    override fun equals(other: Any?): Boolean =
-        this === other || other is AvatarDecorationData &&
-                arrayOf(asset, skuId).contentEquals(arrayOf(other.asset, other.skuId))
+    override fun equals(other: Any?): Boolean {
+        if (this === other) return true
+        if (other !is AvatarDecorationData) return false
 
-    override fun hashCode(): Int = arrayOf(asset, skuId).contentHashCode()
+        if (asset != other.asset) return false
+        if (skuId != other.skuId) return false
+
+        return true
+    }
+
+    override fun hashCode(): Int {
+        var result = 1
+        result = 31 * result + asset.hashCode()
+        result = 31 * result + skuId.hashCode()
+        return result
+    }
 
     override fun toString(): String =
         "AvatarDecorationData(skuId=$skuId, asset=$asset)"

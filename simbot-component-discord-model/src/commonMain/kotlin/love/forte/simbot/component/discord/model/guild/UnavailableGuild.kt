@@ -38,11 +38,22 @@ public class UnavailableGuild internal constructor(
     public val id: DiscordId,
     public val unavailable: Boolean? = null,
 ) {
-    override fun equals(other: Any?): Boolean =
-        this === other || other is UnavailableGuild &&
-                arrayOf(id, unavailable).contentEquals(arrayOf(other.id, other.unavailable))
+    override fun equals(other: Any?): Boolean {
+        if (this === other) return true
+        if (other !is UnavailableGuild) return false
 
-    override fun hashCode(): Int = arrayOf(id, unavailable).contentHashCode()
+        if (id != other.id) return false
+        if (unavailable != other.unavailable) return false
+
+        return true
+    }
+
+    override fun hashCode(): Int {
+        var result = 1
+        result = 31 * result + id.hashCode()
+        result = 31 * result + unavailable.hashCode()
+        return result
+    }
 
     override fun toString(): String =
         "UnavailableGuild(id=$id, unavailable=$unavailable)"

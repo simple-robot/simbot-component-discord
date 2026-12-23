@@ -56,23 +56,30 @@ public class RoleTags internal constructor(
     public val availableForPurchase: Boolean = false,
     public val guildConnections: Boolean = false,
 ) {
-    override fun equals(other: Any?): Boolean =
-        this === other || other is RoleTags &&
-                arrayOf(botId, integrationId, premiumSubscriber, subscriptionListingId, availableForPurchase, guildConnections)
-                    .contentEquals(
-                        arrayOf(
-                            other.botId,
-                            other.integrationId,
-                            other.premiumSubscriber,
-                            other.subscriptionListingId,
-                            other.availableForPurchase,
-                            other.guildConnections,
-                        )
-                    )
+    override fun equals(other: Any?): Boolean {
+        if (this === other) return true
+        if (other !is RoleTags) return false
 
-    override fun hashCode(): Int =
-        arrayOf(botId, integrationId, premiumSubscriber, subscriptionListingId, availableForPurchase, guildConnections)
-            .contentHashCode()
+        if (botId != other.botId) return false
+        if (integrationId != other.integrationId) return false
+        if (premiumSubscriber != other.premiumSubscriber) return false
+        if (subscriptionListingId != other.subscriptionListingId) return false
+        if (availableForPurchase != other.availableForPurchase) return false
+        if (guildConnections != other.guildConnections) return false
+
+        return true
+    }
+
+    override fun hashCode(): Int {
+        var result = 1
+        result = 31 * result + botId.hashCode()
+        result = 31 * result + integrationId.hashCode()
+        result = 31 * result + premiumSubscriber.hashCode()
+        result = 31 * result + subscriptionListingId.hashCode()
+        result = 31 * result + availableForPurchase.hashCode()
+        result = 31 * result + guildConnections.hashCode()
+        return result
+    }
 
     override fun toString(): String =
         "RoleTags(botId=$botId, integrationId=$integrationId, " +

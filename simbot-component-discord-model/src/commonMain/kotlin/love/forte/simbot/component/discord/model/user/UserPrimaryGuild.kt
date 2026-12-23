@@ -44,13 +44,26 @@ public class UserPrimaryGuild internal constructor(
     public val tag: String? = null,
     public val badge: String? = null,
 ) {
-    override fun equals(other: Any?): Boolean =
-        this === other || other is UserPrimaryGuild &&
-                arrayOf(identityGuildId, identityEnabled, tag, badge).contentEquals(
-                    arrayOf(other.identityGuildId, other.identityEnabled, other.tag, other.badge)
-                )
+    override fun equals(other: Any?): Boolean {
+        if (this === other) return true
+        if (other !is UserPrimaryGuild) return false
 
-    override fun hashCode(): Int = arrayOf(identityGuildId, identityEnabled, tag, badge).contentHashCode()
+        if (identityGuildId != other.identityGuildId) return false
+        if (identityEnabled != other.identityEnabled) return false
+        if (tag != other.tag) return false
+        if (badge != other.badge) return false
+
+        return true
+    }
+
+    override fun hashCode(): Int {
+        var result = 1
+        result = 31 * result + identityGuildId.hashCode()
+        result = 31 * result + identityEnabled.hashCode()
+        result = 31 * result + tag.hashCode()
+        result = 31 * result + badge.hashCode()
+        return result
+    }
 
     override fun toString(): String =
         "UserPrimaryGuild(identityGuildId=$identityGuildId, tag=$tag)"

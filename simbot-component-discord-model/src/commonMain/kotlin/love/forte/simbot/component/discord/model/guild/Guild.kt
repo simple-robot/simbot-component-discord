@@ -214,70 +214,130 @@ public class Guild internal constructor(
     @SerialName("soundboard_sounds")
     public val soundboardSounds: List<SoundboardSound>? = null,
 ) {
-    private fun valueProperties(): Array<out Any?> =
-        arrayOf(
-            id,
-            name,
-            icon,
-            iconHash,
-            splash,
-            discoverySplash,
-            owner,
-            ownerId,
-            permissions,
-            region,
-            afkChannelId,
-            afkTimeout,
-            widgetEnabled,
-            widgetChannelId,
-            verificationLevel,
-            defaultMessageNotifications,
-            explicitContentFilter,
-            roles,
-            emojis,
-            features,
-            mfaLevel,
-            applicationId,
-            systemChannelId,
-            systemChannelFlags,
-            rulesChannelId,
-            maxPresences,
-            maxMembers,
-            vanityUrlCode,
-            description,
-            banner,
-            premiumTier,
-            premiumSubscriptionCount,
-            preferredLocale,
-            publicUpdatesChannelId,
-            maxVideoChannelUsers,
-            maxStageVideoChannelUsers,
-            approximateMemberCount,
-            approximatePresenceCount,
-            welcomeScreen,
-            nsfwLevel,
-            stickers,
-            premiumProgressBarEnabled,
-            safetyAlertsChannelId,
-            incidentsData,
-            joinedAt,
-            large,
-            unavailable,
-            memberCount,
-            voiceStates,
-            members,
-            channels,
-            threads,
-            presences,
-            stageInstances,
-            guildScheduledEvents,
-            soundboardSounds,
-        )
+    override fun equals(other: Any?): Boolean {
+        if (this === other) return true
+        if (other !is Guild) return false
 
-    override fun equals(other: Any?): Boolean =
-        this === other || other is Guild && valueProperties().contentEquals(other.valueProperties())
+        if (id != other.id) return false
+        if (name != other.name) return false
+        if (icon != other.icon) return false
+        if (iconHash != other.iconHash) return false
+        if (splash != other.splash) return false
+        if (discoverySplash != other.discoverySplash) return false
+        if (owner != other.owner) return false
+        if (ownerId != other.ownerId) return false
+        if (permissions != other.permissions) return false
+        if (region != other.region) return false
+        if (afkChannelId != other.afkChannelId) return false
+        if (afkTimeout != other.afkTimeout) return false
+        if (widgetEnabled != other.widgetEnabled) return false
+        if (widgetChannelId != other.widgetChannelId) return false
+        if (verificationLevel != other.verificationLevel) return false
+        if (defaultMessageNotifications != other.defaultMessageNotifications) return false
+        if (explicitContentFilter != other.explicitContentFilter) return false
+        if (roles != other.roles) return false
+        if (emojis != other.emojis) return false
+        if (features != other.features) return false
+        if (mfaLevel != other.mfaLevel) return false
+        if (applicationId != other.applicationId) return false
+        if (systemChannelId != other.systemChannelId) return false
+        if (systemChannelFlags != other.systemChannelFlags) return false
+        if (rulesChannelId != other.rulesChannelId) return false
+        if (maxPresences != other.maxPresences) return false
+        if (maxMembers != other.maxMembers) return false
+        if (vanityUrlCode != other.vanityUrlCode) return false
+        if (description != other.description) return false
+        if (banner != other.banner) return false
+        if (premiumTier != other.premiumTier) return false
+        if (premiumSubscriptionCount != other.premiumSubscriptionCount) return false
+        if (preferredLocale != other.preferredLocale) return false
+        if (publicUpdatesChannelId != other.publicUpdatesChannelId) return false
+        if (maxVideoChannelUsers != other.maxVideoChannelUsers) return false
+        if (maxStageVideoChannelUsers != other.maxStageVideoChannelUsers) return false
+        if (approximateMemberCount != other.approximateMemberCount) return false
+        if (approximatePresenceCount != other.approximatePresenceCount) return false
+        if (welcomeScreen != other.welcomeScreen) return false
+        if (nsfwLevel != other.nsfwLevel) return false
+        if (stickers != other.stickers) return false
+        if (premiumProgressBarEnabled != other.premiumProgressBarEnabled) return false
+        if (safetyAlertsChannelId != other.safetyAlertsChannelId) return false
+        if (incidentsData != other.incidentsData) return false
+        if (joinedAt != other.joinedAt) return false
+        if (large != other.large) return false
+        if (unavailable != other.unavailable) return false
+        if (memberCount != other.memberCount) return false
+        if (voiceStates != other.voiceStates) return false
+        if (members != other.members) return false
+        if (channels != other.channels) return false
+        if (threads != other.threads) return false
+        if (presences != other.presences) return false
+        if (stageInstances != other.stageInstances) return false
+        if (guildScheduledEvents != other.guildScheduledEvents) return false
+        if (soundboardSounds != other.soundboardSounds) return false
 
-    override fun hashCode(): Int = valueProperties().contentHashCode()
+        return true
+    }
+
+    override fun hashCode(): Int {
+        var result = 1
+        result = 31 * result + id.hashCode()
+        result = 31 * result + name.hashCode()
+        result = 31 * result + icon.hashCode()
+        result = 31 * result + iconHash.hashCode()
+        result = 31 * result + splash.hashCode()
+        result = 31 * result + discoverySplash.hashCode()
+        result = 31 * result + owner.hashCode()
+        result = 31 * result + ownerId.hashCode()
+        result = 31 * result + permissions.hashCode()
+        result = 31 * result + region.hashCode()
+        result = 31 * result + afkChannelId.hashCode()
+        result = 31 * result + afkTimeout.hashCode()
+        result = 31 * result + widgetEnabled.hashCode()
+        result = 31 * result + widgetChannelId.hashCode()
+        result = 31 * result + verificationLevel.hashCode()
+        result = 31 * result + defaultMessageNotifications.hashCode()
+        result = 31 * result + explicitContentFilter.hashCode()
+        result = 31 * result + roles.hashCode()
+        result = 31 * result + emojis.hashCode()
+        result = 31 * result + features.hashCode()
+        result = 31 * result + mfaLevel.hashCode()
+        result = 31 * result + applicationId.hashCode()
+        result = 31 * result + systemChannelId.hashCode()
+        result = 31 * result + systemChannelFlags.hashCode()
+        result = 31 * result + rulesChannelId.hashCode()
+        result = 31 * result + maxPresences.hashCode()
+        result = 31 * result + maxMembers.hashCode()
+        result = 31 * result + vanityUrlCode.hashCode()
+        result = 31 * result + description.hashCode()
+        result = 31 * result + banner.hashCode()
+        result = 31 * result + premiumTier.hashCode()
+        result = 31 * result + premiumSubscriptionCount.hashCode()
+        result = 31 * result + preferredLocale.hashCode()
+        result = 31 * result + publicUpdatesChannelId.hashCode()
+        result = 31 * result + maxVideoChannelUsers.hashCode()
+        result = 31 * result + maxStageVideoChannelUsers.hashCode()
+        result = 31 * result + approximateMemberCount.hashCode()
+        result = 31 * result + approximatePresenceCount.hashCode()
+        result = 31 * result + welcomeScreen.hashCode()
+        result = 31 * result + nsfwLevel.hashCode()
+        result = 31 * result + stickers.hashCode()
+        result = 31 * result + premiumProgressBarEnabled.hashCode()
+        result = 31 * result + safetyAlertsChannelId.hashCode()
+        result = 31 * result + incidentsData.hashCode()
+        result = 31 * result + joinedAt.hashCode()
+        result = 31 * result + large.hashCode()
+        result = 31 * result + unavailable.hashCode()
+        result = 31 * result + memberCount.hashCode()
+        result = 31 * result + voiceStates.hashCode()
+        result = 31 * result + members.hashCode()
+        result = 31 * result + channels.hashCode()
+        result = 31 * result + threads.hashCode()
+        result = 31 * result + presences.hashCode()
+        result = 31 * result + stageInstances.hashCode()
+        result = 31 * result + guildScheduledEvents.hashCode()
+        result = 31 * result + soundboardSounds.hashCode()
+        return result
+    }
 
     override fun toString(): String =
         "Guild(id=$id, name=$name, ownerId=$ownerId)"

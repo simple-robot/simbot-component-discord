@@ -77,65 +77,50 @@ public class Integration internal constructor(
     public val application: IntegrationApplication? = null,
     public val scopes: List<String>? = null,
 ) {
-    override fun equals(other: Any?): Boolean =
-        this === other || other is Integration &&
-                arrayOf(
-                    id,
-                    name,
-                    type,
-                    enabled,
-                    syncing,
-                    roleId,
-                    enableEmoticons,
-                    expireBehavior,
-                    expireGracePeriod,
-                    user,
-                    account,
-                    syncedAt,
-                    subscriberCount,
-                    revoked,
-                    application,
-                    scopes,
-                ).contentEquals(
-                    arrayOf(
-                        other.id,
-                        other.name,
-                        other.type,
-                        other.enabled,
-                        other.syncing,
-                        other.roleId,
-                        other.enableEmoticons,
-                        other.expireBehavior,
-                        other.expireGracePeriod,
-                        other.user,
-                        other.account,
-                        other.syncedAt,
-                        other.subscriberCount,
-                        other.revoked,
-                        other.application,
-                        other.scopes,
-                    )
-                )
+    override fun equals(other: Any?): Boolean {
+        if (this === other) return true
+        if (other !is Integration) return false
 
-    override fun hashCode(): Int =
-        arrayOf(
-            id,
-            name,
-            type,
-            enabled,
-            syncing,
-            roleId,
-            enableEmoticons,
-            expireBehavior,
-            expireGracePeriod,
-            user,
-            account,
-            syncedAt,
-            subscriberCount,
-            revoked,
-            application,
-            scopes,
-        ).contentHashCode()
+        if (id != other.id) return false
+        if (name != other.name) return false
+        if (type != other.type) return false
+        if (enabled != other.enabled) return false
+        if (syncing != other.syncing) return false
+        if (roleId != other.roleId) return false
+        if (enableEmoticons != other.enableEmoticons) return false
+        if (expireBehavior != other.expireBehavior) return false
+        if (expireGracePeriod != other.expireGracePeriod) return false
+        if (user != other.user) return false
+        if (account != other.account) return false
+        if (syncedAt != other.syncedAt) return false
+        if (subscriberCount != other.subscriberCount) return false
+        if (revoked != other.revoked) return false
+        if (application != other.application) return false
+        if (scopes != other.scopes) return false
+
+        return true
+    }
+
+    override fun hashCode(): Int {
+        var result = 1
+        result = 31 * result + id.hashCode()
+        result = 31 * result + name.hashCode()
+        result = 31 * result + type.hashCode()
+        result = 31 * result + enabled.hashCode()
+        result = 31 * result + syncing.hashCode()
+        result = 31 * result + roleId.hashCode()
+        result = 31 * result + enableEmoticons.hashCode()
+        result = 31 * result + expireBehavior.hashCode()
+        result = 31 * result + expireGracePeriod.hashCode()
+        result = 31 * result + user.hashCode()
+        result = 31 * result + account.hashCode()
+        result = 31 * result + syncedAt.hashCode()
+        result = 31 * result + subscriberCount.hashCode()
+        result = 31 * result + revoked.hashCode()
+        result = 31 * result + application.hashCode()
+        result = 31 * result + scopes.hashCode()
+        return result
+    }
 
     override fun toString(): String =
         "Integration(id=$id, name=$name, type=$type, enabled=$enabled)"

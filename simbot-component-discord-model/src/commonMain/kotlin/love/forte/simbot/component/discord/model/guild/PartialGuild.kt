@@ -40,11 +40,24 @@ public class PartialGuild internal constructor(
     public val name: String? = null,
     public val icon: String? = null,
 ) {
-    override fun equals(other: Any?): Boolean =
-        this === other || other is PartialGuild &&
-                arrayOf(id, name, icon).contentEquals(arrayOf(other.id, other.name, other.icon))
+    override fun equals(other: Any?): Boolean {
+        if (this === other) return true
+        if (other !is PartialGuild) return false
 
-    override fun hashCode(): Int = arrayOf(id, name, icon).contentHashCode()
+        if (id != other.id) return false
+        if (name != other.name) return false
+        if (icon != other.icon) return false
+
+        return true
+    }
+
+    override fun hashCode(): Int {
+        var result = 1
+        result = 31 * result + id.hashCode()
+        result = 31 * result + name.hashCode()
+        result = 31 * result + icon.hashCode()
+        return result
+    }
 
     override fun toString(): String = "PartialGuild(id=$id, name=$name)"
 }
