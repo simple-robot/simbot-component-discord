@@ -73,7 +73,7 @@ kotlin {
             //
             // model(libs.ktor.client.core)
             // model(libs.ktor.client.contentNegotiation)
-            api(libs.kotlinx.serialization.core)
+            api(libs.kotlinx.serialization.json)
         }
 
         commonTest.dependencies {

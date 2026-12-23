@@ -10,7 +10,7 @@ openjdk-jmh = "1.37"
 log4j = "2.24.3"
 reactor = "3.8.6"
 # simbot
-simbot = "5.0.0-Alpha3"
+simbot = "5.0.0-Alpha2"
 suspendTransform = "2.5.0-0.15.0"
 # gradleCommon = "0.6.0"
 # ksp

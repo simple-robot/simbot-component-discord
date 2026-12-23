@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2024. ForteScarlet.
+ * Copyright (c) 2026. ForteScarlet.
  *
  * This file is part of simbot-component-discord.
  *
@@ -15,24 +15,19 @@
  * If not, see <https://www.gnu.org/licenses/>.
  */
 
-package love.forte.simbot.component.discord.model
-
-import io.ktor.http.*
-import kotlinx.serialization.DeserializationStrategy
-import love.forte.simbot.common.apidefinition.ApiDefinition
-
+package love.forte.simbot.component.discord.api
 
 /**
- * An API definition of discord API.
- *
- * @author ForteScarlet
+ * A bound endpoint. Its string representation omits all parameter values.
  */
-public interface DiscordApi<R : Any> : ApiDefinition<R> {
-    override val body: Any?
-    override val method: HttpMethod
-    override val resultDeserializationStrategy: DeserializationStrategy<R>
-    override val url: Url
-    override val headers: Headers
-        get() = Headers.Empty
-}
+public class ApiRoute<out R : Any> internal constructor(
+    public val metadata: ApiMetadata<R>,
+    private val encodedPath: String
+) {
+    /**
+     * The encoded path including a leading slash, without the API version or query.
+     */
+    public fun toPathString(): String = encodedPath
 
+    override fun toString(): String = metadata.path.template
+}
