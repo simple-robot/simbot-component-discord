@@ -20,9 +20,9 @@ package love.forte.simbot.component.discord.model.event
 import kotlinx.serialization.Serializable
 
 /**
- * [Recurrence Rule N-Weekday Structure](https://docs.discord.com/developers/resources/guild-scheduled-event#guild-scheduled-event-recurrence-rule-object-guild-scheduled-event-recurrence-rule-nweekday-structure).
- *
  * Selects a weekday within a specific week of a month.
+ *
+ * See [Recurrence Rule N-Weekday Structure](https://docs.discord.com/developers/resources/guild-scheduled-event#guild-scheduled-event-recurrence-rule-object-guild-scheduled-event-recurrence-rule-nweekday-structure).
  *
  * @property n The one-based week number, from 1 through 5.
  * @property day The weekday within that week.

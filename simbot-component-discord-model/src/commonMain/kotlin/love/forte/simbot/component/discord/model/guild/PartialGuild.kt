@@ -22,10 +22,10 @@ import love.forte.simbot.component.discord.common.DiscordId
 import kotlin.jvm.JvmExposeBoxed
 
 /**
- * [Guild Object](https://docs.discord.com/developers/resources/guild#guild-object).
- *
  * A minimal guild representation used where Discord explicitly returns a
  * partial guild object, such as an application's associated support guild.
+ *
+ * See [Guild Object](https://docs.discord.com/developers/resources/guild#guild-object).
  *
  * @property id The guild ID.
  * @property name The guild name, when included.

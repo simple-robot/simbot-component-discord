@@ -22,10 +22,10 @@ import kotlin.jvm.JvmExposeBoxed
 import kotlin.jvm.JvmInline
 
 /**
- * [Guild Scheduled Event Entity Types](https://docs.discord.com/developers/resources/guild-scheduled-event#guild-scheduled-event-object-guild-scheduled-event-entity-types).
- *
  * Represents where Discord hosts a scheduled event. Unknown values are
  * preserved for forward compatibility.
+ *
+ * See [Guild Scheduled Event Entity Types](https://docs.discord.com/developers/resources/guild-scheduled-event#guild-scheduled-event-object-guild-scheduled-event-entity-types).
  *
  * @property value The raw Discord scheduled event entity type value.
  */

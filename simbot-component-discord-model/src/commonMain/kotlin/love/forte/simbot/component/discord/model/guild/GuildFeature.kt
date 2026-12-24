@@ -22,10 +22,10 @@ import kotlin.jvm.JvmExposeBoxed
 import kotlin.jvm.JvmInline
 
 /**
- * [Guild Features](https://docs.discord.com/developers/resources/guild#guild-object-guild-features).
- *
  * Represents a capability enabled for a guild. Discord may add feature names,
  * so this type preserves unknown string values.
+ *
+ * See [Guild Features](https://docs.discord.com/developers/resources/guild#guild-object-guild-features).
  *
  * @property value The raw Discord guild feature name.
  */

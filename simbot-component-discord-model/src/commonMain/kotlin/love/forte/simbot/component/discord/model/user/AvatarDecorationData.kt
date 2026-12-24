@@ -23,9 +23,9 @@ import love.forte.simbot.component.discord.common.DiscordId
 import kotlin.jvm.JvmExposeBoxed
 
 /**
- * [Avatar Decoration Data Object](https://docs.discord.com/developers/resources/user#avatar-decoration-data-object).
- *
  * Describes the asset and SKU used to decorate a user's avatar.
+ *
+ * See [Avatar Decoration Data Object](https://docs.discord.com/developers/resources/user#avatar-decoration-data-object).
  *
  * @property asset The avatar decoration asset hash.
  * @property skuId The SKU ID of the avatar decoration.

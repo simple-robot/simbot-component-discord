@@ -22,10 +22,10 @@ import kotlin.jvm.JvmExposeBoxed
 import kotlin.jvm.JvmInline
 
 /**
- * [Verification Level](https://docs.discord.com/developers/resources/guild#guild-object-verification-level).
- *
  * Represents the account or membership requirements a user must satisfy
  * before participating in a guild. Unknown values are preserved.
+ *
+ * See [Verification Level](https://docs.discord.com/developers/resources/guild#guild-object-verification-level).
  *
  * @property value The raw Discord verification level value.
  */

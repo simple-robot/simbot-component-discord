@@ -22,10 +22,10 @@ import kotlin.jvm.JvmExposeBoxed
 import kotlin.jvm.JvmInline
 
 /**
- * [Stage Instance Privacy Level](https://docs.discord.com/developers/resources/stage-instance#stage-instance-object-privacy-level).
- *
  * Represents who can access a live stage instance. Unknown values are
  * preserved for forward compatibility.
+ *
+ * See [Stage Instance Privacy Level](https://docs.discord.com/developers/resources/stage-instance#stage-instance-object-privacy-level).
  *
  * @property value The raw Discord stage privacy level value.
  */

@@ -22,9 +22,9 @@ import kotlin.jvm.JvmExposeBoxed
 import kotlin.jvm.JvmInline
 
 /**
- * [Forum Layout Types](https://docs.discord.com/developers/resources/channel#channel-object-forum-layout-types).
- *
  * Represents the default layout used to display posts in a GUILD_FORUM channel.
+ *
+ * See [Forum Layout Types](https://docs.discord.com/developers/resources/channel#channel-object-forum-layout-types).
  *
  * Known values:
  *

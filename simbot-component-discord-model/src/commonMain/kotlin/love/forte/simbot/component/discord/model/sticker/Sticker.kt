@@ -24,9 +24,9 @@ import love.forte.simbot.component.discord.model.user.User
 import kotlin.jvm.JvmExposeBoxed
 
 /**
- * [Sticker Object](https://docs.discord.com/developers/resources/sticker#sticker-object).
- *
  * Represents a standard or guild-owned sticker that can be sent in messages.
+ *
+ * See [Sticker Object](https://docs.discord.com/developers/resources/sticker#sticker-object).
  *
  * @property id The sticker ID.
  * @property packId The standard sticker pack ID, when applicable.

@@ -22,10 +22,10 @@ import kotlin.jvm.JvmExposeBoxed
 import kotlin.jvm.JvmInline
 
 /**
- * [Onboarding Prompt Types](https://docs.discord.com/developers/resources/guild#guild-onboarding-object-prompt-types).
- *
  * Represents how Discord displays an onboarding prompt's options.
  * Unknown values are preserved for forward compatibility.
+ *
+ * See [Onboarding Prompt Types](https://docs.discord.com/developers/resources/guild#guild-onboarding-object-prompt-types).
  *
  * @property value The raw Discord onboarding prompt type value.
  */

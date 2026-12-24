@@ -22,10 +22,10 @@ import kotlin.jvm.JvmExposeBoxed
 import kotlin.jvm.JvmInline
 
 /**
- * [Explicit Content Filter Level](https://docs.discord.com/developers/resources/guild#guild-object-explicit-content-filter-level).
- *
  * Represents which guild members have their media content scanned.
  * Unknown values are preserved for forward compatibility.
+ *
+ * See [Explicit Content Filter Level](https://docs.discord.com/developers/resources/guild#guild-object-explicit-content-filter-level).
  *
  * @property value The raw Discord explicit content filter value.
  */

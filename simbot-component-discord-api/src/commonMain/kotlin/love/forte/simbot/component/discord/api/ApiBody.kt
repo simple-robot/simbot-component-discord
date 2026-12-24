@@ -24,13 +24,17 @@ import kotlinx.serialization.json.JsonNull
 import love.forte.simbot.component.discord.common.Discord
 
 /**
- * The body of a Discord request. Use [Empty] to send no body and [json] to send a JSON value.
+ * The body of a Discord HTTP request.
+ *
+ * See [HTTP API](https://docs.discord.com/developers/reference#http-api).
+ *
+ * [Empty] represents a request without a body. [Json] holds encoded JSON and [Outgoing] wraps Ktor content such as an [attachment upload](https://docs.discord.com/developers/reference#uploading-files).
  */
 @OptIn(ExperimentalValueClassesApi::class)
 @WillBecomeValue
 public sealed class ApiBody {
     /**
-     * Send the request without a body or a body content type.
+     * A request with no body or body content type.
      */
     @WillBecomeValue
     public object Empty : ApiBody() {
@@ -38,7 +42,7 @@ public sealed class ApiBody {
     }
 
     /**
-     * Send [content] as application/json. The text is already encoded.
+     * A request body containing JSON text encoded for `application/json`.
      *
      * @property content The complete JSON document, including quotes around string values.
      */
@@ -63,7 +67,7 @@ public sealed class ApiBody {
     }
 
     /**
-     * Send [content] directly, including the content type it supplies.
+     * A request body whose content and content type come from Ktor’s [OutgoingContent].
      *
      * @property content The Ktor content for this attempt, such as a multipart upload.
      */

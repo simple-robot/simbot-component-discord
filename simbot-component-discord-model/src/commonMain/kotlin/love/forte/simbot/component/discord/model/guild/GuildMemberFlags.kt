@@ -22,10 +22,10 @@ import kotlin.jvm.JvmExposeBoxed
 import kotlin.jvm.JvmInline
 
 /**
- * [Guild Member Flags](https://docs.discord.com/developers/resources/guild#guild-member-object-guild-member-flags).
- *
  * A bit field describing a guild member's onboarding, guest, verification,
  * and AutoMod state. Unknown bits are preserved.
+ *
+ * See [Guild Member Flags](https://docs.discord.com/developers/resources/guild#guild-member-object-guild-member-flags).
  *
  * @property value The raw guild member flags bit field.
  */
@@ -36,10 +36,14 @@ import kotlin.jvm.JvmInline
 @Serializable
 public value class GuildMemberFlags private constructor(public val value: Long) {
     companion {
-        /** An empty guild member flags bit field. */
+        /**
+         * An empty guild member flags bit field.
+         */
         public val None: GuildMemberFlags = GuildMemberFlags(0L)
 
-        /** Creates flags from a raw Discord bit field. */
+        /**
+         * Creates flags from a raw Discord bit field.
+         */
         public fun of(value: Long): GuildMemberFlags = GuildMemberFlags(value)
     }
 
@@ -59,14 +63,20 @@ public value class GuildMemberFlags private constructor(public val value: Long) 
 
 }
 
-/** Combines this bit field with [other]. */
+/**
+ * Combines this bit field with [other].
+ */
 public operator fun GuildMemberFlags.plus(other: GuildMemberFlag): GuildMemberFlags =
     this + other.flag
 
-/** Removes [other] from this bit field. */
+/**
+ * Removes [other] from this bit field.
+ */
 public operator fun GuildMemberFlags.minus(other: GuildMemberFlag): GuildMemberFlags =
     this - other.flag
 
-/** Returns whether [other] is present in this bit field. */
+/**
+ * Returns whether [other] is present in this bit field.
+ */
 public operator fun GuildMemberFlags.contains(other: GuildMemberFlag): Boolean =
     other.flag in this

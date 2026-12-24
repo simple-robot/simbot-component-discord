@@ -23,9 +23,9 @@ import love.forte.simbot.component.discord.common.DiscordId
 import kotlin.jvm.JvmExposeBoxed
 
 /**
- * [Guild Onboarding Object](https://docs.discord.com/developers/resources/guild#guild-onboarding-object).
- *
  * Represents the onboarding flow and default channels configured for a guild.
+ *
+ * See [Guild Onboarding Object](https://docs.discord.com/developers/resources/guild#guild-onboarding-object).
  *
  * @property guildId The guild that owns this onboarding configuration.
  * @property prompts The onboarding prompts.

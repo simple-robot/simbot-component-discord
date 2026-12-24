@@ -20,7 +20,7 @@ package love.forte.simbot.component.discord.api
 import io.ktor.http.*
 
 /**
- * A version-independent path shared by endpoints with the same resource address.
+ * A Discord endpoint path template with literal segments and named parameters, independent of the API version.
  */
 public class ApiPath private constructor(private val segments: List<Segment>) {
     private class Segment(val value: String, val variable: Boolean)
@@ -53,7 +53,7 @@ public class ApiPath private constructor(private val segments: List<Segment>) {
     override fun toString(): String = template
 
     /**
-     * Declares literal segments and named parameters in wire order.
+     * A builder for [ApiPath]. The order of the segments determines their order in the URL.
      */
     public class Builder internal constructor() {
         private val parts = mutableListOf<Segment>()

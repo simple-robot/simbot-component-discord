@@ -21,9 +21,9 @@ import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
 
 /**
- * [Welcome Screen Object](https://docs.discord.com/developers/resources/guild#welcome-screen-object).
- *
  * Describes the welcome screen shown to new members of a Community guild.
+ *
+ * See [Welcome Screen Object](https://docs.discord.com/developers/resources/guild#welcome-screen-object).
  *
  * @property description The server description shown on the welcome screen.
  * @property welcomeChannels The promoted channels shown on the welcome screen.

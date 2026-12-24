@@ -22,10 +22,10 @@ import kotlin.jvm.JvmExposeBoxed
 import kotlin.jvm.JvmInline
 
 /**
- * [Recurrence Rule Frequency](https://docs.discord.com/developers/resources/guild-scheduled-event#guild-scheduled-event-recurrence-rule-object-guild-scheduled-event-recurrence-rule-frequency).
- *
  * Represents the base interval unit of a scheduled event recurrence rule.
  * Unknown values are preserved for forward compatibility.
+ *
+ * See [Recurrence Rule Frequency](https://docs.discord.com/developers/resources/guild-scheduled-event#guild-scheduled-event-recurrence-rule-object-guild-scheduled-event-recurrence-rule-frequency).
  *
  * @property value The raw Discord recurrence frequency value.
  */

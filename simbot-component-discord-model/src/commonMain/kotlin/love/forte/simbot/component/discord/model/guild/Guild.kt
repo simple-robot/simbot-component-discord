@@ -33,12 +33,12 @@ import kotlin.jvm.JvmExposeBoxed
 import kotlin.time.Instant
 
 /**
- * [Guild Object](https://docs.discord.com/developers/resources/guild#guild-object).
- *
  * Represents an isolated collection of Discord users and channels, commonly
  * called a server in the Discord client. Optional fields depend on the endpoint
  * and request options used to obtain the guild. Guild Create Gateway payloads
  * use this object with additional initial-state fields.
+ *
+ * See [Guild Object](https://docs.discord.com/developers/resources/guild#guild-object).
  *
  * @property id The guild ID.
  * @property name The guild name.

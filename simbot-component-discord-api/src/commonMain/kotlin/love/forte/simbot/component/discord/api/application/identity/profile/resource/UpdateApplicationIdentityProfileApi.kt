@@ -36,13 +36,15 @@ internal val profilePath: ApiPath = ApiPath.build {
 }
 
 /**
- * The outcome of a successful profile write.
+ * The result of an application identity profile request that created or updated a profile.
+ *
+ * See [Update Application Identity Profile](https://docs.discord.com/developers/resources/application-identity-profile#update-application-identity-profile).
  */
 @OptIn(ExperimentalValueClassesApi::class)
 @WillBecomeValue
 public sealed class ProfileUpdate {
     /**
-     * Discord created the profile. [profile] is null if the 201 response had no body.
+     * A newly created profile. [profile] is null if the HTTP 201 response had no body.
      */
     @WillBecomeValue
     public class Created(public val profile: ApplicationIdentityProfile?) : ProfileUpdate() {
@@ -54,7 +56,7 @@ public sealed class ProfileUpdate {
     }
 
     /**
-     * Discord updated the existing profile and returned no content.
+     * A successful update to an existing profile with no response body.
      */
     @WillBecomeValue
     public object Updated : ProfileUpdate() {
@@ -63,9 +65,11 @@ public sealed class ProfileUpdate {
 }
 
 /**
- * [Updates an application identity profile](https://docs.discord.com/developers/resources/application-identity-profile#update-application-identity-profile).
+ * A request to create or update a user’s application identity profile.
  *
- * Omitting [data] preserves the stored game stats. Providing it replaces all of them.
+ * See [Update Application Identity Profile](https://docs.discord.com/developers/resources/application-identity-profile#update-application-identity-profile).
+ *
+ * Omitting `data` preserves the stored game stats. Supplying it replaces them.
  */
 public class UpdateApplicationIdentityProfileApi(
     applicationId: DiscordId,
@@ -113,6 +117,11 @@ public class UpdateApplicationIdentityProfileApi(
     }
 }
 
+/**
+ * The profile linked to a user’s identity in the application.
+ *
+ * See [Application Identity Profile Object](https://docs.discord.com/developers/resources/application-identity-profile#application-identity-profile-object).
+ */
 @OptIn(ExperimentalValueClassesApi::class)
 @WillBecomeValue
 @Serializable
@@ -123,6 +132,11 @@ public class ApplicationIdentityProfile private constructor(
 )
 
 
+/**
+ * Game stats shown on the profile.
+ *
+ * See [Application Identity Profile Structure](https://docs.discord.com/developers/resources/application-identity-profile#application-identity-profile-object-application-identity-profile-structure).
+ */
 @OptIn(ExperimentalValueClassesApi::class)
 @WillBecomeValue
 @Serializable

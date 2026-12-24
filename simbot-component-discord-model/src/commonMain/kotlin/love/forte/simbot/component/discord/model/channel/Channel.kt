@@ -25,8 +25,7 @@ import kotlin.jvm.JvmExposeBoxed
 import kotlin.time.Instant
 
 /**
- * [Channel Object](https://docs.discord.com/developers/resources/channel#channel-object),
- * represents a guild or DM channel within Discord.
+ * A [Discord channel](https://docs.discord.com/developers/resources/channel#channel-object) in a guild or direct message conversation.
  *
  * @property id The ID of this channel
  * @property type The type of this channel

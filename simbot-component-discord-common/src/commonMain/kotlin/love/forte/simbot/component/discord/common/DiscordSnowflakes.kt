@@ -30,9 +30,7 @@ import kotlin.jvm.JvmSynthetic
 import kotlin.time.Instant
 
 /**
- * [Discord Snowflake ID](https://docs.discord.com/developers/reference#snowflakes),
- * Discord utilizes Twitter’s [snowflake](https://github.com/twitter-archive/snowflake/tree/snowflake-2010)
- * format for uniquely identifiable descriptors (IDs).
+ * A 64-bit [Discord Snowflake ID](https://docs.discord.com/developers/reference#snowflakes) based on Twitter’s [snowflake format](https://github.com/twitter-archive/snowflake/tree/snowflake-2010).
  *
  * @property value The unsigned 64-bit raw snowflake value.
  */

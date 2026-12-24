@@ -23,9 +23,9 @@ import love.forte.simbot.component.discord.model.user.User
 import kotlin.jvm.JvmExposeBoxed
 
 /**
- * [Integration Application Object](https://docs.discord.com/developers/resources/guild#integration-application-object).
- *
  * Represents the partial application attached to a Discord guild integration.
+ *
+ * See [Integration Application Object](https://docs.discord.com/developers/resources/guild#integration-application-object).
  *
  * @property id The application ID.
  * @property name The application name.

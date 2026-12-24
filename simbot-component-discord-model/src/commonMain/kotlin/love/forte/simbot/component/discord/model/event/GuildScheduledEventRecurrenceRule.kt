@@ -23,10 +23,10 @@ import kotlin.jvm.JvmExposeBoxed
 import kotlin.time.Instant
 
 /**
- * [Guild Scheduled Event Recurrence Rule Object](https://docs.discord.com/developers/resources/guild-scheduled-event#guild-scheduled-event-recurrence-rule-object).
- *
  * Describes a supported subset of iCalendar recurrence behavior for a guild
  * scheduled event.
+ *
+ * See [Guild Scheduled Event Recurrence Rule Object](https://docs.discord.com/developers/resources/guild-scheduled-event#guild-scheduled-event-recurrence-rule-object).
  *
  * @property start The beginning of the recurrence interval.
  * @property end The end of the recurrence interval.

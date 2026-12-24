@@ -24,10 +24,10 @@ import love.forte.simbot.component.discord.model.permission.Permissions
 import kotlin.jvm.JvmExposeBoxed
 
 /**
- * [Role Object](https://docs.discord.com/developers/topics/permissions#role-object).
- *
  * Represents a named guild permission group. The everyone role has the same ID
  * as its guild, and role hierarchy is determined by position and ID.
+ *
+ * See [Role Object](https://docs.discord.com/developers/topics/permissions#role-object).
  *
  * @property id The role ID.
  * @property name The role name.

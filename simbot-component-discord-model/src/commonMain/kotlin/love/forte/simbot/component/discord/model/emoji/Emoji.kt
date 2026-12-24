@@ -24,10 +24,10 @@ import love.forte.simbot.component.discord.model.user.User
 import kotlin.jvm.JvmExposeBoxed
 
 /**
- * [Emoji Object](https://docs.discord.com/developers/resources/emoji#emoji-object).
- *
  * Represents a custom or Unicode emoji. Reaction payloads can contain a null
  * name when a custom emoji has been deleted.
+ *
+ * See [Emoji Object](https://docs.discord.com/developers/resources/emoji#emoji-object).
  *
  * @property id The custom emoji ID, or null for a Unicode emoji.
  * @property name The emoji name or Unicode character.

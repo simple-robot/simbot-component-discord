@@ -25,9 +25,9 @@ import love.forte.simbot.component.discord.model.user.User
 import kotlin.jvm.JvmExposeBoxed
 
 /**
- * [Guild Scheduled Event User Object](https://docs.discord.com/developers/resources/guild-scheduled-event#guild-scheduled-event-user-object).
- *
  * Represents a user subscribed to a guild scheduled event.
+ *
+ * See [Guild Scheduled Event User Object](https://docs.discord.com/developers/resources/guild-scheduled-event#guild-scheduled-event-user-object).
  *
  * @property guildScheduledEventId The subscribed scheduled event ID.
  * @property user The subscribed user.

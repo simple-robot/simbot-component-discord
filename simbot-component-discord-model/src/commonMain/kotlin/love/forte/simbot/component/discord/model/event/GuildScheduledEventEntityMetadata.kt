@@ -20,9 +20,9 @@ package love.forte.simbot.component.discord.model.event
 import kotlinx.serialization.Serializable
 
 /**
- * [Guild Scheduled Event Entity Metadata](https://docs.discord.com/developers/resources/guild-scheduled-event#guild-scheduled-event-object-guild-scheduled-event-entity-metadata).
- *
  * Contains additional information for an externally hosted scheduled event.
+ *
+ * See [Guild Scheduled Event Entity Metadata](https://docs.discord.com/developers/resources/guild-scheduled-event#guild-scheduled-event-object-guild-scheduled-event-entity-metadata).
  *
  * @property location The external event location.
  */

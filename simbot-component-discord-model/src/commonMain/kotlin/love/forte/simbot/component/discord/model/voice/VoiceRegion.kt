@@ -20,9 +20,9 @@ package love.forte.simbot.component.discord.model.voice
 import kotlinx.serialization.Serializable
 
 /**
- * [Voice Region Object](https://docs.discord.com/developers/resources/voice#voice-region-object).
- *
  * Describes a Discord voice region available for voice or stage channels.
+ *
+ * See [Voice Region Object](https://docs.discord.com/developers/resources/voice#voice-region-object).
  *
  * @property id The unique voice region ID.
  * @property name The human-readable voice region name.

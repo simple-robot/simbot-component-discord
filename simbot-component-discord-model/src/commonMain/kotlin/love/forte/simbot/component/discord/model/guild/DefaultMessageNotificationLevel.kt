@@ -22,10 +22,10 @@ import kotlin.jvm.JvmExposeBoxed
 import kotlin.jvm.JvmInline
 
 /**
- * [Default Message Notification Level](https://docs.discord.com/developers/resources/guild#guild-object-default-message-notification-level).
- *
  * Represents the notification level applied to guild members by default.
  * Unknown values are preserved for forward compatibility.
+ *
+ * See [Default Message Notification Level](https://docs.discord.com/developers/resources/guild#guild-object-default-message-notification-level).
  *
  * @property value The raw Discord notification level value.
  */

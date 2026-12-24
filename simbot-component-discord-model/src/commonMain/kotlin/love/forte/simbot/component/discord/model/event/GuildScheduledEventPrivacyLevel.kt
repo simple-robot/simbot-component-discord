@@ -22,9 +22,9 @@ import kotlin.jvm.JvmExposeBoxed
 import kotlin.jvm.JvmInline
 
 /**
- * [Guild Scheduled Event Privacy Level](https://docs.discord.com/developers/resources/guild-scheduled-event#guild-scheduled-event-object-guild-scheduled-event-privacy-level).
- *
  * Represents who can access a scheduled event. Unknown values are preserved.
+ *
+ * See [Guild Scheduled Event Privacy Level](https://docs.discord.com/developers/resources/guild-scheduled-event#guild-scheduled-event-object-guild-scheduled-event-privacy-level).
  *
  * @property value The raw Discord scheduled event privacy level value.
  */

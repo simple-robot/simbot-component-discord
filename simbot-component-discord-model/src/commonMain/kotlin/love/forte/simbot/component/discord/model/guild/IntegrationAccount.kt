@@ -20,9 +20,9 @@ package love.forte.simbot.component.discord.model.guild
 import kotlinx.serialization.Serializable
 
 /**
- * [Integration Account Object](https://docs.discord.com/developers/resources/guild#integration-account-object).
- *
  * Identifies the external account associated with a guild integration.
+ *
+ * See [Integration Account Object](https://docs.discord.com/developers/resources/guild#integration-account-object).
  *
  * @property id The external account ID.
  * @property name The external account name.

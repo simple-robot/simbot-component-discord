@@ -22,10 +22,10 @@ import kotlinx.serialization.Serializable
 import kotlin.time.Instant
 
 /**
- * [Incidents Data Object](https://docs.discord.com/developers/resources/guild#incidents-data-object).
- *
  * Describes temporary guild incident actions and the most recently detected
  * direct-message spam or raid signals.
+ *
+ * See [Incidents Data Object](https://docs.discord.com/developers/resources/guild#incidents-data-object).
  *
  * @property invitesDisabledUntil When guild invites become enabled again.
  * @property dmsDisabledUntil When direct messages to guild members become enabled again.

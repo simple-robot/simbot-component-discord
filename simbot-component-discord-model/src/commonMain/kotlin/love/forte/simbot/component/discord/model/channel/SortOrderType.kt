@@ -22,10 +22,10 @@ import kotlin.jvm.JvmExposeBoxed
 import kotlin.jvm.JvmInline
 
 /**
- * [Sort Order Types](https://docs.discord.com/developers/resources/channel#channel-object-sort-order-types).
- *
  * Represents the default sort order used to order posts in a
  * GUILD_FORUM or GUILD_MEDIA channel.
+ *
+ * See [Sort Order Types](https://docs.discord.com/developers/resources/channel#channel-object-sort-order-types).
  *
  * Known values:
  *

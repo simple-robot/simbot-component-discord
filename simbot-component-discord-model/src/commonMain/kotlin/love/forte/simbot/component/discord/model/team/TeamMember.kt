@@ -24,9 +24,9 @@ import love.forte.simbot.component.discord.model.user.User
 import kotlin.jvm.JvmExposeBoxed
 
 /**
- * [Team Member Object](https://docs.discord.com/developers/topics/teams#data-models-team-member-object).
- *
  * Represents a user and their membership details in a Developer Portal team.
+ *
+ * See [Team Member Object](https://docs.discord.com/developers/topics/teams#data-models-team-member-object).
  *
  * @property membershipState The member's invitation state.
  * @property teamId The Discord ID of the team.

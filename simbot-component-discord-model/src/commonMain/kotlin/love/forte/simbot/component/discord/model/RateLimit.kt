@@ -23,7 +23,9 @@ import kotlin.time.Duration
 import kotlin.time.Duration.Companion.seconds
 
 /**
- * [Rate limit headers](https://discord.com/developers/docs/topics/rate-limits#rate-limits) for a request route.
+ * Describes the request limit for a route and when it resets.
+ *
+ * See [Rate limit headers](https://docs.discord.com/developers/topics/rate-limits#header-format).
  *
  * @property bucket The identifier of the rate limit bucket.
  * @property limit The maximum number of requests allowed in the bucket.
@@ -138,10 +140,11 @@ public class RateLimit internal constructor(
 
 
 /**
- * [Rate Limit Response Structure](https://discord.com/developers/docs/topics/rate-limits#exceeding-a-rate-limit-rate-limit-response-structure)
+ * The JSON body of an HTTP 429 response.
  *
- * In the case that a rate limit is exceeded, the API will return an HTTP 429 response code with a JSON body.
- * Your application should rely on the `Retry-After` header or `retry_after` field to determine when to retry the request.
+ * See [Rate Limit Response Structure](https://docs.discord.com/developers/topics/rate-limits#exceeding-a-rate-limit-rate-limit-response-structure).
+ *
+ * Use `Retry-After` or `retry_after` to decide when to retry the request.
  *
  * @property message A message saying you are being rate limited.
  * @property retryAfter The number of seconds to wait before submitting another request.

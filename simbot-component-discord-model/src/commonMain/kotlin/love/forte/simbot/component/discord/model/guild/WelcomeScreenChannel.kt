@@ -23,9 +23,9 @@ import love.forte.simbot.component.discord.common.DiscordId
 import kotlin.jvm.JvmExposeBoxed
 
 /**
- * [Welcome Screen Channel Structure](https://docs.discord.com/developers/resources/guild#welcome-screen-object-welcome-screen-channel-structure).
- *
  * Represents one channel promoted to new members on a guild welcome screen.
+ *
+ * See [Welcome Screen Channel Structure](https://docs.discord.com/developers/resources/guild#welcome-screen-object-welcome-screen-channel-structure).
  *
  * @property channelId The promoted channel ID.
  * @property description The description shown for the channel.

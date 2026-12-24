@@ -25,10 +25,10 @@ import kotlin.jvm.JvmExposeBoxed
 import kotlin.time.Instant
 
 /**
- * [Integration Object](https://docs.discord.com/developers/resources/guild#integration-object).
- *
  * Represents an external service, Discord application, or guild subscription
  * connected to a guild. Sync-related fields are omitted for bot integrations.
+ *
+ * See [Integration Object](https://docs.discord.com/developers/resources/guild#integration-object).
  *
  * @property id The integration ID.
  * @property name The integration name.

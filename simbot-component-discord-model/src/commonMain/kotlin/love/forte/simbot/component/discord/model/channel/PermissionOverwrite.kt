@@ -23,9 +23,9 @@ import love.forte.simbot.component.discord.model.permission.Permissions
 import kotlin.jvm.JvmExposeBoxed
 
 /**
- * [Overwrite Object](https://docs.discord.com/developers/resources/channel#overwrite-object).
- *
  * Defines the permissions explicitly allowed or denied for a role or member.
+ *
+ * See [Overwrite Object](https://docs.discord.com/developers/resources/channel#overwrite-object).
  *
  * @property id The Discord ID of the role or member affected by the overwrite.
  * @property type Whether the overwrite targets a role or member.

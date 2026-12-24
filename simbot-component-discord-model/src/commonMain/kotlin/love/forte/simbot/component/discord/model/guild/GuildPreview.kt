@@ -25,10 +25,10 @@ import love.forte.simbot.component.discord.model.sticker.Sticker
 import kotlin.jvm.JvmExposeBoxed
 
 /**
- * [Guild Preview Object](https://docs.discord.com/developers/resources/guild#guild-preview-object).
- *
  * Represents the public preview of a discoverable guild without exposing its
  * complete member or channel state.
+ *
+ * See [Guild Preview Object](https://docs.discord.com/developers/resources/guild#guild-preview-object).
  *
  * @property id The guild ID.
  * @property name The guild name.

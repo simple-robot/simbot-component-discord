@@ -24,10 +24,10 @@ import love.forte.simbot.component.discord.model.user.User
 import kotlin.jvm.JvmExposeBoxed
 
 /**
- * [Soundboard Sound Object](https://docs.discord.com/developers/resources/soundboard#soundboard-sound-object).
- *
  * Represents a default or guild-owned sound that can be played in a voice
  * channel through Discord's soundboard.
+ *
+ * See [Soundboard Sound Object](https://docs.discord.com/developers/resources/soundboard#soundboard-sound-object).
  *
  * @property name The sound name.
  * @property soundId The sound ID.

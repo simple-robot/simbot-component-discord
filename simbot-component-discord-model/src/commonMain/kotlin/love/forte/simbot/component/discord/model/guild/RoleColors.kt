@@ -21,9 +21,9 @@ import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
 
 /**
- * [Role Colors Object](https://docs.discord.com/developers/topics/permissions#role-object-role-colors-object).
- *
  * Describes a role's primary color and optional gradient or holographic colors.
+ *
+ * See [Role Colors Object](https://docs.discord.com/developers/topics/permissions#role-object-role-colors-object).
  *
  * @property primaryColor The role's primary color.
  * @property secondaryColor The optional secondary gradient color.

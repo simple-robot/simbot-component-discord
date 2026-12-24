@@ -23,10 +23,10 @@ import love.forte.simbot.component.discord.common.DiscordId
 import kotlin.jvm.JvmExposeBoxed
 
 /**
- * [Default Reaction Object](https://docs.discord.com/developers/resources/channel#default-reaction-object).
- *
  * Specifies the emoji displayed by the add-reaction button on a forum or media
  * thread; Discord provides either an emoji ID or an emoji name.
+ *
+ * See [Default Reaction Object](https://docs.discord.com/developers/resources/channel#default-reaction-object).
  *
  * @property emojiId The custom emoji ID, when the reaction uses a custom emoji.
  * @property emojiName The Unicode emoji name, when the reaction uses Unicode.

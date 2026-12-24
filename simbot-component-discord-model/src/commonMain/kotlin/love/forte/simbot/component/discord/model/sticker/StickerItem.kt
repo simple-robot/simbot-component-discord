@@ -23,10 +23,10 @@ import love.forte.simbot.component.discord.common.DiscordId
 import kotlin.jvm.JvmExposeBoxed
 
 /**
- * [Sticker Item Object](https://docs.discord.com/developers/resources/sticker#sticker-item-object).
- *
  * Contains the minimum sticker data required to render a sticker attached to
  * a message.
+ *
+ * See [Sticker Item Object](https://docs.discord.com/developers/resources/sticker#sticker-item-object).
  *
  * @property id The sticker ID.
  * @property name The sticker name.

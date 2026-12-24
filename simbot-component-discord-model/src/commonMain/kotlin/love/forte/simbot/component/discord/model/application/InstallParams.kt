@@ -20,9 +20,9 @@ package love.forte.simbot.component.discord.model.application
 import kotlinx.serialization.Serializable
 
 /**
- * [Install Params Structure](https://discord.com/developers/docs/resources/application#install-params-object-install-params-structure)
- *
  * Contains the OAuth2 scopes and bot permissions used by an install link.
+ *
+ * See [Install Params Structure](https://docs.discord.com/developers/resources/application#install-params-object-install-params-structure).
  *
  * @property scopes Scopes to add the application to the server with
  * @property permissions Permissions to request for the bot role

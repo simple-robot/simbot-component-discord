@@ -22,10 +22,10 @@ import kotlin.jvm.JvmExposeBoxed
 import kotlin.jvm.JvmInline
 
 /**
- * [Role Flags](https://docs.discord.com/developers/topics/permissions#role-object-role-flags).
- *
  * A bit field describing additional role capabilities. Unknown bits are
  * preserved for forward compatibility.
+ *
+ * See [Role Flags](https://docs.discord.com/developers/topics/permissions#role-object-role-flags).
  *
  * @property value The raw role flags bit field.
  */
@@ -36,10 +36,14 @@ import kotlin.jvm.JvmInline
 @Serializable
 public value class RoleFlags private constructor(public val value: Long) {
     companion {
-        /** An empty role flags bit field. */
+        /**
+         * An empty role flags bit field.
+         */
         public val None: RoleFlags = RoleFlags(0L)
 
-        /** Creates flags from a raw Discord bit field. */
+        /**
+         * Creates flags from a raw Discord bit field.
+         */
         public fun of(value: Long): RoleFlags = RoleFlags(value)
     }
 
@@ -58,11 +62,17 @@ public value class RoleFlags private constructor(public val value: Long) {
 
 }
 
-/** Combines this bit field with [other]. */
+/**
+ * Combines this bit field with [other].
+ */
 public operator fun RoleFlags.plus(other: RoleFlag): RoleFlags = this + other.flag
 
-/** Removes [other] from this bit field. */
+/**
+ * Removes [other] from this bit field.
+ */
 public operator fun RoleFlags.minus(other: RoleFlag): RoleFlags = this - other.flag
 
-/** Returns whether [other] is present in this bit field. */
+/**
+ * Returns whether [other] is present in this bit field.
+ */
 public operator fun RoleFlags.contains(other: RoleFlag): Boolean = other.flag in this

@@ -22,10 +22,10 @@ import kotlin.jvm.JvmExposeBoxed
 import kotlin.jvm.JvmInline
 
 /**
- * [Integration Expire Behaviors](https://docs.discord.com/developers/resources/guild#integration-object-integration-expire-behaviors).
- *
  * Represents the action Discord applies when an integration subscriber expires.
  * Unknown values are preserved for forward compatibility.
+ *
+ * See [Integration Expire Behaviors](https://docs.discord.com/developers/resources/guild#integration-object-integration-expire-behaviors).
  *
  * @property value The raw Discord integration expiration behavior value.
  */

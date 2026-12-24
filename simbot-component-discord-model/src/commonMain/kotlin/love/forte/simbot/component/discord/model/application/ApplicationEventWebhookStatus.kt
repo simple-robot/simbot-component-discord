@@ -22,9 +22,9 @@ import kotlin.jvm.JvmExposeBoxed
 import kotlin.jvm.JvmInline
 
 /**
- * [Application Event Webhook Status](https://docs.discord.com/developers/resources/application#application-event-webhook-status).
- *
  * Represents the status of an application's outgoing event webhooks.
+ *
+ * See [Application Event Webhook Status](https://docs.discord.com/developers/resources/application#application-event-webhook-status).
  *
  * Discord reports whether the developer enabled webhook events, or Discord
  * disabled them because of inactivity.

@@ -29,11 +29,11 @@ import love.forte.simbot.component.discord.common.toDiscordSnowflake
 import kotlin.jvm.JvmExposeBoxed
 
 /**
- * [Role Tags Structure](https://docs.discord.com/developers/topics/permissions#role-object-role-tags-structure).
- *
  * Describes the bot, integration, subscription, purchase, or linked-role
  * relationship that manages a role. Discord encodes boolean tags by including
  * their JSON key with a null value.
+ *
+ * See [Role Tags Structure](https://docs.discord.com/developers/topics/permissions#role-object-role-tags-structure).
  *
  * @property botId The bot that owns this role.
  * @property integrationId The integration that owns this role.

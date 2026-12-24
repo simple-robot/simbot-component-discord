@@ -23,9 +23,9 @@ import love.forte.simbot.component.discord.common.DiscordId
 import kotlin.jvm.JvmExposeBoxed
 
 /**
- * [User Primary Guild](https://docs.discord.com/developers/resources/user#user-object-user-primary-guild).
- *
  * Contains the identity settings for a user's selected primary guild.
+ *
+ * See [User Primary Guild](https://docs.discord.com/developers/resources/user#user-object-user-primary-guild).
  *
  * @property identityGuildId The guild used for the user's primary identity.
  * @property identityEnabled Whether the primary identity is enabled.

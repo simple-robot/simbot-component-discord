@@ -22,9 +22,9 @@ import kotlin.jvm.JvmExposeBoxed
 import kotlin.jvm.JvmInline
 
 /**
- * [Team Membership State Enum](https://docs.discord.com/developers/topics/teams#data-models-team-membership-state-enum).
- *
  * Represents the membership state of a developer team member.
+ *
+ * See [Team Membership State Enum](https://docs.discord.com/developers/topics/teams#data-models-team-membership-state-enum).
  *
  * @property value The raw Discord membership state value.
  */

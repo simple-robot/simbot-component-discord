@@ -23,8 +23,9 @@ import kotlinx.serialization.json.buildJsonObject
 
 
 /**
- * The Discord's [Error Messages](https://docs.discord.com/developers/reference#error-messages).
- * @author ForteScarlet
+ * Discord’s error code and message, with field-specific details when available.
+ *
+ * See [Error Messages](https://docs.discord.com/developers/reference#error-messages).
  */
 @OptIn(ExperimentalValueClassesApi::class)
 @WillBecomeValue

@@ -22,9 +22,9 @@ import kotlin.jvm.JvmExposeBoxed
 import kotlin.jvm.JvmInline
 
 /**
- * [Channel Types](https://docs.discord.com/developers/resources/channel#channel-object-channel-types).
- *
  * Represents the type of a Discord channel.
+ *
+ * See [Channel Types](https://docs.discord.com/developers/resources/channel#channel-object-channel-types).
  *
  * Known values:
  *

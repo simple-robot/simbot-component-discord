@@ -22,10 +22,10 @@ import kotlin.jvm.JvmExposeBoxed
 import kotlin.jvm.JvmInline
 
 /**
- * [System Channel Flags](https://docs.discord.com/developers/resources/guild#guild-object-system-channel-flags).
- *
  * A bit field describing which notices or reply controls are suppressed in
  * the guild system channel. Unknown bits are preserved.
+ *
+ * See [System Channel Flags](https://docs.discord.com/developers/resources/guild#guild-object-system-channel-flags).
  *
  * @property value The raw system channel flags bit field.
  */
@@ -36,10 +36,14 @@ import kotlin.jvm.JvmInline
 @Serializable
 public value class SystemChannelFlags private constructor(public val value: Long) {
     companion {
-        /** An empty system channel flags bit field. */
+        /**
+         * An empty system channel flags bit field.
+         */
         public val None: SystemChannelFlags = SystemChannelFlags(0L)
 
-        /** Creates flags from a raw Discord bit field. */
+        /**
+         * Creates flags from a raw Discord bit field.
+         */
         public fun of(value: Long): SystemChannelFlags = SystemChannelFlags(value)
     }
 
@@ -58,14 +62,20 @@ public value class SystemChannelFlags private constructor(public val value: Long
 
 }
 
-/** Combines this bit field with [other]. */
+/**
+ * Combines this bit field with [other].
+ */
 public operator fun SystemChannelFlags.plus(other: SystemChannelFlag): SystemChannelFlags =
     this + other.flag
 
-/** Removes [other] from this bit field. */
+/**
+ * Removes [other] from this bit field.
+ */
 public operator fun SystemChannelFlags.minus(other: SystemChannelFlag): SystemChannelFlags =
     this - other.flag
 
-/** Returns whether [other] is present in this bit field. */
+/**
+ * Returns whether [other] is present in this bit field.
+ */
 public operator fun SystemChannelFlags.contains(other: SystemChannelFlag): Boolean =
     other.flag in this

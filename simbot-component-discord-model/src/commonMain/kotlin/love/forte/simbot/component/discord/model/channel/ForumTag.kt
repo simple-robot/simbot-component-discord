@@ -23,9 +23,9 @@ import love.forte.simbot.component.discord.common.DiscordId
 import kotlin.jvm.JvmExposeBoxed
 
 /**
- * [Forum Tag Object](https://docs.discord.com/developers/resources/channel#forum-tag-object).
- *
  * Defines a tag that can be applied to threads in forum and media channels.
+ *
+ * See [Forum Tag Object](https://docs.discord.com/developers/resources/channel#forum-tag-object).
  *
  * @property id The tag's Discord ID.
  * @property name The tag's name.

@@ -25,9 +25,9 @@ import kotlin.jvm.JvmExposeBoxed
 import kotlin.time.Instant
 
 /**
- * [Guild Scheduled Event Object](https://docs.discord.com/developers/resources/guild-scheduled-event#guild-scheduled-event-object).
- *
  * Represents a voice, stage, or externally hosted event scheduled in a guild.
+ *
+ * See [Guild Scheduled Event Object](https://docs.discord.com/developers/resources/guild-scheduled-event#guild-scheduled-event-object).
  *
  * @property id The scheduled event ID.
  * @property guildId The guild that owns the event.

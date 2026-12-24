@@ -23,9 +23,9 @@ import love.forte.simbot.component.discord.common.DiscordId
 import kotlin.jvm.JvmExposeBoxed
 
 /**
- * [Stage Instance Object](https://docs.discord.com/developers/resources/stage-instance#stage-instance-object).
- *
  * Represents a live stage hosted in a guild stage channel.
+ *
+ * See [Stage Instance Object](https://docs.discord.com/developers/resources/stage-instance#stage-instance-object).
  *
  * @property id The stage instance ID.
  * @property guildId The associated guild ID.

@@ -22,10 +22,10 @@ import kotlin.jvm.JvmExposeBoxed
 import kotlin.jvm.JvmInline
 
 /**
- * [Guild Age-Restriction Level](https://docs.discord.com/developers/resources/guild#guild-object-guild-nsfw-level).
- *
  * Represents the age-restriction classification of a guild.
  * Unknown values are preserved for forward compatibility.
+ *
+ * See [Guild Age-Restriction Level](https://docs.discord.com/developers/resources/guild#guild-object-guild-nsfw-level).
  *
  * @property value The raw Discord age-restriction level value.
  */

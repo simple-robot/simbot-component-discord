@@ -25,10 +25,10 @@ import kotlin.jvm.JvmExposeBoxed
 import kotlin.time.Instant
 
 /**
- * [Voice State Object](https://docs.discord.com/developers/resources/voice#voice-state-object).
- *
  * Represents a user's current guild voice connection and local or server-side
  * mute, deaf, video, stream, and stage speaking state.
+ *
+ * See [Voice State Object](https://docs.discord.com/developers/resources/voice#voice-state-object).
  *
  * @property guildId The guild ID, when included.
  * @property channelId The connected channel ID, or null when disconnected.

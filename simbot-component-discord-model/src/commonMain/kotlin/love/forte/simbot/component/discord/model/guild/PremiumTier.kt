@@ -22,10 +22,10 @@ import kotlin.jvm.JvmExposeBoxed
 import kotlin.jvm.JvmInline
 
 /**
- * [Premium Tier](https://docs.discord.com/developers/resources/guild#guild-object-premium-tier).
- *
  * Represents the Server Boost level whose perks the guild has unlocked.
  * Unknown values are preserved for forward compatibility.
+ *
+ * See [Premium Tier](https://docs.discord.com/developers/resources/guild#guild-object-premium-tier).
  *
  * @property value The raw Discord premium tier value.
  */

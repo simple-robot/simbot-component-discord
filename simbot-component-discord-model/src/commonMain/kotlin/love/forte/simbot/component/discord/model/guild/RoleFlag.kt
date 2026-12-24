@@ -29,6 +29,8 @@ public enum class RoleFlag(
     @get:JvmExposeBoxed
     public val flag: RoleFlags,
 ) {
-    /** The role can be selected by members in an onboarding prompt. */
+    /**
+     * The role can be selected by members in an onboarding prompt.
+     */
     IN_PROMPT(RoleFlags.of(1L shl 0))
 }

@@ -23,9 +23,9 @@ import love.forte.simbot.component.discord.common.DiscordId
 import kotlin.jvm.JvmExposeBoxed
 
 /**
- * [Team Object](https://docs.discord.com/developers/topics/teams#data-models-team-object).
- *
  * Represents a Developer Portal team that can own Discord applications.
+ *
+ * See [Team Object](https://docs.discord.com/developers/topics/teams#data-models-team-object).
  *
  * @property icon The team's icon hash, when set.
  * @property id The team's Discord ID.

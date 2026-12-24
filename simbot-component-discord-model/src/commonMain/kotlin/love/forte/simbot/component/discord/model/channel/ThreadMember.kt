@@ -25,10 +25,10 @@ import kotlin.jvm.JvmExposeBoxed
 import kotlin.time.Instant
 
 /**
- * [Thread Member Object](https://docs.discord.com/developers/resources/channel#thread-member-object).
- *
  * Represents a user's membership in a thread; IDs may be omitted by some
  * Gateway events.
+ *
+ * See [Thread Member Object](https://docs.discord.com/developers/resources/channel#thread-member-object).
  *
  * @property id The thread's Discord ID, when included by Discord.
  * @property userId The member's Discord ID, when included by Discord.

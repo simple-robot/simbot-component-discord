@@ -22,10 +22,10 @@ import kotlin.jvm.JvmExposeBoxed
 import kotlin.jvm.JvmInline
 
 /**
- * [Guild Scheduled Event Status](https://docs.discord.com/developers/resources/guild-scheduled-event#guild-scheduled-event-object-guild-scheduled-event-status).
- *
  * Represents the lifecycle state of a scheduled event. Completed and canceled
  * events cannot transition to another status. Unknown values are preserved.
+ *
+ * See [Guild Scheduled Event Status](https://docs.discord.com/developers/resources/guild-scheduled-event#guild-scheduled-event-object-guild-scheduled-event-status).
  *
  * @property value The raw Discord scheduled event status value.
  */

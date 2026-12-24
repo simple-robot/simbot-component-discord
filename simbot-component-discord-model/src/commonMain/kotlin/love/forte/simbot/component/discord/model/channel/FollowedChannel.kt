@@ -23,9 +23,9 @@ import love.forte.simbot.component.discord.common.DiscordId
 import kotlin.jvm.JvmExposeBoxed
 
 /**
- * [Followed Channel Object](https://docs.discord.com/developers/resources/channel#followed-channel-object).
- *
  * Identifies the webhook created when an announcement channel is followed.
+ *
+ * See [Followed Channel Object](https://docs.discord.com/developers/resources/channel#followed-channel-object).
  *
  * @property channelId The followed channel's Discord ID.
  * @property webhookId The Discord ID of the following webhook.

@@ -22,9 +22,9 @@ import kotlin.jvm.JvmExposeBoxed
 import kotlin.jvm.JvmInline
 
 /**
- * [Application Integration Types](https://docs.discord.com/developers/resources/application#application-integration-types).
- *
  * Represents an installation context supported by an application.
+ *
+ * See [Application Integration Types](https://docs.discord.com/developers/resources/application#application-integration-types).
  *
  * The value is used as a string key in [Application.integrationTypesConfig]
  * because Discord serializes the keys of that JSON object as strings.

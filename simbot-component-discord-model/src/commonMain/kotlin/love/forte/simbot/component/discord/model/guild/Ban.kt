@@ -21,10 +21,10 @@ import kotlinx.serialization.Serializable
 import love.forte.simbot.component.discord.model.user.User
 
 /**
- * [Ban Object](https://docs.discord.com/developers/resources/guild#ban-object).
- *
  * Represents a user banned from a guild and the optional reason recorded for
  * that ban.
+ *
+ * See [Ban Object](https://docs.discord.com/developers/resources/guild#ban-object).
  *
  * @property reason The reason for the ban.
  * @property user The banned user.

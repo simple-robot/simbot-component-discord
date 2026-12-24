@@ -28,10 +28,10 @@ import kotlin.jvm.JvmExposeBoxed
 import kotlin.time.Instant
 
 /**
- * [Guild Member Object](https://docs.discord.com/developers/resources/guild#guild-member-object).
- *
  * Represents a user's membership and guild-specific profile. The user field is
  * omitted in some message events, and joinedAt can be null for invited guests.
+ *
+ * See [Guild Member Object](https://docs.discord.com/developers/resources/guild#guild-member-object).
  *
  * @property user The user represented by this member, when included.
  * @property nick The user's guild nickname.

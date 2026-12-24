@@ -18,6 +18,8 @@
 package love.forte.simbot.component.discord.common
 
 /**
+ * The [DiscordSnowflake] used to identify a Discord resource.
+ *
  * @see DiscordSnowflake
  */
 public typealias DiscordId = DiscordSnowflake

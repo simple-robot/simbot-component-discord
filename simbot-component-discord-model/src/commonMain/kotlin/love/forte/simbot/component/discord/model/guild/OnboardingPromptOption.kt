@@ -24,10 +24,10 @@ import love.forte.simbot.component.discord.model.emoji.Emoji
 import kotlin.jvm.JvmExposeBoxed
 
 /**
- * [Onboarding Prompt Option Structure](https://docs.discord.com/developers/resources/guild#guild-onboarding-object-prompt-option-structure).
- *
  * Represents one selectable onboarding answer and the channels or roles that
  * Discord assigns when a member chooses it.
+ *
+ * See [Onboarding Prompt Option Structure](https://docs.discord.com/developers/resources/guild#guild-onboarding-object-prompt-option-structure).
  *
  * @property id The prompt option ID.
  * @property channelIds Channels selected for members choosing this option.

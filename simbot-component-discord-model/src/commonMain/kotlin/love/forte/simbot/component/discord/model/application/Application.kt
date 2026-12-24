@@ -26,9 +26,9 @@ import love.forte.simbot.component.discord.model.user.User
 import kotlin.jvm.JvmExposeBoxed
 
 /**
- * The [Application Object](https://discord.com/developers/docs/resources/application#application-object)
- *
  * Represents a Discord developer application and its installation settings.
+ *
+ * See [Application Object](https://docs.discord.com/developers/resources/application#application-object).
  *
  * @property id ID of the app
  * @property name Name of the app

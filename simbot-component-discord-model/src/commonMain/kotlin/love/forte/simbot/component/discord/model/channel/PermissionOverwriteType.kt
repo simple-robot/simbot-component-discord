@@ -22,9 +22,9 @@ import kotlin.jvm.JvmExposeBoxed
 import kotlin.jvm.JvmInline
 
 /**
- * [Overwrite Object](https://docs.discord.com/developers/resources/channel#overwrite-object).
- *
  * Represents the target type of a channel permission overwrite.
+ *
+ * See [Overwrite Object](https://docs.discord.com/developers/resources/channel#overwrite-object).
  *
  * @property value The raw Discord overwrite target type value.
  */

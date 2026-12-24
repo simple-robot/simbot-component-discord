@@ -23,9 +23,9 @@ import love.forte.simbot.component.discord.common.DiscordId
 import kotlin.jvm.JvmExposeBoxed
 
 /**
- * [Nameplate](https://docs.discord.com/developers/resources/user#nameplate-nameplate-structure).
- *
  * Describes a collectible nameplate equipped by a user.
+ *
+ * See [Nameplate](https://docs.discord.com/developers/resources/user#nameplate-nameplate-structure).
  *
  * @property skuId The SKU ID of the nameplate.
  * @property asset The nameplate asset hash.

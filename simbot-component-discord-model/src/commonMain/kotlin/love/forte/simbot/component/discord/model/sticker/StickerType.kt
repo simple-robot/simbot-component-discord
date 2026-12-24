@@ -22,10 +22,10 @@ import kotlin.jvm.JvmExposeBoxed
 import kotlin.jvm.JvmInline
 
 /**
- * [Sticker Types](https://docs.discord.com/developers/resources/sticker#sticker-object-sticker-types).
- *
  * Distinguishes official stickers from stickers uploaded to a guild.
  * Unknown values are preserved for forward compatibility.
+ *
+ * See [Sticker Types](https://docs.discord.com/developers/resources/sticker#sticker-object-sticker-types).
  *
  * @property value The raw Discord sticker type value.
  */

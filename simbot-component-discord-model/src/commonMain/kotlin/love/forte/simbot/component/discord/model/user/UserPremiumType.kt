@@ -22,9 +22,9 @@ import kotlin.jvm.JvmExposeBoxed
 import kotlin.jvm.JvmInline
 
 /**
- * [Premium Types](https://docs.discord.com/developers/resources/user#user-object-premium-types).
- *
  * Represents the Nitro subscription type from a Discord user object.
+ *
+ * See [Premium Types](https://docs.discord.com/developers/resources/user#user-object-premium-types).
  *
  * @property value The raw Discord premium type value.
  */

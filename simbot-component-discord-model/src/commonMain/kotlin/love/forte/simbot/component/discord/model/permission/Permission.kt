@@ -21,10 +21,10 @@ import love.forte.simbot.component.discord.model.permission.DiscordPermissionCha
 import kotlin.jvm.JvmExposeBoxed
 
 /**
- * [Discord permission](https://docs.discord.com/developers/topics/permissions).
- *
  * Represents a known permission bit and the channel types for which Discord
  * documents that permission.
+ *
+ * See [Discord permission](https://docs.discord.com/developers/topics/permissions).
  *
  * @property flag The bit represented by this permission.
  * @property channelTypes Channel types associated with this permission by

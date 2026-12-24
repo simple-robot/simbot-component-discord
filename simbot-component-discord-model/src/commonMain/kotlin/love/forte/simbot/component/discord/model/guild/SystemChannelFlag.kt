@@ -32,22 +32,34 @@ public enum class SystemChannelFlag(
     @get:JvmExposeBoxed
     public val flag: SystemChannelFlags,
 ) {
-    /** Suppresses member join notifications. */
+    /**
+     * Suppresses member join notifications.
+     */
     SUPPRESS_JOIN_NOTIFICATIONS(SystemChannelFlags.of(1L shl 0)),
 
-    /** Suppresses Server Boost notifications. */
+    /**
+     * Suppresses Server Boost notifications.
+     */
     SUPPRESS_PREMIUM_SUBSCRIPTIONS(SystemChannelFlags.of(1L shl 1)),
 
-    /** Suppresses server setup tips. */
+    /**
+     * Suppresses server setup tips.
+     */
     SUPPRESS_GUILD_REMINDER_NOTIFICATIONS(SystemChannelFlags.of(1L shl 2)),
 
-    /** Hides member join sticker reply buttons. */
+    /**
+     * Hides member join sticker reply buttons.
+     */
     SUPPRESS_JOIN_NOTIFICATION_REPLIES(SystemChannelFlags.of(1L shl 3)),
 
-    /** Suppresses role subscription purchase and renewal notifications. */
+    /**
+     * Suppresses role subscription purchase and renewal notifications.
+     */
     SUPPRESS_ROLE_SUBSCRIPTION_PURCHASE_NOTIFICATIONS(SystemChannelFlags.of(1L shl 4)),
 
-    /** Hides role subscription sticker reply buttons. */
+    /**
+     * Hides role subscription sticker reply buttons.
+     */
     SUPPRESS_ROLE_SUBSCRIPTION_PURCHASE_NOTIFICATION_REPLIES(
         SystemChannelFlags.of(1L shl 5)
     )

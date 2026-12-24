@@ -20,7 +20,9 @@ package love.forte.simbot.component.discord.api
 import io.ktor.http.*
 
 /**
- *  A Discord REST request producing [R] on success.
+ * A Discord REST request with a result of type [R]. The [route] identifies the endpoint and its path parameters.
+ *
+ * See [HTTP API](https://docs.discord.com/developers/reference#http-api).
  */
 public interface DiscordApi<out R : Any> {
     public val route: ApiRoute<R>

@@ -23,10 +23,10 @@ import love.forte.simbot.component.discord.common.DiscordId
 import kotlin.jvm.JvmExposeBoxed
 
 /**
- * [User Object](https://docs.discord.com/developers/resources/user#user-object).
- *
  * Represents a Discord account; optional fields depend on the request context
  * and granted OAuth2 scopes.
+ *
+ * See [User Object](https://docs.discord.com/developers/resources/user#user-object).
  *
  * @property id The user's Discord ID.
  * @property username The user's non-unique username.

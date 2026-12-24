@@ -20,9 +20,9 @@ package love.forte.simbot.component.discord.model.user
 import kotlinx.serialization.Serializable
 
 /**
- * [Collectibles](https://docs.discord.com/developers/resources/user#collectibles).
- *
  * Contains collectible cosmetics associated with a user.
+ *
+ * See [Collectibles](https://docs.discord.com/developers/resources/user#collectibles).
  *
  * @property nameplate The user's nameplate, when equipped.
  */

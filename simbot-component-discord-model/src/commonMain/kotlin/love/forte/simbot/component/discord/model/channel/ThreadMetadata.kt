@@ -22,10 +22,10 @@ import kotlinx.serialization.Serializable
 import kotlin.time.Instant
 
 /**
- * [Thread Metadata Object](https://docs.discord.com/developers/resources/channel#thread-metadata-object).
- *
  * Contains thread state and archival settings that do not apply to other
  * channel types.
+ *
+ * See [Thread Metadata Object](https://docs.discord.com/developers/resources/channel#thread-metadata-object).
  *
  * @property archived Whether the thread is archived.
  * @property autoArchiveDuration Minutes of inactivity before automatic archival.

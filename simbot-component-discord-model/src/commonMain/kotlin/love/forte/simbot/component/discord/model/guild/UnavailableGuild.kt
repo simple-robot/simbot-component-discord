@@ -22,10 +22,10 @@ import love.forte.simbot.component.discord.common.DiscordId
 import kotlin.jvm.JvmExposeBoxed
 
 /**
- * [Unavailable Guild Object](https://docs.discord.com/developers/resources/guild#unavailable-guild-object).
- *
  * Represents an offline guild or a guild whose complete data has not yet been
  * provided over Gateway.
+ *
+ * See [Unavailable Guild Object](https://docs.discord.com/developers/resources/guild#unavailable-guild-object).
  *
  * @property id The unavailable guild ID.
  * @property unavailable Whether the guild is unavailable because of an outage.

@@ -22,10 +22,10 @@ import kotlin.jvm.JvmExposeBoxed
 import kotlin.jvm.JvmInline
 
 /**
- * [Onboarding Mode](https://docs.discord.com/developers/resources/guild#guild-onboarding-object-onboarding-mode).
- *
  * Defines which onboarding content counts toward Discord's enablement
  * constraints. Unknown values are preserved for forward compatibility.
+ *
+ * See [Onboarding Mode](https://docs.discord.com/developers/resources/guild#guild-onboarding-object-onboarding-mode).
  *
  * @property value The raw Discord onboarding mode value.
  */

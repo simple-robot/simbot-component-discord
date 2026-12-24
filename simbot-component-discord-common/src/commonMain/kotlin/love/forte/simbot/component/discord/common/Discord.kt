@@ -19,6 +19,9 @@ package love.forte.simbot.component.discord.common
 
 import kotlinx.serialization.json.Json
 
+/**
+ * Shared defaults for the Discord API URL and JSON format.
+ */
 public object Discord {
 
     /**

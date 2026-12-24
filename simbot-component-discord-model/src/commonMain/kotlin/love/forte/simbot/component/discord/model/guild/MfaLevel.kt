@@ -22,10 +22,10 @@ import kotlin.jvm.JvmExposeBoxed
 import kotlin.jvm.JvmInline
 
 /**
- * [MFA Level](https://docs.discord.com/developers/resources/guild#guild-object-mfa-level).
- *
  * Represents whether moderation actions in a guild require two-factor
  * authentication. Unknown values are preserved for forward compatibility.
+ *
+ * See [MFA Level](https://docs.discord.com/developers/resources/guild#guild-object-mfa-level).
  *
  * @property value The raw Discord MFA level value.
  */

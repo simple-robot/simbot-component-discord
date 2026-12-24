@@ -22,9 +22,9 @@ import kotlin.jvm.JvmExposeBoxed
 import kotlin.jvm.JvmInline
 
 /**
- * [Video Quality Modes](https://docs.discord.com/developers/resources/channel#channel-object-video-quality-modes).
- *
  * Represents the camera video quality mode of a voice channel.
+ *
+ * See [Video Quality Modes](https://docs.discord.com/developers/resources/channel#channel-object-video-quality-modes).
  *
  * Known values:
  *

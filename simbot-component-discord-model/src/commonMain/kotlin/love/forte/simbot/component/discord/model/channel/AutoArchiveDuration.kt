@@ -22,9 +22,11 @@ import kotlin.jvm.JvmExposeBoxed
 import kotlin.jvm.JvmInline
 
 /**
- * Represents an automatic thread archive duration, in minutes.
+ * How long a thread can stay inactive before Discord archives it, in minutes.
  *
- * Known values:
+ * See [Thread Metadata](https://docs.discord.com/developers/resources/channel#thread-metadata-object).
+ *
+ * Supported durations
  *
  * - 60 = 1 hour
  * - 1440 = 1 day

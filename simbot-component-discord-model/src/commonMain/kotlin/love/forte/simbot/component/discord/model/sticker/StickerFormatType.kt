@@ -22,10 +22,10 @@ import kotlin.jvm.JvmExposeBoxed
 import kotlin.jvm.JvmInline
 
 /**
- * [Sticker Format Types](https://docs.discord.com/developers/resources/sticker#sticker-object-sticker-format-types).
- *
  * Represents the media format used to render a sticker.
  * Unknown values are preserved for forward compatibility.
+ *
+ * See [Sticker Format Types](https://docs.discord.com/developers/resources/sticker#sticker-object-sticker-format-types).
  *
  * @property value The raw Discord sticker format value.
  */

@@ -18,7 +18,9 @@
 package love.forte.simbot.component.discord.api
 
 /**
- * A bound endpoint. Its string representation omits all parameter values.
+ * An endpoint with its path parameters filled in.
+ *
+ * [toPathString] includes the encoded values. [toString] shows only the path template.
  */
 public class ApiRoute<out R : Any> internal constructor(
     public val metadata: ApiMetadata<R>,
