@@ -19,6 +19,7 @@ package love.forte.simbot.component.discord.api.application.identity.profile.res
 
 import io.ktor.http.*
 import kotlinx.serialization.EncodeDefault
+import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.json.Json
 import kotlinx.serialization.json.JsonObject
@@ -143,4 +144,30 @@ public class ApplicationIdentityProfile private constructor(
 public class ApplicationIdentityProfileData private constructor(
     public val primary: JsonObject? = null, // TODO
     public val dynamic: List<JsonObject>? = null
+)
+
+/**
+ * Pre-configured fields meant to be generic across many games.
+ *
+ * See [Primary Profile Data Structure](https://docs.discord.com/developers/resources/application-identity-profile#primary-profile-data-object-primary-profile-data-structure)
+ *
+ * @property season TODO ...
+ * TODO ...
+ */
+@OptIn(ExperimentalValueClassesApi::class)
+@WillBecomeValue
+@Serializable
+public class PrimaryProfileData private constructor(
+    public val season: String? = null,
+
+    @SerialName("rank_name")
+    public val rankName: String? = null,
+
+    @SerialName("rank_image")
+    public val rankImage: Media? = null,
+
+    @SerialName("highest_rank")
+    public val highestRank: String? = null
+    
+    // TODO ...
 )

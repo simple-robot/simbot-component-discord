@@ -47,14 +47,11 @@ public value class RoleFlags private constructor(public val value: Long) {
         public fun of(value: Long): RoleFlags = RoleFlags(value)
     }
 
-    @JvmExposeBoxed
     public operator fun plus(other: RoleFlags): RoleFlags = RoleFlags(value or other.value)
 
-    @JvmExposeBoxed
     public operator fun minus(other: RoleFlags): RoleFlags =
         RoleFlags(value and other.value.inv())
 
-    @JvmExposeBoxed
     public operator fun contains(other: RoleFlags): Boolean =
         value and other.value == other.value
 
