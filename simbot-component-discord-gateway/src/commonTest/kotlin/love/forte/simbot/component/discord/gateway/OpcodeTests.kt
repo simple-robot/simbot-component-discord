@@ -15,7 +15,7 @@
  * If not, see <https://www.gnu.org/licenses/>.
  */
 
-package love.forte.simbot.component.discord.common
+package love.forte.simbot.component.discord.gateway
 
 import kotlinx.serialization.json.Json
 import kotlin.test.Test

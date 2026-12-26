@@ -22,12 +22,17 @@ import kotlinx.serialization.json.Json
 import love.forte.simbot.component.discord.common.Discord
 
 /**
- * The HTTP method, shared path and success contract of an endpoint.
+ * The HTTP method, path template and rules for decoding a successful response from a Discord endpoint.
  */
 public abstract class ApiMetadata<out R : Any>(
     public val method: HttpMethod,
     public val path: ApiPath
 ) {
+    /**
+     * Whether the client must send its bot token in the Authorization header.
+     */
+    public open val requiresBotToken: Boolean get() = true
+
     /**
      * Binds raw parameter values by name. Each name must occur exactly once.
      */

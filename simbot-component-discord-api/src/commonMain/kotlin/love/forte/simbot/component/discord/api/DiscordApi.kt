@@ -27,9 +27,6 @@ import io.ktor.http.*
 public interface DiscordApi<out R : Any> {
     public val route: ApiRoute<R>
 
-    public val method: HttpMethod
-        get() = route.metadata.method
-
     public val parameters: Parameters
         get() = Parameters.Empty
 
@@ -43,3 +40,6 @@ public interface DiscordApi<out R : Any> {
     public fun body(): ApiBody = ApiBody.Empty
 
 }
+
+public val DiscordApi<*>.method: HttpMethod
+    get() = route.metadata.method

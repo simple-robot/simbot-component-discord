@@ -22,11 +22,10 @@ import kotlinx.coroutines.ExperimentalCoroutinesApi
 
 
 /**
- *
- * @author ForteScarlet
+ * A failure while preparing a request, sending it or reading the response body.
  */
 @OptIn(ExperimentalCoroutinesApi::class)
-public class DiscordApiExecutionException : RuntimeException, CopyableThrowable<DiscordApiExecutionException> {
+public class DiscordApiExecutionException : DiscordApiException, CopyableThrowable<DiscordApiExecutionException> {
     public constructor(message: String?, cause: Throwable?) : super(message, cause)
     public constructor(cause: Throwable?) : super(cause)
 

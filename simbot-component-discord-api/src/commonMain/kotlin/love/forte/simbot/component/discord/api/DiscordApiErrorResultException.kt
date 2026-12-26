@@ -22,11 +22,12 @@ import kotlinx.coroutines.ExperimentalCoroutinesApi
 
 
 /**
+ * An HTTP error with a Discord error code, message and any field-specific details in [errorResult].
  *
- * @author ForteScarlet
+ * See [Error Messages](https://docs.discord.com/developers/reference#error-messages).
  */
 @OptIn(ExperimentalCoroutinesApi::class)
-public class DiscordApiErrorResultException : RuntimeException, CopyableThrowable<DiscordApiErrorResultException> {
+public class DiscordApiErrorResultException : DiscordApiException, CopyableThrowable<DiscordApiErrorResultException> {
     public constructor(httpStatusCode: Int, errorResult: ErrorResult) : super() {
         this.httpStatusCode = httpStatusCode
         this.errorResult = errorResult

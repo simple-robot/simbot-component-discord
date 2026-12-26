@@ -45,3 +45,5 @@ pluginManagement {
 include(":simbot-component-discord-common")
 include(":simbot-component-discord-model")
 include(":simbot-component-discord-api")
+include(":simbot-component-discord-gateway")
+include(":simbot-component-discord-core")

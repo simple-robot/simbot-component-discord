@@ -27,7 +27,7 @@ import kotlinx.serialization.Serializable
  * @property n The one-based week number, from 1 through 5.
  * @property day The weekday within that week.
  */
-@OptIn(ExperimentalStdlibApi::class, ExperimentalValueClassesApi::class)
+@OptIn(ExperimentalValueClassesApi::class)
 @Serializable
 @WillBecomeValue
 public class RecurrenceRuleNWeekday internal constructor(

@@ -15,15 +15,15 @@
  * If not, see <https://www.gnu.org/licenses/>.
  */
 
-package love.forte.simbot.component.discord.api
+package love.forte.simbot.component.discord.gateway.event.interaction
 
-import io.ktor.client.statement.*
-
+import kotlinx.serialization.json.JsonElement
+import love.forte.simbot.component.discord.gateway.Dispatch
 
 /**
+ * An incoming interaction, such as a command, a button click, an autocomplete request or a modal submission.
  *
- * @author ForteScarlet
+ * See [Interaction Create](https://docs.discord.com/developers/events/gateway-events#interaction-create).
  */
-public interface KtorApiClient : ApiClient<HttpResponse> {
-    // TODO ...
-}
+public class InteractionCreate internal constructor(sequence: Long, raw: JsonElement, data: InteractionCreateData) :
+    Dispatch<InteractionCreateData>(sequence, "INTERACTION_CREATE", data, raw)
